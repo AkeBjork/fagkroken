@@ -9,6 +9,15 @@
     gap: 0.5rem;
 }
 
+/* Trykkflater på minst 24 × 24 piksler (WCAG 2.2, 2.5.8) for lenker som ikke står inne i en setning. */
+:where(li, header, nav) a,
+p > a:only-child {
+    display: inline-block;
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+    line-height: 1.5rem;
+}
+
 .meny-knapp {
     min-height: 2.75rem;
     padding: 0 1rem;

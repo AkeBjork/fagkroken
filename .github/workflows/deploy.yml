@@ -16,7 +16,26 @@ concurrency:
     cancel-in-progress: false
 
 jobs:
+    # Testene må bestå før siden publiseres (B35b).
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Hent koden
+              uses: actions/checkout@v5
+            - name: Sett opp Node
+              uses: actions/setup-node@v5
+              with:
+                  node-version: 22
+                  cache: npm
+            - name: Installer
+              run: npm ci
+            - name: Installer nettleser for testene
+              run: npx playwright install --with-deps chromium
+            - name: Bygg og test
+              run: npm test
+
     build:
+        needs: test
         runs-on: ubuntu-latest
         steps:
             - name: Hent koden

@@ -8,6 +8,8 @@ export default defineConfig({
     base: '/fagkroken',
     markdown: {
         shikiConfig: {
+            // Midlertidig tema med god kontrast også på kommentarer (WCAG AA). Bestemmes i iterasjon 3.
+            theme: 'github-dark-default',
             transformers: [linjenummer()],
         },
     },

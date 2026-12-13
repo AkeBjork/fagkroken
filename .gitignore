@@ -29,3 +29,7 @@ pnpm-debug.log*
 # Claude: lokale instruksjoner (stier som ikke skal være offentlige)
 CLAUDE.local.md
 
+
+# Testresultater fra Playwright
+test-results/
+playwright-report/
