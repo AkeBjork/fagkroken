@@ -1,0 +1,3 @@
+# Siden er ikke ment for søkemotorer ennå
+User-agent: *
+Disallow: /

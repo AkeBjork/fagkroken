@@ -1,0 +1,7 @@
+# Alle tekstfiler lagres med LF-linjeskift (Linux-format), ogsaa paa Windows
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.ico binary
+*.png binary
+*.jpg binary
+*.webp binary
