@@ -124,6 +124,15 @@ const server = createServer(async (req, res) => {
     svar(res, 404, 'text/plain; charset=utf-8', 'Finnes ikke');
 });
 
+server.on('error', (feil) => {
+    if (feil.code === 'EADDRINUSE') {
+        console.error(`Verktøyet kjører allerede, eller noe annet bruker port ${PORT}.`);
+        console.error(`Åpne http://${VERT}:${PORT}/ i nettleseren, eller lukk det andre vinduet og prøv igjen.`);
+        process.exit(1);
+    }
+    throw feil;
+});
+
 server.listen(PORT, VERT, () => {
     console.log(`Godkjenning kjører på http://${VERT}:${PORT}/`);
     console.log('Kommentarene lagres bare lokalt i .lokal/kommentarer.json. Stopp med Ctrl+C.');
