@@ -3,7 +3,7 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const sider = ['', 'emner/', 'emner/lokker/', 'emner/lokker/while-lokker/'];
+const sider = ['', 'emner/', 'emner/lokker/', 'emner/lokker/while-lokker/', 'lekeplass/'];
 
 for (const side of sider) {
     test.describe(`/${side}`, () => {

@@ -29,6 +29,11 @@ body {
     caret-color: var(--penn);
 }
 
+/* Skjulte elementer forblir skjult, også når en klasse gir dem display. */
+[hidden] {
+    display: none !important;
+}
+
 ::selection {
     background: var(--penn-svak);
     color: var(--blekk);

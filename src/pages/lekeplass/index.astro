@@ -1,0 +1,254 @@
+---
+// Lekeplassen (B62, B62b–d, B64, B64b): klassen prøver tre varianter av tilbakemelding og skriftene.
+// Ikke i menyen. Læreren deler lenken i Teams sammen med et Forms-skjema. Siden lagrer ingenting om eleven.
+import Grunnside from '../../layouts/Grunnside.astro';
+import { hentInnhold, lenke } from '../../lib/innhold';
+import { kodeHtml } from '../../lib/kode';
+import { t } from '../../i18n';
+import '../../styles/lekeplass.css';
+
+const { begreper } = await hentInnhold();
+const kort = begreper.filter((b) => b.data.godkjent).map((b) => ({ begrep: b.data.begrep, definisjon: b.data.definisjon }));
+
+const kilde = 'src/pages/lekeplass/index.astro';
+const kodeJs = await kodeHtml(
+    `
+let totalAmount = 1;
+while (totalAmount < 10) {
+    totalAmount = totalAmount * 2;
+}
+console.log(totalAmount);
+`,
+    'js',
+    kilde,
+);
+const kodePy = await kodeHtml(
+    `
+number = 5
+while number > 0:
+    number = number - 2
+print(number)
+`,
+    'python',
+    kilde,
+);
+const kodeKopier = await kodeHtml(
+    `
+# Skriver ut tallene fra 1 til 3
+number = 1
+while number <= 3:
+    print(number)
+    number = number + 1
+`,
+    'python',
+    kilde,
+);
+const proveKode = `# Summerer tallene fra 1 til 10
+totalAmount = 0
+for number in range(1, 11):
+    totalAmount = totalAmount + number
+print(f"Summen er {totalAmount}")  # 0O 1lI`;
+const proveKodeHtml = await kodeHtml(proveKode, 'python', kilde, { medLinjenummer: false });
+
+const sporsmal = [
+    {
+        id: 'q1',
+        tekst: 'Hva skriver programmet ut?',
+        kode: kodeJs,
+        valg: ['8', '10', '16', 'Ingenting, løkka stopper aldri'],
+        riktig: 2,
+        forklaring: 'Verdien dobles: 1, 2, 4, 8 og 16. Når den er 16, er betingelsen usann, og løkka stopper.',
+    },
+    {
+        id: 'q2',
+        tekst: 'Hva skriver programmet ut?',
+        kode: kodePy,
+        valg: ['0', '1', '-1', '-2'],
+        riktig: 2,
+        forklaring: 'Tallet blir 3, så 1 og så −1. Først når tallet er −1, er betingelsen usann.',
+    },
+    {
+        id: 'q3',
+        tekst: 'Når passer en while-løkke best?',
+        valg: [
+            'Når du vet nøyaktig hvor mange ganger koden skal gjentas',
+            'Når koden skal gjentas så lenge noe er sant, og du ikke vet hvor mange ganger',
+            'Når programmet skal velge mellom to muligheter',
+            'Når du skal lagre en verdi til senere',
+        ],
+        riktig: 1,
+        forklaring: 'En while-løkke sjekker betingelsen før hver runde. Den passer når du ikke vet antallet på forhånd.',
+    },
+];
+
+const varianter = [
+    { id: 'a', navn: 'A: Rolig', tekst: 'Farge, ikon og tekst. Ingen bevegelse.' },
+    { id: 'b', navn: 'B: Middels', tekst: 'Kort bevegelse når du svarer og snur kort.' },
+    { id: 'c', navn: 'C: Livlig', tekst: 'Mer bevegelse, riktige på rad og lyd hvis du vil.' },
+];
+
+const tekstProve =
+    'En løkke gjentar kode. En while-løkke fortsetter så lenge betingelsen er sann. Husk å endre noe inne i løkka, ellers stopper den aldri.';
+const tekstskrifter = [
+    { nr: 1, navn: 'Atkinson Hyperlegible', klasse: 'skrift-atkinson' },
+    { nr: 2, navn: 'Lexend', klasse: 'skrift-lexend' },
+];
+const kodeskrifter = [
+    { nr: 1, navn: 'JetBrains Mono', klasse: 'kode-jetbrains' },
+    { nr: 2, navn: 'Cascadia Mono', klasse: 'kode-cascadia' },
+    { nr: 3, navn: 'Source Code Pro', klasse: 'kode-source' },
+];
+const brodsmuler = [{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: 'Lekeplass' }];
+---
+
+<Grunnside
+    tittel="Lekeplass"
+    brodsmuler={brodsmuler}
+    undertittel="Prøv tre måter siden kan svare deg på, og si fra hva du liker best."
+    ikkeKvalitetssikret
+>
+    <div class="lekeplass" data-variant="a">
+        <section id="variant" aria-labelledby="variant-tittel">
+            <h2 id="variant-tittel">Slik gjør du</h2>
+            <p>Velg en variant, og prøv quizen, flippkortene og kopieringen. Bytt variant når du vil.</p>
+            <ul>
+                {
+                    varianter.map((v) => (
+                        <li>
+                            <strong>{v.navn}.</strong> {v.tekst}
+                        </li>
+                    ))
+                }
+            </ul>
+            <p class="bevegelse-av hjelpetekst">
+                Maskinen din har slått av bevegelse. Da ser B og C nesten ut som A, og det er helt i orden.
+            </p>
+        </section>
+
+        <section aria-labelledby="quiz-tittel">
+            <h2 id="quiz-tittel">Quiz</h2>
+            {
+                sporsmal.map((s, nr) => (
+                    <form class="quiz" data-riktig={s.riktig} novalidate>
+                        <fieldset>
+                            <legend>
+                                <span class="quiz-nr">Spørsmål {nr + 1} av {sporsmal.length}</span>
+                                {s.tekst}
+                            </legend>
+                            {s.kode && <Fragment set:html={s.kode} />}
+                            <div class="quiz-valg">
+                                {s.valg.map((v, i) => (
+                                    <label class="quiz-alternativ">
+                                        <input type="radio" name={s.id} value={i} />
+                                        <span>{v}</span>
+                                    </label>
+                                ))}
+                            </div>
+                        </fieldset>
+                        <div class="quiz-handling">
+                            <button type="submit" class="knapp">{t.ovelse.sjekk}</button>
+                            <button type="button" class="knapp quiz-igjen" hidden>{t.ovelse.provIgjen}</button>
+                        </div>
+                        <div class="quiz-svar" role="status" aria-live="polite" data-forklaring={s.forklaring}></div>
+                    </form>
+                ))
+            }
+            <p class="rekke" aria-live="polite"></p>
+        </section>
+
+        <section aria-labelledby="kort-tittel">
+            <h2 id="kort-tittel">Flippkort</h2>
+            <p>Les begrepet, tenk på hva det betyr, og snu kortet.</p>
+            <div class="flippkort" data-kort={JSON.stringify(kort)}>
+                <p class="flippkort-teller"></p>
+                <div class="flippkort-scene">
+                    <button type="button" class="flippkort-kort" aria-describedby="flippkort-hjelp">
+                        <span class="flippkort-side flippkort-forside"></span>
+                        <span class="flippkort-side flippkort-bakside"></span>
+                    </button>
+                </div>
+                <p id="flippkort-hjelp" class="hjelpetekst">Trykk på kortet for å snu det.</p>
+                <p class="flippkort-status skjult-for-oyet" role="status" aria-live="polite"></p>
+                <div class="flippkort-svar" hidden>
+                    <button type="button" class="knapp" data-svar="kunne">{t.ovelse.kunneDet}</button>
+                    <button type="button" class="knapp" data-svar="ove">{t.ovelse.maOve}</button>
+                </div>
+                <div class="flippkort-fremdrift" aria-hidden="true"><span></span></div>
+                <div class="flippkort-ferdig" hidden>
+                    <p role="status"></p>
+                    <button type="button" class="knapp">{t.ovelse.startPaNytt}</button>
+                </div>
+            </div>
+        </section>
+
+        <section aria-labelledby="knapper-tittel">
+            <h2 id="knapper-tittel">Knapper og kopiering</h2>
+            <p>Trykk på «Kopier» over koden, og trykk på knappen under. Legg merke til hvordan de svarer.</p>
+            <Fragment set:html={kodeKopier} />
+            <p><button type="button" class="knapp prov-knapp">Trykk på meg</button></p>
+        </section>
+
+        <section aria-labelledby="skrift-tittel">
+            <h2 id="skrift-tittel">Skrift</h2>
+            <p>Hvilken skrift leser du best? Du kan også bytte skrift for hele siden i menyen.</p>
+            <h3>Tekst</h3>
+            <div class="skriftprover">
+                {
+                    tekstskrifter.map((s) => (
+                        <figure class={`skriftprove ${s.klasse}`}>
+                            <figcaption>
+                                Tekst {s.nr} <span>{s.navn}</span>
+                            </figcaption>
+                            <p>{tekstProve}</p>
+                        </figure>
+                    ))
+                }
+            </div>
+            <h3>Kode</h3>
+            <div class="skriftprover kode">
+                {
+                    kodeskrifter.map((s) => (
+                        <figure class={`skriftprove ${s.klasse}`}>
+                            <figcaption>
+                                Kode {s.nr} <span>{s.navn}</span>
+                            </figcaption>
+                            <Fragment set:html={proveKodeHtml} />
+                        </figure>
+                    ))
+                }
+            </div>
+        </section>
+
+        <section aria-labelledby="stem-tittel">
+            <h2 id="stem-tittel">Si hva du mener</h2>
+            <p>
+                Læreren deler et skjema i Teams. Der velger du variant (A, B eller C), tekstskrift og kodeskrift. Siden selv
+                lagrer ingenting om deg.
+            </p>
+        </section>
+    </div>
+
+    <aside class="i-margen variantmarg" slot="marg" aria-labelledby="velger-tittel">
+        <h2 id="velger-tittel">Variant</h2>
+        <fieldset class="variantvelger">
+            <legend class="skjult-for-oyet">Velg variant</legend>
+            {
+                varianter.map((v, i) => (
+                    <label class="variantkort">
+                        <input type="radio" name="variant" value={v.id} checked={i === 0} />
+                        <span class="variantkort-navn">{v.navn}</span>
+                        <span class="variantkort-tekst">{v.tekst}</span>
+                    </label>
+                ))
+            }
+        </fieldset>
+        <label class="lydvalg">
+            <input type="checkbox" name="lyd" disabled />
+            <span>Lyd (bare C)</span>
+        </label>
+    </aside>
+
+    <script>
+        import '../../scripts/lekeplass.ts';
+    </script>
+</Grunnside>

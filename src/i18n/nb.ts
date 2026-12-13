@@ -70,6 +70,23 @@ export const nb = {
         og: 'og',
     },
 
+    // Øving: quiz og flippkort (brukes på lekeplassen nå, og i komponentene i iterasjon 4).
+    ovelse: {
+        sjekk: 'Sjekk svaret',
+        provIgjen: 'Prøv igjen',
+        riktig: 'Riktig!',
+        feil: 'Ikke helt.',
+        velgEtSvar: 'Velg et svar først.',
+        paRad: (antall: number) => `${antall} riktige på rad`,
+        snu: 'Snu kortet',
+        snuTilbake: 'Vis begrepet igjen',
+        kunneDet: 'Kunne det',
+        maOve: 'Må øve mer',
+        kort: (nr: number, av: number) => `Kort ${nr} av ${av}`,
+        ferdig: (kunne: number, av: number) => `Ferdig! Du kunne ${kunne} av ${av}.`,
+        startPaNytt: 'Start på nytt',
+    },
+
     kvalitet: {
         ikkeKvalitetssikret: 'Ikke kvalitetssikret.',
         forklaring: 'Denne teksten er laget med KI og er ikke gjennomgått av læreren ennå.',

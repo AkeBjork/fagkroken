@@ -118,6 +118,7 @@ function lagVerktoylinje(pre: HTMLPreElement) {
         try {
             await navigator.clipboard.writeText(hentKode(pre));
             knapp.textContent = t.kopier.kopiert;
+            knapp.classList.add('kopiert');
             status.textContent = t.kopier.statusKopiert;
         } catch {
             knapp.textContent = t.kopier.feilet;
@@ -126,6 +127,7 @@ function lagVerktoylinje(pre: HTMLPreElement) {
         window.clearTimeout(tidtaker);
         tidtaker = window.setTimeout(() => {
             knapp.textContent = t.kopier.knapp;
+            knapp.classList.remove('kopiert');
             status.textContent = '';
         }, 2000);
     });

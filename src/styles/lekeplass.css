@@ -1,0 +1,617 @@
+/* Lekeplassen (B62b): tre varianter av tilbakemelding. Variant settes som data-variant på .lekeplass.
+   A: farge, ikon og tekst. B: kort bevegelse. C: mer bevegelse og sprett.
+   All bevegelse ligger inne i prefers-reduced-motion: no-preference (B63). */
+
+.lekeplass {
+    --sprett-skala: 1;
+    --flipp-tid: 0ms;
+    --flipp-kurve: linear;
+    --rist-avstand: 0px;
+}
+
+.lekeplass[data-variant='b'] {
+    --sprett-skala: 1.03;
+    --flipp-tid: var(--tid-lang);
+    --flipp-kurve: var(--kurve-ut);
+    --rist-avstand: 4px;
+}
+
+.lekeplass[data-variant='c'] {
+    --sprett-skala: 1.07;
+    --flipp-tid: 650ms;
+    --flipp-kurve: var(--kurve-sprett);
+    --rist-avstand: 7px;
+}
+
+.lekeplass > section + section {
+    margin-top: var(--rom-8);
+}
+
+.lekeplass > section > h2:first-child {
+    margin-top: 0;
+}
+
+/* ---------- Variantvelgeren ----------
+   PC: flytende i venstre marg, så den alltid er synlig. Mobil: fast linje nederst på skjermen. */
+
+.variantmarg {
+    text-align: left;
+}
+
+.variantvelger {
+    display: grid;
+    gap: var(--rom-2);
+    margin: 0 0 var(--rom-2);
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.variantkort {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 var(--rom-2);
+    align-items: center;
+    min-height: var(--trykkflate);
+    padding: var(--rom-2) var(--rom-3);
+    background: var(--ark);
+    border: 1.5px solid var(--strek-tydelig);
+    border-radius: var(--hjorne-stor);
+    cursor: pointer;
+    transition: border-color var(--tid-kort) var(--kurve-ut), background-color var(--tid-kort) var(--kurve-ut);
+}
+
+.variantkort:hover {
+    border-color: var(--penn);
+}
+
+.variantkort:has(input:checked) {
+    border-color: var(--penn);
+    border-width: 2.5px;
+    background: var(--penn-svak);
+}
+
+.variantkort:has(input:focus-visible) {
+    outline: var(--fokus-bredde) solid var(--penn);
+    outline-offset: 2px;
+}
+
+.variantkort input:focus-visible {
+    outline: none;
+}
+
+.variantkort-navn {
+    font-weight: var(--tykkelse-fet);
+    color: var(--penn);
+}
+
+.variantkort-tekst {
+    grid-column: 2;
+    font-size: var(--str-liten);
+    color: var(--blekk-dempet);
+    line-height: 1.35;
+}
+
+.lydvalg {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rom-2);
+    min-height: var(--trykkflate);
+    font-size: var(--str-liten);
+    cursor: pointer;
+}
+
+.lydvalg:has(input:disabled) {
+    color: var(--blekk-dempet);
+    cursor: default;
+}
+
+/* Mobil og nettbrett: linje nederst med A, B og C ved siden av hverandre. */
+@media (max-width: 63.99rem) {
+    html:has(.variantmarg) {
+        scroll-padding-bottom: 8rem; /* fokus havner aldri bak linja (WCAG 2.4.11) */
+    }
+
+    body:has(.variantmarg) {
+        padding-bottom: 7rem;
+    }
+
+    .variantmarg {
+        position: fixed;
+        z-index: 15;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: 0;
+        padding: var(--rom-2) var(--side-luft) 0;
+        background: var(--ark-rute);
+        border-top: var(--strek-bredde) solid var(--strek);
+        box-shadow: 0 -4px 16px -8px var(--skygge-farge);
+    }
+
+    .variantmarg h2 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .variantvelger {
+        grid-template-columns: repeat(3, 1fr);
+        margin: 0;
+    }
+
+    .variantkort {
+        grid-template-columns: auto auto;
+        justify-content: center;
+        gap: 0 var(--rom-1);
+        padding: var(--rom-1);
+        font-size: var(--str-liten);
+        white-space: nowrap;
+    }
+
+    .variantkort input {
+        width: 1rem;
+        height: 1rem;
+    }
+
+    .variantkort-tekst {
+        display: none;
+    }
+
+    .lydvalg {
+        min-height: 2.5rem;
+    }
+}
+
+.bevegelse-av {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bevegelse-av {
+        display: block;
+    }
+}
+
+/* ---------- Quiz ---------- */
+
+.quiz {
+    margin: var(--rom-6) 0;
+    padding-top: var(--rom-5);
+    border-top: var(--strek-bredde) solid var(--rute);
+    max-width: 48rem;
+}
+
+.quiz fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.quiz legend {
+    padding: 0;
+    font-size: var(--str-h3);
+    font-weight: var(--tykkelse-fet);
+    line-height: 1.3;
+}
+
+.quiz-nr {
+    display: block;
+    margin-bottom: var(--rom-1);
+    font-size: var(--str-liten);
+    font-weight: var(--tykkelse-halvfet);
+    color: var(--blekk-dempet);
+}
+
+.quiz-valg {
+    display: grid;
+    gap: var(--rom-2);
+    margin-top: var(--rom-4);
+}
+
+.quiz-alternativ {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--rom-3);
+    min-height: var(--trykkflate);
+    padding: var(--rom-2) var(--rom-4);
+    background: var(--ark);
+    border: 1.5px solid var(--strek-tydelig);
+    border-radius: var(--hjorne-stor);
+    cursor: pointer;
+    line-height: 1.4;
+    transition: border-color var(--tid-kort) var(--kurve-ut), background-color var(--tid-kort) var(--kurve-ut);
+}
+
+.quiz-alternativ:hover:not(:has(input:disabled)) {
+    border-color: var(--penn);
+}
+
+.quiz-alternativ:has(input:checked) {
+    border-color: var(--penn);
+    background: var(--penn-svak);
+}
+
+.quiz-alternativ:has(input:focus-visible) {
+    outline: var(--fokus-bredde) solid var(--penn);
+    outline-offset: 2px;
+}
+
+.quiz-alternativ input:focus-visible {
+    outline: none;
+}
+
+.quiz-alternativ:has(input:disabled) {
+    cursor: default;
+}
+
+/* Riktig og feil vises med farge, ramme og tekst, ikke bare farge. */
+.quiz .quiz-alternativ.er-riktig {
+    border-color: var(--riktig);
+    border-width: 2.5px;
+    background: var(--riktig-svak);
+}
+
+.quiz .quiz-alternativ.er-feil {
+    border-color: var(--feil);
+    border-width: 2.5px;
+    border-style: dashed;
+    background: var(--feil-svak);
+}
+
+.quiz .quiz-alternativ.er-riktig::after,
+.quiz .quiz-alternativ.er-feil::after {
+    margin-left: auto;
+    padding-left: var(--rom-3);
+    font-size: var(--str-liten);
+    font-weight: var(--tykkelse-fet);
+    white-space: nowrap;
+}
+
+.quiz .quiz-alternativ.er-riktig::after {
+    content: 'Riktig';
+    color: var(--riktig);
+}
+
+.quiz .quiz-alternativ.er-feil::after {
+    content: 'Ditt svar';
+    color: var(--feil);
+}
+
+.quiz-handling {
+    display: flex;
+    gap: var(--rom-3);
+    margin-top: var(--rom-4);
+}
+
+.quiz-svar:empty {
+    display: none;
+}
+
+.quiz-svar {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--rom-3);
+    margin-top: var(--rom-4);
+    padding: var(--rom-3) var(--rom-4);
+    border-radius: var(--hjorne-stor);
+    font-size: var(--str-litt-liten);
+    line-height: 1.5;
+    max-width: var(--lesebredde);
+}
+
+.quiz-svar .ikon {
+    margin-top: 0.15em;
+    stroke-width: 2.5;
+}
+
+.svar-riktig {
+    color: var(--riktig);
+    background: var(--riktig-svak);
+    border: 1.5px solid var(--riktig);
+}
+
+.svar-feil {
+    color: var(--feil);
+    background: var(--feil-svak);
+    border: 1.5px dashed var(--feil);
+}
+
+.svar-riktig span,
+.svar-feil span {
+    color: var(--blekk);
+}
+
+.svar-riktig strong {
+    color: var(--riktig);
+}
+
+.svar-feil strong {
+    color: var(--feil);
+}
+
+.rekke {
+    display: inline-block;
+    min-height: 1.6em;
+    margin: 0;
+    font-weight: var(--tykkelse-fet);
+    color: var(--penn);
+}
+
+.rute-partikkel {
+    position: fixed;
+    z-index: 50;
+    width: 8px;
+    height: 8px;
+    border-radius: 1px;
+    pointer-events: none;
+}
+
+/* ---------- Flippkort ---------- */
+
+.flippkort {
+    max-width: 34rem;
+}
+
+.flippkort-teller {
+    margin-bottom: var(--rom-2);
+    font-size: var(--str-liten);
+    font-weight: var(--tykkelse-halvfet);
+    color: var(--blekk-dempet);
+}
+
+.flippkort-scene {
+    perspective: 1200px;
+}
+
+.flippkort-kort {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 13rem;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+    background: none;
+    border: 0;
+    border-radius: var(--hjorne-stor);
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform var(--flipp-tid) var(--flipp-kurve);
+}
+
+.er-snudd .flippkort-kort {
+    transform: rotateY(180deg);
+}
+
+/* Kortet ser ut som et linjert kartotekkort. */
+.flippkort-side {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--rom-6) var(--rom-5) var(--rom-5);
+    background-color: var(--ark);
+    background-image: linear-gradient(var(--marg), var(--marg));
+    background-size: 100% 2px;
+    background-position: 0 var(--rom-6);
+    background-repeat: no-repeat;
+    border: var(--strek-bredde) solid var(--strek);
+    border-radius: var(--hjorne-stor);
+    box-shadow: var(--skygge-lapp);
+    backface-visibility: hidden;
+}
+
+.flippkort-forside {
+    font-size: var(--str-h2);
+    font-weight: var(--tykkelse-fet);
+    color: var(--penn);
+}
+
+.flippkort-bakside {
+    transform: rotateY(180deg);
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-top: calc(var(--rom-6) + 0.75rem);
+    line-height: 1.75rem;
+    /* Linjer som teksten står på, under den røde topplinja */
+    background-image:
+        linear-gradient(var(--marg), var(--marg)),
+        repeating-linear-gradient(to bottom, transparent 0 calc(1.75rem - 1px), var(--rute) calc(1.75rem - 1px) 1.75rem);
+    background-size: 100% 2px, 100% calc(100% - var(--rom-6) - 1rem);
+    background-position: 0 var(--rom-6), 0 calc(var(--rom-6) + 0.95rem);
+    background-repeat: no-repeat;
+}
+
+.flippkort-svar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--rom-3);
+    margin-top: var(--rom-4);
+}
+
+.flippkort-svar[hidden],
+.flippkort-ferdig[hidden],
+.flippkort-scene[hidden] {
+    display: none;
+}
+
+.flippkort-fremdrift {
+    height: 6px;
+    margin-top: var(--rom-4);
+    background: var(--flate);
+    border: var(--strek-bredde) solid var(--strek);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.flippkort-fremdrift span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--penn);
+}
+
+.lekeplass:not([data-variant='a']) .flippkort-fremdrift span {
+    transition: width var(--tid-lang) var(--kurve-ut);
+}
+
+.flippkort-ferdig {
+    margin-top: var(--rom-4);
+    padding: var(--rom-5);
+    background: var(--ark);
+    border: var(--strek-bredde) solid var(--strek);
+    border-radius: var(--hjorne-stor);
+}
+
+.flippkort-ferdig p {
+    font-size: var(--str-h3);
+    font-weight: var(--tykkelse-fet);
+    color: var(--penn);
+}
+
+/* ---------- Knapper og kopiering ---------- */
+
+.lekeplass[data-variant='b'] .kopier-knapp.kopiert,
+.lekeplass[data-variant='c'] .kopier-knapp.kopiert {
+    color: var(--riktig);
+}
+
+.lekeplass[data-variant='c'] .kopier-knapp.kopiert {
+    background: var(--riktig-svak);
+}
+
+.lekeplass .knapp {
+    transition:
+        background-color var(--tid-kort) var(--kurve-ut),
+        transform var(--tid-kort) var(--kurve-ut);
+}
+
+.lekeplass[data-variant='b'] .knapp:active {
+    transform: translateY(1px);
+}
+
+.lekeplass[data-variant='c'] .knapp:active {
+    transform: scale(0.95);
+}
+
+/* ---------- Skriftprøver ---------- */
+
+.skriftprover {
+    display: grid;
+    gap: var(--rom-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+.skriftprover.kode {
+    grid-template-columns: 1fr;
+    max-width: 48rem;
+}
+
+.skriftprove {
+    margin: 0;
+    padding: var(--rom-4);
+    background: var(--ark);
+    border: var(--strek-bredde) solid var(--strek);
+    border-radius: var(--hjorne-stor);
+}
+
+.skriftprove figcaption {
+    margin-bottom: var(--rom-2);
+    font-family: var(--skrift-tekst);
+    font-size: var(--str-liten);
+    font-weight: var(--tykkelse-fet);
+    color: var(--penn);
+}
+
+.skriftprove figcaption span {
+    font-weight: var(--tykkelse-tekst);
+    color: var(--blekk-dempet);
+}
+
+.skriftprove p {
+    margin: 0;
+}
+
+.skriftprove pre.astro-code:not(.med-linjenummer) {
+    margin: 0;
+    padding: var(--rom-3);
+    background: var(--kode-bunn);
+    border: var(--strek-bredde) solid var(--strek);
+    border-style: solid;
+    white-space: pre-wrap;
+}
+
+.skriftprove pre.astro-code:not(.med-linjenummer) span {
+    color: light-dark(var(--shiki-light), var(--shiki-dark));
+}
+
+.skrift-atkinson p {
+    font-family: 'Atkinson Hyperlegible Next', sans-serif;
+}
+
+.skrift-lexend p {
+    font-family: 'Lexend', sans-serif;
+}
+
+.kode-jetbrains pre {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.kode-cascadia pre {
+    font-family: 'Cascadia Mono', monospace;
+}
+
+.kode-source pre {
+    font-family: 'Source Code Pro', monospace;
+}
+
+/* ---------- Bevegelse (bare B og C, og bare når maskinen tillater det) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    .lekeplass:not([data-variant='a']) .sprett {
+        animation: sprett var(--tid-middels) var(--kurve-sprett);
+    }
+
+    .lekeplass:not([data-variant='a']) .rist {
+        animation: rist 320ms var(--kurve-ut);
+    }
+
+    .lekeplass:not([data-variant='a']) .kom-inn {
+        animation: kom-inn var(--tid-middels) var(--kurve-ut);
+    }
+
+    .lekeplass[data-variant='c'] .kopier-knapp.kopiert {
+        animation: sprett var(--tid-middels) var(--kurve-sprett);
+    }
+}
+
+@keyframes sprett {
+    50% {
+        transform: scale(var(--sprett-skala));
+    }
+}
+
+@keyframes rist {
+    20%,
+    60% {
+        transform: translateX(calc(-1 * var(--rist-avstand)));
+    }
+    40%,
+    80% {
+        transform: translateX(var(--rist-avstand));
+    }
+}
+
+@keyframes kom-inn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
