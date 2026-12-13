@@ -3,6 +3,7 @@
 // Ikke søkbar med vilje (B04c, B04d): noindex og ingen beskrivelse for søkemotorer.
 import { fagvelgerCss, hentInnhold, lenke } from '../lib/innhold';
 import { kodestiler } from '../lib/ordbok';
+import { sprakkode, t } from '../i18n';
 import '../styles/grunn.css';
 import '../styles/kode.css';
 
@@ -11,14 +12,14 @@ interface Props {
 }
 
 const { tittel } = Astro.props;
-const sidetittel = tittel === 'Fagkroken' ? tittel : `${tittel} – Fagkroken`;
+const sidetittel = tittel === t.sideNavn ? tittel : `${tittel} – ${t.sideNavn}`;
 
 const { fag } = await hentInnhold();
 const fagId = fag.map((f) => f.id);
 const oppstart = JSON.stringify({ fag: fagId, kodestiler });
 ---
 
-<html lang="nb">
+<html lang={sprakkode}>
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -44,21 +45,21 @@ const oppstart = JSON.stringify({ fag: fagId, kodestiler });
     </head>
     <body>
         <header class="topp">
-            <a class="topp-navn" href={lenke('/')}>Fagkroken</a>
+            <a class="topp-navn" href={lenke('/')}>{t.sideNavn}</a>
             <button type="button" class="meny-knapp" aria-expanded="false" aria-controls="meny">
-                <span aria-hidden="true">☰</span> Meny
+                <span aria-hidden="true">☰</span> {t.meny.knapp}
             </button>
             <div id="meny" class="meny">
-                <nav aria-label="Hovedmeny">
+                <nav aria-label={t.meny.hovedmeny}>
                     <ul>
-                        <li><a href={lenke('/')}>Forsiden</a></li>
-                        <li><a href={lenke('emner/')}>Emner</a></li>
+                        <li><a href={lenke('/')}>{t.meny.forsiden}</a></li>
+                        <li><a href={lenke('emner/')}>{t.meny.emner}</a></li>
                     </ul>
                 </nav>
                 <section class="innstillinger" aria-labelledby="innstillinger-tittel">
-                    <h2 id="innstillinger-tittel">Innstillinger</h2>
+                    <h2 id="innstillinger-tittel">{t.meny.innstillinger}</h2>
                     <fieldset>
-                        <legend>Vis fag</legend>
+                        <legend>{t.meny.visFag}</legend>
                         {
                             fag.map((f) => (
                                 <label>
@@ -66,17 +67,17 @@ const oppstart = JSON.stringify({ fag: fagId, kodestiler });
                                 </label>
                             ))
                         }
-                        <p class="hjelpetekst">Minst ett fag må være valgt.</p>
+                        <p class="hjelpetekst">{t.meny.minstEttFag}</p>
                     </fieldset>
                     <fieldset>
-                        <legend>Navn i koden</legend>
-                        <label><input type="radio" name="meny-sprak" value="en" checked /> Engelske navn</label>
-                        <label><input type="radio" name="meny-sprak" value="nb" /> Norske navn</label>
+                        <legend>{t.kodestil.navnIKoden}</legend>
+                        <label><input type="radio" name="meny-sprak" value="en" checked /> {t.kodestil.en}</label>
+                        <label><input type="radio" name="meny-sprak" value="nb" /> {t.kodestil.nb}</label>
                     </fieldset>
                     <fieldset>
-                        <legend>Skrivemåte</legend>
-                        <label><input type="radio" name="meny-skrivemate" value="camel" checked /> camelCase</label>
-                        <label><input type="radio" name="meny-skrivemate" value="snake" /> snake_case</label>
+                        <legend>{t.kodestil.skrivemate}</legend>
+                        <label><input type="radio" name="meny-skrivemate" value="camel" checked /> {t.kodestil.camel}</label>
+                        <label><input type="radio" name="meny-skrivemate" value="snake" /> {t.kodestil.snake}</label>
                     </fieldset>
                 </section>
             </div>
@@ -85,7 +86,7 @@ const oppstart = JSON.stringify({ fag: fagId, kodestiler });
             <slot />
         </main>
         <footer>
-            <p>Laget av Stein.</p>
+            <p>{t.lagetAv}</p>
         </footer>
         <script>
             import '../scripts/meny.ts';

@@ -4,6 +4,7 @@ import type { GetStaticPaths } from 'astro';
 import Grunnside from '../../../layouts/Grunnside.astro';
 import { hentInnhold, lenke, merkFag } from '../../../lib/innhold';
 import { byttNavnIHtml } from '../../../lib/ordbok';
+import { t } from '../../../i18n';
 
 export const getStaticPaths = (async () => {
     const { tekster } = await hentInnhold();
@@ -27,7 +28,7 @@ const html = merkFag(byttNavnIHtml(tekst.rendered?.html ?? '', `${tekst.id}.md`)
     {
         !tekst.data.kvalitetssikret && (
             <p>
-                <strong>Ikke kvalitetssikret:</strong> Denne teksten er laget med KI og er ikke gjennomgått av læreren ennå.
+                <strong>{t.kvalitet.ikkeKvalitetssikret}</strong> {t.kvalitet.forklaring}
             </p>
         )
     }

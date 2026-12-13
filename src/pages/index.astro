@@ -1,10 +1,11 @@
 ---
 import Grunnside from '../layouts/Grunnside.astro';
 import { lenke } from '../lib/innhold';
+import { t } from '../i18n';
 ---
 
-<Grunnside tittel="Fagkroken">
-    <h1>Fagkroken</h1>
-    <p>Siden er under arbeid.</p>
-    <p><a href={lenke('emner/')}>Se emnene</a></p>
+<Grunnside tittel={t.sideNavn}>
+    <h1>{t.sideNavn}</h1>
+    <p>{t.forside.underArbeid}</p>
+    <p><a href={lenke('emner/')}>{t.forside.seEmnene}</a></p>
 </Grunnside>

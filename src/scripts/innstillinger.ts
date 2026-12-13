@@ -2,6 +2,8 @@
 // Startverdiene settes allerede i <head> (Grunnside.astro), så siden ikke blinker.
 // Når noe endres, sendes hendelsen «innstillinger-endret», så meny og kodeblokker holder seg like.
 
+import { t } from '../i18n';
+
 export type Sprak = 'en' | 'nb';
 export type Skrivemate = 'camel' | 'snake';
 
@@ -9,8 +11,8 @@ export const NOKKEL_KODESTIL = 'fagkroken-kodestil';
 export const NOKKEL_SKJULTE_FAG = 'fagkroken-skjulte-fag';
 export const HENDELSE = 'innstillinger-endret';
 
-export const sprakNavn: Record<Sprak, string> = { en: 'Engelske navn', nb: 'Norske navn' };
-export const skrivemateNavn: Record<Skrivemate, string> = { camel: 'camelCase', snake: 'snake_case' };
+export const sprakNavn: Record<Sprak, string> = { en: t.kodestil.en, nb: t.kodestil.nb };
+export const skrivemateNavn: Record<Skrivemate, string> = { camel: t.kodestil.camel, snake: t.kodestil.snake };
 
 function lagre(nokkel: string, verdi: string) {
     try {

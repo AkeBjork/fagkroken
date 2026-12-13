@@ -3,6 +3,7 @@
 import type { GetStaticPaths } from 'astro';
 import Grunnside from '../../../layouts/Grunnside.astro';
 import { fagAttributt, fagForUnderemne, hentInnhold, lenke } from '../../../lib/innhold';
+import { liste, t } from '../../../i18n';
 
 export const getStaticPaths = (async () => {
     const { emner } = await hentInnhold();
@@ -19,8 +20,8 @@ const kapitler = bokkobling.filter((k) => k.data.emner.includes(emne.id));
 <Grunnside tittel={emne.data.tittel}>
     <h1>{emne.data.tittel}</h1>
     <p>
-        Fag: {emne.data.fag.map(kortnavn).join(' og ')}
-        {emne.data.type === 'fordypning' && <span> · Fordypning</span>}
+        {t.emner.fag}: {liste(emne.data.fag.map(kortnavn))}
+        {emne.data.type === 'fordypning' && <span> · {t.emner.fordypning}</span>}
     </p>
 
     {
@@ -29,12 +30,12 @@ const kapitler = bokkobling.filter((k) => k.data.emner.includes(emne.id));
                 {emne.data.underemner.map((u) => {
                     const fagListe = fagForUnderemne(emne, u);
                     const delvis = fagListe.length < emne.data.fag.length;
-                    const merke = delvis ? ` (bare ${fagListe.map(kortnavn).join(', ')})` : '';
+                    const merke = delvis ? ` ${t.emner.bareMerke(liste(fagListe.map(kortnavn)))}` : '';
                     const dataFag = delvis ? fagAttributt(fagListe) : undefined;
                     return harTekst(u.id) ? (
                         <li data-fag={dataFag}><a href={lenke(`emner/${emne.id}/${u.id}/`)}>{u.tittel}</a>{merke}</li>
                     ) : (
-                        <li data-fag={dataFag}>{u.tittel}{merke} – kommer senere</li>
+                        <li data-fag={dataFag}>{u.tittel}{merke} – {t.emner.kommerSenere}</li>
                     );
                 })}
             </ul>
@@ -44,7 +45,7 @@ const kapitler = bokkobling.filter((k) => k.data.emner.includes(emne.id));
     {
         kapitler.length > 0 && (
             <p>
-                I læreboka: {kapitler.map((k) => `${kortnavn(k.data.fag)} ${k.data.kapittel}`).join(', ')}
+                {t.emner.iLaereboka}: {kapitler.map((k) => `${kortnavn(k.data.fag)} ${k.data.kapittel}`).join(', ')}
             </p>
         )
     }

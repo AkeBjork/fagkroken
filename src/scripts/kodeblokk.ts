@@ -10,6 +10,7 @@ import {
     type Skrivemate,
     type Sprak,
 } from './innstillinger';
+import { t } from '../i18n';
 
 const stilTekster: HTMLElement[] = [];
 const valgPaneler: HTMLElement[] = [];
@@ -83,7 +84,7 @@ function lagVerktoylinje(pre: HTMLPreElement) {
     const endre = document.createElement('button');
     endre.type = 'button';
     endre.className = 'kodestil-endre';
-    endre.textContent = 'Endre';
+    endre.textContent = t.kodestil.endre;
     endre.setAttribute('aria-expanded', 'false');
     stil.append(stilTekst, ' ', endre);
 
@@ -94,8 +95,8 @@ function lagVerktoylinje(pre: HTMLPreElement) {
     endre.setAttribute('aria-controls', panel.id);
     valgPaneler.push(panel);
     panel.append(
-        lagRadioGruppe<Sprak>('sprak', 'Navn i koden', sprakNavn, (v) => settKodestil(v, hentKodestil().skrivemate)),
-        lagRadioGruppe<Skrivemate>('skrivemate', 'Skrivemåte', skrivemateNavn, (v) =>
+        lagRadioGruppe<Sprak>('sprak', t.kodestil.navnIKoden, sprakNavn, (v) => settKodestil(v, hentKodestil().skrivemate)),
+        lagRadioGruppe<Skrivemate>('skrivemate', t.kodestil.skrivemate, skrivemateNavn, (v) =>
             settKodestil(hentKodestil().sprak, v),
         ),
     );
@@ -108,7 +109,7 @@ function lagVerktoylinje(pre: HTMLPreElement) {
     const knapp = document.createElement('button');
     knapp.type = 'button';
     knapp.className = 'kopier-knapp';
-    knapp.textContent = 'Kopier';
+    knapp.textContent = t.kopier.knapp;
     const status = document.createElement('span');
     status.className = 'skjult-for-oyet';
     status.setAttribute('role', 'status');
@@ -116,15 +117,15 @@ function lagVerktoylinje(pre: HTMLPreElement) {
     knapp.addEventListener('click', async () => {
         try {
             await navigator.clipboard.writeText(hentKode(pre));
-            knapp.textContent = 'Kopiert ✓';
-            status.textContent = 'Koden er kopiert';
+            knapp.textContent = t.kopier.kopiert;
+            status.textContent = t.kopier.statusKopiert;
         } catch {
-            knapp.textContent = 'Kunne ikke kopiere';
-            status.textContent = 'Kunne ikke kopiere koden';
+            knapp.textContent = t.kopier.feilet;
+            status.textContent = t.kopier.statusFeilet;
         }
         window.clearTimeout(tidtaker);
         tidtaker = window.setTimeout(() => {
-            knapp.textContent = 'Kopier';
+            knapp.textContent = t.kopier.knapp;
             status.textContent = '';
         }, 2000);
     });
