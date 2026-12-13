@@ -1,9 +1,9 @@
 ---
 // Én side per underemne som har tekst i src/content/underemner/.
 import type { GetStaticPaths } from 'astro';
-import { render } from 'astro:content';
 import Grunnside from '../../../layouts/Grunnside.astro';
 import { hentInnhold, lenke } from '../../../lib/innhold';
+import { byttNavnIHtml } from '../../../lib/ordbok';
 
 export const getStaticPaths = (async () => {
     const { tekster } = await hentInnhold();
@@ -17,7 +17,8 @@ const { tekst } = Astro.props;
 const { emner } = await hentInnhold();
 const emne = emner.find((e) => e.id === Astro.params.emne)!;
 const under = emne.data.underemner.find((u) => u.id === Astro.params.underemne)!;
-const { Content } = await render(tekst);
+// Navn i koden og i `kode` i teksten følger kodevelgeren (B20, B24).
+const html = byttNavnIHtml(tekst.rendered?.html ?? '', `${tekst.id}.md`);
 ---
 
 <Grunnside tittel={`${under.tittel} – ${emne.data.tittel}`}>
@@ -30,5 +31,5 @@ const { Content } = await render(tekst);
             </p>
         )
     }
-    <Content />
+    <Fragment set:html={html} />
 </Grunnside>

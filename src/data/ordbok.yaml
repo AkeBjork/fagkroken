@@ -1,0 +1,7 @@
+# Felles ordbok for navn i koden (B20–B22, B27–B29b).
+# id: navnet slik det skrives i koden (engelsk, camelCase). Klasser med stor forbokstav, konstanter med store bokstaver.
+# en og nb: ordene navnet består av, med små bokstaver og uten æøå.
+# Kodevelgeren lager de fire variantene av ordene. Godkjenning av de norske navnene føres i det lokale verktøyet (B29b).
+
+- { id: number, en: [number], nb: [tall] }
+- { id: totalAmount, en: [total, amount], nb: [totalt, belop] }

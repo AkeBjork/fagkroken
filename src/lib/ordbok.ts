@@ -1,0 +1,162 @@
+// Ordboka for kodevelgeren: leser src/data/ordbok.yaml og lager de fire variantene av hvert navn.
+// Brukes både av Shiki-tillegget (kodeblokker) og av sidene (navn i teksten).
+import { readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { parse } from 'yaml';
+import { z } from 'astro/zod';
+
+export const kodestiler = ['en-camel', 'en-snake', 'nb-camel', 'nb-snake'] as const;
+export type Kodestil = (typeof kodestiler)[number];
+
+const ord = z.array(z.string().regex(/^[a-z0-9]+$/, 'Bare a–z og 0–9, uten æøå')).min(1);
+const skjema = z.array(
+    z.object({
+        id: z.string().regex(/^[A-Za-z][A-Za-z0-9_]*$/),
+        en: ord,
+        nb: ord,
+    }),
+);
+
+type Oppforing = z.infer<typeof skjema>[number];
+type Form = 'vanlig' | 'klasse' | 'konstant';
+
+const storForbokstav = (o: string) => o.charAt(0).toUpperCase() + o.slice(1);
+
+function formFor(id: string): Form {
+    if (/^[A-Z0-9_]+$/.test(id) && /[A-Z]/.test(id) && id.length > 1) return 'konstant';
+    if (/^[A-Z]/.test(id)) return 'klasse';
+    return 'vanlig';
+}
+
+/** Setter sammen ordene etter skrivemåten. Klasser og konstanter følger ikke valget (B28). */
+function settSammen(deler: string[], form: Form, skrivemate: 'camel' | 'snake'): string {
+    if (form === 'konstant') return deler.map((d) => d.toUpperCase()).join('_');
+    if (form === 'klasse') return deler.map(storForbokstav).join('');
+    if (skrivemate === 'snake') return deler.join('_');
+    return deler[0] + deler.slice(1).map(storForbokstav).join('');
+}
+
+export type Varianter = Record<Kodestil, string>;
+
+function lagVarianter(o: Oppforing): Varianter {
+    const form = formFor(o.id);
+    return {
+        'en-camel': settSammen(o.en, form, 'camel'),
+        'en-snake': settSammen(o.en, form, 'snake'),
+        'nb-camel': settSammen(o.nb, form, 'camel'),
+        'nb-snake': settSammen(o.nb, form, 'snake'),
+    };
+}
+
+let hurtiglager: { endret: number; kart: Map<string, Varianter> } | undefined;
+
+/** Leser og sjekker ordboka. Stopper byggingen med en norsk melding hvis noe er feil. */
+export function lesOrdbok(): Map<string, Varianter> {
+    // Fra prosjektmappen: import.meta.url peker et annet sted når sidene bygges.
+    const fil = join(process.cwd(), 'src', 'data', 'ordbok.yaml');
+    // Leses på nytt når filen er endret, så utviklingsserveren alltid bruker siste versjon.
+    const endret = statSync(fil).mtimeMs;
+    if (hurtiglager && hurtiglager.endret === endret) return hurtiglager.kart;
+    const resultat = skjema.safeParse(parse(readFileSync(fil, 'utf-8')));
+    if (!resultat.success) {
+        throw new Error(`Ordboka (src/data/ordbok.yaml) har feil:\n${resultat.error.message}`);
+    }
+    const kart = new Map<string, Varianter>();
+    const feil: string[] = [];
+    for (const o of resultat.data) {
+        if (kart.has(o.id)) feil.push(`«${o.id}» står to ganger.`);
+        const v = lagVarianter(o);
+        if (v['en-camel'] !== o.id) feil.push(`«${o.id}» stemmer ikke med de engelske ordene (blir «${v['en-camel']}»).`);
+        kart.set(o.id, v);
+    }
+    if (feil.length > 0) throw new Error(`Ordboka (src/data/ordbok.yaml) har feil:\n- ${feil.join('\n- ')}`);
+    hurtiglager = { endret, kart };
+    return kart;
+}
+
+const escape = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Regulært uttrykk som finner alle navn fra ordboka som hele ord. */
+export function navnemonster(ordbok: Map<string, Varianter>): RegExp | undefined {
+    if (ordbok.size === 0) return undefined;
+    const navn = [...ordbok.keys()].sort((a, b) => b.length - a.length).map(escape);
+    return new RegExp(`(?<![A-Za-z0-9_])(${navn.join('|')})(?![A-Za-z0-9_])`, 'g');
+}
+
+/** HTML for ett navn: alle fire variantene, der CSS viser den som er valgt. */
+export function navnHtml(v: Varianter): string {
+    return `<span class="kodenavn">${kodestiler.map((s) => `<span class="v-${s}">${v[s]}</span>`).join('')}</span>`;
+}
+
+/** Bytter navn i tekst mellom HTML-tagger, aldri inni selve taggene. */
+function byttITekstbiter(html: string, ordbok: Map<string, Varianter>, monster: RegExp): string {
+    return html
+        .split(/(<[^>]+>)/)
+        .map((bit) => (bit.startsWith('<') ? bit : bit.replace(monster, (navn) => navnHtml(ordbok.get(navn)!))))
+        .join('');
+}
+
+const dekodet = (t: string) =>
+    t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+
+/**
+ * Gjør navnene i en ferdig side klare for kodevelgeren (B20, B24, B27):
+ * både i kodeblokkene og i `kode` i teksten. Skjer hver gang siden bygges,
+ * så endringer i ordboka alltid kommer med.
+ * Varsler om navn som lages i koden, men mangler i ordboka.
+ */
+export function byttNavnIHtml(html: string, kilde: string): string {
+    const ordbok = lesOrdbok();
+    const monster = navnemonster(ordbok);
+
+    // Kodeblokker med linjenummer (utskrift fra programmet har ingen navn å bytte).
+    html = html.replace(
+        /(<pre[^>]*class="[^"]*med-linjenummer[^"]*"[^>]*data-language="([^"]*)"[^>]*>)([\s\S]*?)(<\/pre>)/g,
+        (_alt, start: string, sprak: string, innhold: string, slutt: string) => {
+            const kode = dekodet(
+                innhold.replace(/<span class="linjenummer"[^>]*>\d+<\/span>/g, '').replace(/<[^>]+>/g, ''),
+            );
+            const mangler = manglendeNavn(kode, sprak, ordbok);
+            if (mangler.length > 0) {
+                console.warn(`[kodevelger] ${kilde}: navn som mangler i src/data/ordbok.yaml: ${mangler.join(', ')}`);
+            }
+            return start + (monster ? byttITekstbiter(innhold, ordbok, monster) : innhold) + slutt;
+        },
+    );
+
+    // `kode` i teksten
+    if (monster) {
+        html = html.replace(/<code>([^<]*)<\/code>/g, (_alt, innhold: string) => `<code>${innhold.replace(monster, (navn) => navnHtml(ordbok.get(navn)!))}</code>`);
+    }
+    return html;
+}
+
+// Enkel sjekk av navn som lages i koden, men mangler i ordboka (B27).
+const deklarasjoner: Record<string, RegExp[]> = {
+    js: [/\b(?:let|const|var|function|class)\s+([A-Za-z_$][\w$]*)/g, /\bfunction\s*[\w$]*\s*\(([^)]*)\)/g],
+    python: [
+        /^\s*([A-Za-z_]\w*)\s*=(?!=)/gm,
+        /\b(?:def|class)\s+([A-Za-z_]\w*)/g,
+        /\bfor\s+([A-Za-z_]\w*)\s+in\b/g,
+        /\bdef\s+\w+\s*\(([^)]*)\)/g,
+    ],
+};
+deklarasjoner.javascript = deklarasjoner.js;
+deklarasjoner.py = deklarasjoner.python;
+
+const ignorer = new Set(['self', 'cls', '_']);
+
+export function manglendeNavn(kode: string, sprak: string, ordbok: Map<string, Varianter>): string[] {
+    const monstre = deklarasjoner[sprak];
+    if (!monstre) return [];
+    const funnet = new Set<string>();
+    for (const m of monstre) {
+        for (const treff of kode.matchAll(m)) {
+            for (const del of treff[1].split(',')) {
+                const navn = del.split(/[=:]/)[0].trim();
+                if (navn && /^[A-Za-z_$][\w$]*$/.test(navn) && !ignorer.has(navn) && !ordbok.has(navn)) funnet.add(navn);
+            }
+        }
+    }
+    return [...funnet];
+}

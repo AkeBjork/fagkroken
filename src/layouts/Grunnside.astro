@@ -19,6 +19,13 @@ const sidetittel = tittel === 'Fagkroken' ? tittel : `${tittel} – Fagkroken`;
         <meta name="robots" content="noindex, nofollow" />
         <link rel="icon" type="image/svg+xml" href={lenke('favicon.svg')} />
         <title>{sidetittel}</title>
+        <script is:inline>
+            // Setter kodestilen før siden tegnes, så navnene ikke blinker (B08, B20).
+            try {
+                var stil = localStorage.getItem('fagkroken-kodestil');
+                if (/^(en|nb)-(camel|snake)$/.test(stil)) document.documentElement.dataset.kodestil = stil;
+            } catch (e) {}
+        </script>
     </head>
     <body>
         <header>
@@ -36,7 +43,7 @@ const sidetittel = tittel === 'Fagkroken' ? tittel : `${tittel} – Fagkroken`;
             <p>Laget av Stein.</p>
         </footer>
         <script>
-            import '../scripts/kopier.ts';
+            import '../scripts/kodeblokk.ts';
         </script>
     </body>
 </html>

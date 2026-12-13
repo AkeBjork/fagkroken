@@ -4,7 +4,7 @@ kvalitetssikret: false
 
 *Plassholdertekst for å teste strukturen. Den byttes ut i iterasjon 5.*
 
-En `while`-løkke gjentar kode så lenge en betingelse er sann.
+En `while`-løkke gjentar kode så lenge en betingelse er sann. Her dobles `totalAmount` helt til verdien er over 100.
 
 ## JavaScript
 

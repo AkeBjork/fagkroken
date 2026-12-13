@@ -9,21 +9,55 @@ pre.med-linjenummer .linjenummer {
     user-select: none;
 }
 
-/* Knappen står i en egen linje over koden, så den aldri dekker koden på smale skjermer. */
+/* Kodevelgeren (B20, B27): hvert navn har fire varianter, og bare den valgte vises.
+   Uten valg (eller uten JavaScript) vises engelsk camelCase. */
+.kodenavn > span {
+    display: none;
+}
+
+:root:not([data-kodestil]) .kodenavn > .v-en-camel,
+[data-kodestil='en-camel'] .kodenavn > .v-en-camel,
+[data-kodestil='en-snake'] .kodenavn > .v-en-snake,
+[data-kodestil='nb-camel'] .kodenavn > .v-nb-camel,
+[data-kodestil='nb-snake'] .kodenavn > .v-nb-snake {
+    display: inline;
+}
+
+/* Verktøylinja står over koden, så den aldri dekker koden på smale skjermer. */
 .kodeblokk-verktoy {
     display: flex;
-    justify-content: flex-end;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.kodestil {
+    margin: 0;
 }
 
 .kodeblokk pre {
     margin-top: 0;
 }
 
-.kopier-knapp {
+.kopier-knapp,
+.kodestil-endre {
     min-height: 2.75rem; /* stort nok trykkområde på mobil */
     padding: 0 1rem;
     font: inherit;
     cursor: pointer;
+}
+
+.kodestil-valg fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.kodestil-valg label {
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
 }
 
 .skjult-for-oyet {
