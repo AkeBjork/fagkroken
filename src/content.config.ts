@@ -54,4 +54,21 @@ const underemner = defineCollection({
     }),
 });
 
-export const collections = { fag, emner, bokkobling, underemner };
+// Begrepslisten (B13, B13b, B14d). Godkjenningen ligger her, kommentarene bare lokalt.
+const begreper = defineCollection({
+    loader: file('src/data/begreper.yaml'),
+    schema: z.object({
+        begrep: z.string(),
+        definisjon: z.string(),
+        kilde: z.object({
+            type: z.enum(['laereboka', 'udir', 'dokumentasjon', 'laereren']),
+            tekst: z.string().optional(),
+            lenke: z.url().optional(),
+        }),
+        fag: z.array(z.string()).min(1),
+        emne: z.string(),
+        godkjent: z.boolean().default(false),
+    }),
+});
+
+export const collections = { fag, emner, bokkobling, underemner, begreper };

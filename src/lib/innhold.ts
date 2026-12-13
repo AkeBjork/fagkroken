@@ -13,13 +13,14 @@ export async function hentInnhold() {
     const emner = await getCollection('emner');
     const bokkobling = await getCollection('bokkobling');
     const tekster = await getCollection('underemner');
+    const begreper = await getCollection('begreper');
 
     if (!sjekket) {
-        sjekkSammenheng(fag, emner, bokkobling, tekster);
+        sjekkSammenheng(fag, emner, bokkobling, tekster, begreper);
         sjekket = true;
     }
 
-    return { fag, emner, bokkobling, tekster };
+    return { fag, emner, bokkobling, tekster, begreper };
 }
 
 function sjekkSammenheng(
@@ -27,10 +28,18 @@ function sjekkSammenheng(
     emner: Emne[],
     bokkobling: CollectionEntry<'bokkobling'>[],
     tekster: CollectionEntry<'underemner'>[],
+    begreper: CollectionEntry<'begreper'>[],
 ) {
     const feil: string[] = [];
     const fagId = new Set(fag.map((f) => f.id));
     const emneId = new Set(emner.map((e) => e.id));
+
+    for (const b of begreper) {
+        if (!emneId.has(b.data.emne)) feil.push(`Begrepet «${b.id}» viser til emnet «${b.data.emne}», som ikke finnes.`);
+        for (const f of b.data.fag) {
+            if (!fagId.has(f)) feil.push(`Begrepet «${b.id}» viser til faget «${f}», som ikke finnes.`);
+        }
+    }
 
     for (const emne of emner) {
         for (const f of emne.data.fag) {

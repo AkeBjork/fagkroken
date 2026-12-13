@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="nb">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex, nofollow" />
+        <title>Godkjenning – Fagkroken</title>
+        <link rel="stylesheet" href="/godkjenn.css" />
+        <script src="/godkjenn.js" defer></script>
+    </head>
+    <body>
+        <header>
+            <h1>Godkjenning</h1>
+            <p>
+                Godkjent eller ikke godkjent lagres i repoet. Kommentarene lagres bare på denne PC-en og lastes aldri
+                opp. Skriv aldri noe om elever i kommentarene.
+            </p>
+            <label><input type="checkbox" id="bare-ikke-godkjente" /> Vis bare det som ikke er godkjent</label>
+            <p id="status" role="status"></p>
+        </header>
+        <main>
+            <section aria-labelledby="begreper-tittel">
+                <h2 id="begreper-tittel">Begreper</h2>
+                <div id="begreper"></div>
+            </section>
+            <section aria-labelledby="ordbok-tittel">
+                <h2 id="ordbok-tittel">Navn i ordboka</h2>
+                <div id="ordbok"></div>
+            </section>
+        </main>
+    </body>
+</html>

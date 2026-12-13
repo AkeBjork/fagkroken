@@ -1,0 +1,28 @@
+# Begrepslisten (B13, B13b). Definisjonene skrives alltid med egne ord.
+# kilde.type: laereboka, udir, dokumentasjon eller laereren. Lenke er valgfri.
+# godkjent settes av læreren i verktøyet (npm run godkjenn). Kommentarer lagres bare lokalt (B14d).
+# Begrepene under er plassholdere for å teste formatet. De byttes ut i iterasjon 4.
+
+- id: lokke
+  begrep: løkke
+  definisjon: Kode som gjentas, enten et bestemt antall ganger eller så lenge en betingelse er sann.
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: lokker
+  godkjent: false
+
+- id: variabel
+  begrep: variabel
+  definisjon: Et navn som peker på en verdi, slik at programmet kan lagre verdien og bruke den senere.
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: variabler
+  godkjent: false
+
+- id: betingelse
+  begrep: betingelse
+  definisjon: Et uttrykk som er enten sant eller usant, og som avgjør hva programmet gjør videre.
+  kilde: {type: dokumentasjon, tekst: Python-dokumentasjonen, lenke: 'https://docs.python.org/3/tutorial/controlflow.html'}
+  fag: [it1, it2]
+  emne: valg
+  godkjent: false

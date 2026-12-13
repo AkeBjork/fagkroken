@@ -38,3 +38,5 @@ Les `README.md`, `01_beslutninger.md` og den aktive iterasjonen i `iterasjoner/`
 
 - Astro-dokumentasjon: bruk MCP-serveren `astro-docs` i stedet for å gjette.
 - Test visuelt med Playwright på mobil- og PC-størrelse.
+- `npm test` bygger siden og kjører alle testene (axe-core, kodevelger, fagvelger). Testene kjøres også på GitHub før publisering.
+- `npm run godkjenn` starter læreren sitt lokale verktøy for å godkjenne begreper og ordboka. Claude godkjenner aldri på vegne av læreren.

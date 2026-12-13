@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "astro build && playwright test",
-    "test:raskt": "playwright test"
+    "test:raskt": "playwright test",
+    "godkjenn": "node verktoy/godkjenn.mjs"
   },
   "dependencies": {
     "astro": "^7.5.1",

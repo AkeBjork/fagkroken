@@ -33,3 +33,6 @@ CLAUDE.local.md
 # Testresultater fra Playwright
 test-results/
 playwright-report/
+
+# Godkjenningsverktøyet: lærerens kommentarer, lastes aldri opp (B14d)
+.lokal/
