@@ -67,6 +67,8 @@ const begreper = defineCollection({
         }),
         fag: z.array(z.string()).min(1),
         emne: z.string(),
+        // Lenke til en bredere forklaring, skrevet som emne/underemne.
+        lesMer: z.string().regex(/^[a-z0-9-]+\/[a-z0-9-]+$/).optional(),
         godkjent: z.boolean().default(false),
     }),
 });

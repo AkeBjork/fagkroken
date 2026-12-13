@@ -1,15 +1,15 @@
 # Begrepslisten (B13, B13b). Definisjonene skrives alltid med egne ord.
 # kilde.type: laereboka, udir, dokumentasjon eller laereren. Lenke er valgfri.
+# lesMer: valgfri lenke til en bredere forklaring, skrevet som emne/underemne.
 # godkjent settes av læreren i verktøyet (npm run godkjenn). Kommentarer lagres bare lokalt (B14d).
-# Begrepene under er plassholdere for å teste formatet. De byttes ut i iterasjon 4.
 
 - id: lokke
   begrep: løkke
-  definisjon: Kode som gjentas, enten et bestemt antall ganger eller så lenge en betingelse er sann.
+  definisjon: Kode som gjentas, enten et bestemt antall ganger (for-løkker) eller så lenge en betingelse er sann (while-løkke).
   kilde: {type: laereren}
   fag: [it1, it2]
   emne: lokker
-  godkjent: false
+  godkjent: true
 
 - id: variabel
   begrep: variabel
@@ -17,7 +17,8 @@
   kilde: {type: laereren}
   fag: [it1, it2]
   emne: variabler
-  godkjent: false
+  lesMer: variabler/minnet
+  godkjent: true
 
 - id: betingelse
   begrep: betingelse
@@ -25,4 +26,4 @@
   kilde: {type: dokumentasjon, tekst: Python-dokumentasjonen, lenke: 'https://docs.python.org/3/tutorial/controlflow.html'}
   fag: [it1, it2]
   emne: valg
-  godkjent: false
+  godkjent: true

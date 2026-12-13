@@ -4,5 +4,5 @@
 # godkjent: om læreren har godkjent de norske navnene (B29b, B14d). Settes i verktøyet (npm run godkjenn).
 # Kodevelgeren lager de fire variantene av ordene.
 
-- {id: number, en: [number], nb: [tall], godkjent: false}
-- {id: totalAmount, en: [total, amount], nb: [totalt, belop], godkjent: false}
+- {id: number, en: [number], nb: [tall], godkjent: true}
+- {id: totalAmount, en: [total, amount], nb: [totalt, belop], godkjent: true}

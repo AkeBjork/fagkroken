@@ -11,6 +11,7 @@
   type: standard
   underemner:
     - { id: variabler, tittel: Variabler }
+    - { id: minnet, tittel: Variabler i minnet }
     - { id: datatyper, tittel: Datatyper }
     - { id: operatorer, tittel: Operatorer }
     - { id: tekst, tittel: Tekst }

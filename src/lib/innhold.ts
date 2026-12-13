@@ -36,6 +36,11 @@ function sjekkSammenheng(
 
     for (const b of begreper) {
         if (!emneId.has(b.data.emne)) feil.push(`Begrepet «${b.id}» viser til emnet «${b.data.emne}», som ikke finnes.`);
+        if (b.data.lesMer) {
+            const [e, u] = b.data.lesMer.split('/');
+            const finnes = emner.find((x) => x.id === e)?.data.underemner.some((x) => x.id === u);
+            if (!finnes) feil.push(`Begrepet «${b.id}» har «les mer» til «${b.data.lesMer}», som ikke finnes.`);
+        }
         for (const f of b.data.fag) {
             if (!fagId.has(f)) feil.push(`Begrepet «${b.id}» viser til faget «${f}», som ikke finnes.`);
         }
