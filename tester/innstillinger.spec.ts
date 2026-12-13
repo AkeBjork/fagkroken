@@ -82,6 +82,6 @@ test('uten JavaScript vises alt, med engelsk camelCase', async ({ browser }) => 
     await page.goto(whileSide);
     await expect(page.locator('pre').first()).toContainText('let totalAmount = 1;', { useInnerText: true });
     await expect(page.getByRole('heading', { name: 'Python' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Emner' })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Hovedmeny' }).getByRole('link', { name: 'Emner' })).toBeVisible();
     await context.close();
 });

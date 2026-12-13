@@ -1,11 +1,46 @@
-/* Kodeblokker. Midlertidig utseende: farger og avstander flyttes til design tokens i iterasjon 3. */
+/* Kodeblokker: en hvit lapp «limt inn» på arket, med fargene fra standardtemaet i VS Code (B76).
+   Shiki lager to fargesett (light-plus og dark-plus), og light-dark() velger etter modus. */
+
+pre.astro-code {
+    margin: var(--rom-5) 0;
+    padding: var(--rom-4) var(--rom-4) var(--rom-4) var(--rom-3);
+    overflow-x: auto;
+    font-family: var(--skrift-kode);
+    font-size: var(--str-kode);
+    line-height: 1.6;
+    tab-size: 4;
+    color: var(--kode-tekst);
+    background: var(--kode-bunn);
+    border: var(--strek-bredde) solid var(--strek);
+    border-radius: var(--hjorne-stor);
+    box-shadow: var(--skygge-lapp);
+}
+
+pre.astro-code span {
+    color: light-dark(var(--shiki-light), var(--shiki-dark));
+    font-style: light-dark(var(--shiki-light-font-style), var(--shiki-dark-font-style));
+}
+
+pre.astro-code code {
+    font-family: inherit;
+}
+
+/* Utskrift fra programmet (språket «text»): ingen linjenummer, ser ut som terminalen. */
+pre.astro-code:not(.med-linjenummer) {
+    padding-left: var(--rom-4);
+    background: var(--flate);
+    color: var(--blekk);
+    box-shadow: none;
+    border-style: dashed;
+    border-color: var(--strek-tydelig);
+}
 
 pre.med-linjenummer .linjenummer {
     display: inline-block;
     min-width: 2ch;
-    margin-right: 1.5ch;
+    margin-right: 2ch;
     text-align: right;
-    color: #9ca3af;
+    color: var(--linjenummer);
     user-select: none;
 }
 
@@ -23,48 +58,102 @@ pre.med-linjenummer .linjenummer {
     display: inline;
 }
 
-/* Verktøylinja står over koden, så den aldri dekker koden på smale skjermer. */
+/* Lappen med verktøylinje over koden. Verktøylinja står over koden, så den aldri dekker koden på mobil. */
+.kodeblokk {
+    margin: var(--rom-5) 0;
+    background: var(--kode-bunn);
+    border: var(--strek-bredde) solid var(--strek);
+    border-radius: var(--hjorne-stor);
+    box-shadow: var(--skygge-lapp);
+    overflow: hidden;
+}
+
+.kodeblokk pre.astro-code {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
 .kodeblokk-verktoy {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
+    gap: 0 var(--rom-2);
+    padding: 0 0 0 var(--rom-3);
+    font-size: var(--str-liten);
+    color: var(--blekk-dempet);
+    background: var(--ark-rute);
+    border-bottom: var(--strek-bredde) solid var(--strek);
 }
 
 .kodestil {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--rom-1);
     margin: 0;
-}
-
-.kodeblokk pre {
-    margin-top: 0;
 }
 
 .kopier-knapp,
 .kodestil-endre {
-    min-height: 2.75rem; /* stort nok trykkområde på mobil */
-    padding: 0 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rom-2);
+    min-height: var(--trykkflate);
+    padding: 0 var(--rom-2);
     font: inherit;
+    font-weight: var(--tykkelse-halvfet);
+    color: var(--penn);
+    background: transparent;
+    border: 0;
+    border-radius: var(--hjorne);
     cursor: pointer;
+    transition: background-color var(--tid-kort) var(--kurve-ut);
+}
+
+.kodestil-endre {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.kopier-knapp:hover,
+.kodestil-endre:hover {
+    background: var(--penn-svak);
+}
+
+.kopier-knapp:focus-visible,
+.kodestil-endre:focus-visible {
+    outline-offset: -3px;
+}
+
+.kodestil-valg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--rom-6);
+    padding: var(--rom-3) var(--rom-4) var(--rom-1);
+    background: var(--ark-rute);
+    border-bottom: var(--strek-bredde) solid var(--strek);
+}
+
+.kodestil-valg[hidden] {
+    display: none;
 }
 
 .kodestil-valg fieldset {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
+    margin-bottom: var(--rom-2);
 }
 
-.kodestil-valg label {
-    min-height: 2.75rem;
+.kodestil-valg fieldset label {
     display: inline-flex;
-    align-items: center;
+    margin-right: var(--rom-4);
 }
 
-.skjult-for-oyet {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+@media (max-width: 39.99rem) {
+    pre.astro-code {
+        font-size: 0.875rem;
+    }
 }

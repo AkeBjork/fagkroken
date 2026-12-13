@@ -1,12 +1,21 @@
 // Menyen øverst: åpne og lukke, og innstillingene for fag og kodestil.
 import {
     HENDELSE,
+    hentKodeskrift,
     hentKodestil,
     hentSkjulteFag,
+    hentSkrift,
+    hentTema,
+    settKodeskrift,
     settKodestil,
     settSkjulteFag,
+    settSkrift,
+    settTema,
+    type Kodeskrift,
+    type Skrift,
     type Skrivemate,
     type Sprak,
+    type Tema,
 } from './innstillinger';
 
 const knapp = document.querySelector<HTMLButtonElement>('.meny-knapp');
@@ -26,6 +35,13 @@ document.addEventListener('keydown', (e) => {
         settApen(false);
         knapp.focus();
     }
+});
+
+// Et klikk utenfor menyen lukker den, siden den ligger over innholdet.
+document.addEventListener('click', (e) => {
+    if (!knapp || !meny || knapp.getAttribute('aria-expanded') !== 'true') return;
+    const mal = e.target as Node;
+    if (!meny.contains(mal) && !knapp.contains(mal)) settApen(false);
 });
 
 // Fag
@@ -67,9 +83,28 @@ skrivemateValg.forEach((r) =>
     r.addEventListener('change', () => settKodestil(hentKodestil().sprak, r.value as Skrivemate)),
 );
 
+// Lys eller mørk, og skrift
+const temaValg = [...document.querySelectorAll<HTMLInputElement>('input[name="meny-tema"]')];
+const skriftValg = [...document.querySelectorAll<HTMLInputElement>('input[name="meny-skrift"]')];
+
+temaValg.forEach((r) => r.addEventListener('change', () => settTema(r.value as Tema)));
+skriftValg.forEach((r) => r.addEventListener('change', () => settSkrift(r.value as Skrift)));
+const kodeskriftValg = [...document.querySelectorAll<HTMLInputElement>('input[name="meny-kodeskrift"]')];
+kodeskriftValg.forEach((r) => r.addEventListener('change', () => settKodeskrift(r.value as Kodeskrift)));
+
+function oppdaterUtseende() {
+    const tema = hentTema();
+    const skrift = hentSkrift();
+    temaValg.forEach((r) => (r.checked = r.value === tema));
+    skriftValg.forEach((r) => (r.checked = r.value === skrift));
+    const kodeskrift = hentKodeskrift();
+    kodeskriftValg.forEach((r) => (r.checked = r.value === kodeskrift));
+}
+
 function oppdater() {
     oppdaterFag();
     oppdaterKodestil();
+    oppdaterUtseende();
 }
 
 oppdater();

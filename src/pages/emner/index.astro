@@ -9,14 +9,13 @@ const { fag, emner } = await hentInnhold();
 const felles = emner.filter((e) => e.data.type === 'standard' && e.data.fag.length > 1);
 const bareEttFag = (fagId: string, type: 'standard' | 'fordypning') =>
     emner.filter((e) => e.data.type === type && e.data.fag.length === 1 && e.data.fag[0] === fagId);
+const brodsmuler = [{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: t.emner.tittel }];
 ---
 
-<Grunnside tittel={t.emner.tittel}>
-    <h1>{t.emner.tittel}</h1>
-
+<Grunnside tittel={t.emner.tittel} brodsmuler={brodsmuler}>
     <section>
         <h2>{t.emner.felles(liste(fag.map((f) => f.data.kortnavn)))}</h2>
-        <ul>
+        <ul class="linjert to-spalter">
             {felles.map((e) => <li><a href={lenke(`emner/${e.id}/`)}>{e.data.tittel}</a></li>)}
         </ul>
     </section>
@@ -25,13 +24,13 @@ const bareEttFag = (fagId: string, type: 'standard' | 'fordypning') =>
         fag.map((f) => (
             <section data-fag={f.id}>
                 <h2>{t.emner.bare(f.data.kortnavn)}</h2>
-                <ul>
+                <ul class="linjert to-spalter">
                     {bareEttFag(f.id, 'standard').map((e) => (
                         <li><a href={lenke(`emner/${e.id}/`)}>{e.data.tittel}</a></li>
                     ))}
                 </ul>
                 <h3>{t.emner.fordypningI(f.data.kortnavn)}</h3>
-                <ul>
+                <ul class="linjert to-spalter">
                     {bareEttFag(f.id, 'fordypning').map((e) => (
                         <li><a href={lenke(`emner/${e.id}/`)}>{e.data.tittel}</a></li>
                     ))}

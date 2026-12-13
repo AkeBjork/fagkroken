@@ -1,0 +1,87 @@
+// Utseende og navigasjon (iterasjon 3): lys og mørk modus (B69), skrift (B73),
+// brødsmulesti og forrige/neste (B68), merket for innhold som ikke er kvalitetssikret (B15).
+import { expect, test } from '@playwright/test';
+
+const underemne = 'emner/lokker/while-lokker/';
+
+test('lys eller mørk følger maskinen, og valget i menyen huskes', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto(underemne);
+    const bakgrunn = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    expect(await bakgrunn()).not.toBe('rgb(255, 255, 255)');
+
+    await page.getByRole('button', { name: 'Meny' }).click();
+    await page.getByRole('radio', { name: 'Lys', exact: true }).check();
+    expect(await bakgrunn()).toBe('rgb(255, 255, 255)');
+
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-tema', 'lys');
+    expect(await bakgrunn()).toBe('rgb(255, 255, 255)');
+
+    await page.getByRole('button', { name: 'Meny' }).click();
+    await page.getByRole('radio', { name: 'Som på maskinen' }).check();
+    await expect(page.locator('html')).not.toHaveAttribute('data-tema');
+});
+
+test('skriften kan byttes i menyen og huskes', async ({ page }) => {
+    await page.goto(underemne);
+    const skrift = () => page.evaluate(() => getComputedStyle(document.body).fontFamily);
+    expect(await skrift()).toContain('Atkinson');
+    await page.getByRole('button', { name: 'Meny' }).click();
+    await page.getByRole('radio', { name: 'Lexend' }).check();
+    expect(await skrift()).toContain('Lexend');
+    await page.reload();
+    expect(await skrift()).toContain('Lexend');
+});
+
+test('skriften i koden kan byttes i menyen og huskes', async ({ page }) => {
+    await page.goto(underemne);
+    const skrift = () => page.evaluate(() => getComputedStyle(document.querySelector('pre')!).fontFamily);
+    expect(await skrift()).toContain('JetBrains Mono');
+    await page.getByRole('button', { name: 'Meny' }).click();
+    await page.getByRole('radio', { name: 'Cascadia Mono' }).check();
+    expect(await skrift()).toContain('Cascadia Mono');
+    await page.reload();
+    expect(await skrift()).toContain('Cascadia Mono');
+});
+
+test('brødsmulestien viser veien tilbake', async ({ page }) => {
+    await page.goto(underemne);
+    const sti = page.getByRole('navigation', { name: 'Brødsmulesti' });
+    await expect(sti.getByRole('link', { name: 'Emner' })).toBeVisible();
+    await expect(sti.getByRole('link', { name: 'Løkker' })).toBeVisible();
+    await expect(sti.locator('[aria-current="page"]')).toHaveText('while-løkker');
+    await sti.getByRole('link', { name: 'Løkker' }).click();
+    await expect(page).toHaveURL(/emner\/lokker\/$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Løkker');
+});
+
+test('forrige og neste går mellom underemnene', async ({ page }) => {
+    await page.goto(underemne);
+    const bla = page.getByRole('navigation', { name: 'Forrige og neste underemne' });
+    await bla.getByRole('link', { name: /for-løkker/ }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('for-løkker');
+    await page.getByRole('navigation', { name: 'Forrige og neste underemne' }).getByRole('link', { name: /while-løkker/ }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('while-løkker');
+});
+
+test('margen viser hvor du er i emnet', async ({ page }) => {
+    await page.goto(underemne);
+    const marg = page.getByRole('navigation', { name: 'Underemner i Løkker' });
+    await expect(marg.locator('[aria-current="page"]')).toHaveText('while-løkker');
+});
+
+test('innhold som ikke er kvalitetssikret, er merket med tekst', async ({ page }) => {
+    await page.goto(underemne);
+    await expect(page.locator('.utkast')).toContainText('Ikke kvalitetssikret');
+});
+
+test('hopp til innholdet er første lenke og flytter fokus', async ({ page, browserName }) => {
+    test.skip(test.info().project.name === 'mobil', 'Tastatur testes på PC');
+    await page.goto(underemne);
+    await page.keyboard.press('Tab');
+    const hopp = page.getByRole('link', { name: 'Hopp til innholdet' });
+    await expect(hopp).toBeFocused();
+    await hopp.press('Enter');
+    await expect(page.locator('main')).toBeFocused();
+});

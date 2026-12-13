@@ -8,8 +8,12 @@ export default defineConfig({
     base: '/fagkroken',
     markdown: {
         shikiConfig: {
-            // Midlertidig tema med god kontrast også på kommentarer (WCAG AA). Bestemmes i iterasjon 3.
-            theme: 'github-dark-default',
+            // Standardtemaet i VS Code, som elevene kjenner (B76). Lys og mørk modus velges med CSS (kode.css).
+            themes: {
+                light: 'light-plus',
+                dark: 'dark-plus',
+            },
+            defaultColor: false,
             transformers: [linjenummer()],
         },
     },

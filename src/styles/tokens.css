@@ -1,0 +1,118 @@
+/* Design tokens for Fagkroken (B65): alle farger, skrifter, størrelser og avstander kommer herfra.
+   Komponentene bruker bare disse variablene. Ingen nye farger per side, emne eller fag.
+
+   Retning: «Rutearket» (B75), en ryddig kladdebok. Hvitt ark, ruter bare i rammen,
+   tynn rød marglinje, blå penn som eneste aksentfarge.
+
+   Lys eller mørk modus følger maskinen (B69). Valget i menyen settes som data-tema på <html>.
+   light-dark(lys, mørk) velger verdi ut fra color-scheme. */
+
+:root {
+    color-scheme: light dark;
+
+    /* Farger. Kontrast mot --ark er sjekket for WCAG AA (tekst minst 4,5:1). */
+    --ark: light-dark(#ffffff, #161a22); /* arket, bakgrunnen for all tekst */
+    --ark-rute: light-dark(#f5f7fb, #1a1f29); /* bunnen i feltene med ruter */
+    --rute: light-dark(#e1e7f0, #262d3a); /* rutelinjene */
+    --flate: light-dark(#f1f4f8, #1e2430); /* rolige flater: utskrift, valgt rad */
+    --blekk: light-dark(#1e2430, #e6e9ef); /* brødtekst */
+    --blekk-dempet: light-dark(#535c6a, #a7b0be); /* hjelpetekst, brødsmulesti */
+    --penn: light-dark(#23408e, #a3b8f2); /* aksent: overskrifter, lenker, «her er du» */
+    --penn-sterk: light-dark(#18306f, #c4d2f7); /* lenker ved pekerhover */
+    --penn-svak: light-dark(#e7ecf8, #232c42); /* bakgrunn for valgt element */
+    --marg: light-dark(#c4544d, #b4605a); /* den røde marglinja (bare pynt, bærer ingen informasjon) */
+    --strek: light-dark(#cdd4de, #353d4c); /* tynne skillelinjer og rammer */
+    --strek-tydelig: light-dark(#6b7484, #8a93a3); /* rammer på knapper og felt (minst 3:1) */
+    --kode-bunn: light-dark(#ffffff, #1f1f1f); /* som editoren i VS Code */
+    --kode-tekst: light-dark(#1f1f1f, #d4d4d4);
+    --linjenummer: light-dark(#6e7681, #8b949e);
+    --skygge-farge: light-dark(rgb(30 36 48 / 0.12), rgb(0 0 0 / 0.45));
+
+    /* Skrift (B73). Atkinson Hyperlegible er standard (læreren valgte den). Lexend kan velges i menyen. */
+    --skrift-tekst: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+    --skrift-kode: 'JetBrains Mono', Consolas, ui-monospace, monospace; /* læreren valgte JetBrains Mono (B79) */
+
+    /* Skriftstørrelser (rem). Brødtekst 18 px. */
+    --str-liten: 0.875rem;
+    --str-litt-liten: 1rem;
+    --str-tekst: 1.125rem;
+    --str-h3: 1.25rem;
+    --str-h2: 1.625rem;
+    --str-h1: clamp(2.125rem, 1.5rem + 2.6vw, 3.25rem);
+    --str-kode: 0.9375rem;
+    --linjehoyde: 1.65;
+    --linjehoyde-tett: 1.15;
+    --tykkelse-tekst: 400;
+    --tykkelse-halvfet: 600;
+    --tykkelse-fet: 700;
+    --lesebredde: 66ch;
+
+    /* Avstander */
+    --rom-1: 0.25rem;
+    --rom-2: 0.5rem;
+    --rom-3: 0.75rem;
+    --rom-4: 1rem;
+    --rom-5: 1.5rem;
+    --rom-6: 2rem;
+    --rom-7: 3rem;
+    --rom-8: 4rem;
+
+    /* Rutearket */
+    --rute-storrelse: 22px;
+    --marg-bredde: 0rem; /* venstre marg (underemner). 0 på mobil */
+    --side-luft: var(--rom-4); /* luft mot kanten av skjermen */
+    --marg-mellomrom: var(--rom-5); /* fra marglinja til teksten */
+    --sidebredde: 80rem;
+
+    /* Former */
+    --hjorne: 4px;
+    --hjorne-stor: 6px;
+    --strek-bredde: 1px;
+    --fokus-bredde: 3px;
+    --trykkflate: 2.75rem; /* 44 px, godt over kravet på 24 px (WCAG 2.2) */
+    --skygge-lapp: 0 1px 2px var(--skygge-farge), 0 6px 16px -6px var(--skygge-farge);
+
+    /* Bevegelse. Slås av når maskinen ber om mindre bevegelse (B63). */
+    --tid-kort: 150ms;
+    --kurve-ut: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-tema='lys'] {
+    color-scheme: light;
+}
+
+:root[data-tema='mork'] {
+    color-scheme: dark;
+}
+
+:root[data-kodeskrift='cascadia'] {
+    --skrift-kode: 'Cascadia Mono', Consolas, ui-monospace, monospace;
+}
+
+:root[data-kodeskrift='source'] {
+    --skrift-kode: 'Source Code Pro', Consolas, ui-monospace, monospace;
+}
+
+:root[data-skrift='lexend'] {
+    --skrift-tekst: 'Lexend', system-ui, sans-serif;
+}
+
+@media (min-width: 40rem) {
+    :root {
+        --side-luft: var(--rom-6);
+        --marg-mellomrom: var(--rom-6);
+    }
+}
+
+@media (min-width: 64rem) {
+    :root {
+        --marg-bredde: 13rem;
+        --marg-mellomrom: var(--rom-7);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --tid-kort: 0ms;
+    }
+}

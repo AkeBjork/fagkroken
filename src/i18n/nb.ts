@@ -13,6 +13,24 @@ export const nb = {
         innstillinger: 'Innstillinger',
         visFag: 'Vis fag',
         minstEttFag: 'Minst ett fag må være valgt.',
+        tema: 'Lys eller mørk',
+        temaSystem: 'Som på maskinen',
+        temaLys: 'Lys',
+        temaMork: 'Mørk',
+        skrift: 'Skrift',
+        skriftLexend: 'Lexend',
+        skriftAtkinson: 'Atkinson Hyperlegible',
+        kodeskrift: 'Skrift i koden',
+    },
+
+    side: {
+        hoppTilInnhold: 'Hopp til innholdet',
+        brodsmulesti: 'Brødsmulesti',
+        underemner: (emne: string) => `Underemner i ${emne}`,
+        forrige: 'Forrige',
+        neste: 'Neste',
+        blaINavigasjon: 'Forrige og neste underemne',
+        kommer: 'kommer',
     },
 
     kodestil: {
@@ -35,6 +53,7 @@ export const nb = {
 
     forside: {
         underArbeid: 'Siden er under arbeid.',
+        ingress: 'Oppsummering og øving i Informasjonsteknologi 1 og 2. Emnene forklares steg for steg, med kode i JavaScript og Python.',
         seEmnene: 'Se emnene',
     },
 
@@ -52,7 +71,7 @@ export const nb = {
     },
 
     kvalitet: {
-        ikkeKvalitetssikret: 'Ikke kvalitetssikret:',
+        ikkeKvalitetssikret: 'Ikke kvalitetssikret.',
         forklaring: 'Denne teksten er laget med KI og er ikke gjennomgått av læreren ennå.',
     },
 };

@@ -1,18 +1,35 @@
 ---
-// Felles ramme for alle sider. Ennå uten design (det kommer i iterasjon 3).
-// Ikke søkbar med vilje (B04c, B04d): noindex og ingen beskrivelse for søkemotorer.
+// Felles ramme for alle sider: toppfeltet med ruter, brødsmulesti, tittel, margen og menyen.
+// Designretning «Rutearket» (B75). Ikke søkbar med vilje (B04c, B04d): noindex og ingen beskrivelse for søkemotorer.
 import { fagvelgerCss, hentInnhold, lenke } from '../lib/innhold';
 import { kodestiler } from '../lib/ordbok';
 import { sprakkode, t } from '../i18n';
+import '../styles/skrift.css';
+import '../styles/tokens.css';
 import '../styles/grunn.css';
 import '../styles/kode.css';
 
-interface Props {
-    tittel: string;
+export interface Brodsmule {
+    tekst: string;
+    href?: string;
 }
 
-const { tittel } = Astro.props;
+interface Props {
+    /** Tittelen i nettleserfanen og overskriften på siden. */
+    tittel: string;
+    /** Overskriften på siden, hvis den skal være annerledes enn tittelen i fanen. */
+    overskrift?: string;
+    /** Brødsmulesti (B68). Siste del er siden selv. */
+    brodsmuler?: Brodsmule[];
+    /** Kort tekst under overskriften. */
+    undertittel?: string;
+    /** Merk siden som ikke kvalitetssikret (B15). */
+    ikkeKvalitetssikret?: boolean;
+}
+
+const { tittel, overskrift = tittel, brodsmuler = [], undertittel, ikkeKvalitetssikret = false } = Astro.props;
 const sidetittel = tittel === t.sideNavn ? tittel : `${tittel} – ${t.sideNavn}`;
+const harMarg = Astro.slots.has('marg');
 
 const { fag } = await hentInnhold();
 const fagId = fag.map((f) => f.id);
@@ -28,13 +45,18 @@ const oppstart = JSON.stringify({ fag: fagId, kodestiler });
         <title>{sidetittel}</title>
         <style is:inline set:html={fagvelgerCss(fagId)}></style>
         <script is:inline define:vars={{ oppstart }}>
-            // Setter innstillingene før siden tegnes, så ingenting blinker (B08, B20, B23).
+            // Setter innstillingene før siden tegnes, så ingenting blinker (B08, B20, B23, B69).
             var rot = document.documentElement;
             rot.classList.add('js');
             try {
                 var o = JSON.parse(oppstart);
                 var stil = localStorage.getItem('fagkroken-kodestil');
                 if (o.kodestiler.indexOf(stil) !== -1) rot.dataset.kodestil = stil;
+                var tema = localStorage.getItem('fagkroken-tema');
+                if (tema === 'lys' || tema === 'mork') rot.dataset.tema = tema;
+                if (localStorage.getItem('fagkroken-skrift') === 'lexend') rot.dataset.skrift = 'lexend';
+                var kodeskrift = localStorage.getItem('fagkroken-kodeskrift');
+                if (kodeskrift === 'cascadia' || kodeskrift === 'source') rot.dataset.kodeskrift = kodeskrift;
                 var skjulte = JSON.parse(localStorage.getItem('fagkroken-skjulte-fag') || '[]');
                 var gyldige = o.fag.filter(function (f) { return skjulte.indexOf(f) !== -1; });
                 if (gyldige.length < o.fag.length) {
@@ -44,49 +66,111 @@ const oppstart = JSON.stringify({ fag: fagId, kodestiler });
         </script>
     </head>
     <body>
+        <a class="hopp" href="#innhold">{t.side.hoppTilInnhold}</a>
         <header class="topp">
-            <a class="topp-navn" href={lenke('/')}>{t.sideNavn}</a>
-            <button type="button" class="meny-knapp" aria-expanded="false" aria-controls="meny">
-                <span aria-hidden="true">☰</span> {t.meny.knapp}
-            </button>
-            <div id="meny" class="meny">
-                <nav aria-label={t.meny.hovedmeny}>
-                    <ul>
-                        <li><a href={lenke('/')}>{t.meny.forsiden}</a></li>
-                        <li><a href={lenke('emner/')}>{t.meny.emner}</a></li>
-                    </ul>
-                </nav>
-                <section class="innstillinger" aria-labelledby="innstillinger-tittel">
-                    <h2 id="innstillinger-tittel">{t.meny.innstillinger}</h2>
-                    <fieldset>
-                        <legend>{t.meny.visFag}</legend>
-                        {
-                            fag.map((f) => (
-                                <label>
-                                    <input type="checkbox" name="vis-fag" value={f.id} checked /> {f.data.navn} ({f.data.kortnavn})
-                                </label>
-                            ))
-                        }
-                        <p class="hjelpetekst">{t.meny.minstEttFag}</p>
-                    </fieldset>
-                    <fieldset>
-                        <legend>{t.kodestil.navnIKoden}</legend>
-                        <label><input type="radio" name="meny-sprak" value="en" checked /> {t.kodestil.en}</label>
-                        <label><input type="radio" name="meny-sprak" value="nb" /> {t.kodestil.nb}</label>
-                    </fieldset>
-                    <fieldset>
-                        <legend>{t.kodestil.skrivemate}</legend>
-                        <label><input type="radio" name="meny-skrivemate" value="camel" checked /> {t.kodestil.camel}</label>
-                        <label><input type="radio" name="meny-skrivemate" value="snake" /> {t.kodestil.snake}</label>
-                    </fieldset>
-                </section>
+            <div class="rad topp-linje">
+                <div class="topp-rad">
+                    <a class="merke" href={lenke('/')}>{t.sideNavn}</a>
+                    <button type="button" class="meny-knapp" aria-expanded="false" aria-controls="meny">
+                        <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+                        {t.meny.knapp}
+                    </button>
+                </div>
+                <div id="meny" class="meny">
+                    <nav aria-label={t.meny.hovedmeny}>
+                        <ul>
+                            <li><a href={lenke('/')}>{t.meny.forsiden}</a></li>
+                            <li><a href={lenke('emner/')}>{t.meny.emner}</a></li>
+                        </ul>
+                    </nav>
+                    <section class="innstillinger" aria-labelledby="innstillinger-tittel">
+                        <h2 id="innstillinger-tittel">{t.meny.innstillinger}</h2>
+                        <fieldset>
+                            <legend>{t.meny.visFag}</legend>
+                            {
+                                fag.map((f) => (
+                                    <label>
+                                        <input type="checkbox" name="vis-fag" value={f.id} checked /> {f.data.navn} ({f.data.kortnavn})
+                                    </label>
+                                ))
+                            }
+                            <p class="hjelpetekst">{t.meny.minstEttFag}</p>
+                        </fieldset>
+                        <fieldset>
+                            <legend>{t.kodestil.navnIKoden}</legend>
+                            <label><input type="radio" name="meny-sprak" value="en" checked /> {t.kodestil.en}</label>
+                            <label><input type="radio" name="meny-sprak" value="nb" /> {t.kodestil.nb}</label>
+                        </fieldset>
+                        <fieldset>
+                            <legend>{t.kodestil.skrivemate}</legend>
+                            <label><input type="radio" name="meny-skrivemate" value="camel" checked /> {t.kodestil.camel}</label>
+                            <label><input type="radio" name="meny-skrivemate" value="snake" /> {t.kodestil.snake}</label>
+                        </fieldset>
+                        <fieldset>
+                            <legend>{t.meny.tema}</legend>
+                            <label><input type="radio" name="meny-tema" value="system" checked /> {t.meny.temaSystem}</label>
+                            <label><input type="radio" name="meny-tema" value="lys" /> {t.meny.temaLys}</label>
+                            <label><input type="radio" name="meny-tema" value="mork" /> {t.meny.temaMork}</label>
+                        </fieldset>
+                        <fieldset>
+                            <legend>{t.meny.skrift}</legend>
+                            <label><input type="radio" name="meny-skrift" value="atkinson" checked /> {t.meny.skriftAtkinson}</label>
+                            <label><input type="radio" name="meny-skrift" value="lexend" /> {t.meny.skriftLexend}</label>
+                        </fieldset>
+                        <fieldset>
+                            <legend>{t.meny.kodeskrift}</legend>
+                            <label><input type="radio" name="meny-kodeskrift" value="jetbrains" checked /> JetBrains Mono</label>
+                            <label><input type="radio" name="meny-kodeskrift" value="cascadia" /> Cascadia Mono</label>
+                            <label><input type="radio" name="meny-kodeskrift" value="source" /> Source Code Pro</label>
+                        </fieldset>
+                    </section>
+                </div>
+            </div>
+            <div class="rad topp-tittel">
+                <div>
+                    {
+                        brodsmuler.length > 0 && (
+                            <nav class="brodsmuler" aria-label={t.side.brodsmulesti}>
+                                <ol>
+                                    {brodsmuler.map((b, i) =>
+                                        i === brodsmuler.length - 1 ? (
+                                            <li aria-current="page">{b.tekst}</li>
+                                        ) : (
+                                            <li><a href={b.href}>{b.tekst}</a></li>
+                                        ),
+                                    )}
+                                </ol>
+                            </nav>
+                        )
+                    }
+                    <h1>{overskrift}</h1>
+                    {undertittel && <p class="undertittel">{undertittel}</p>}
+                    {
+                        ikkeKvalitetssikret && (
+                            <p class="utkast">
+                                <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M4 20h4L19 9l-4-4L4 16v4z" />
+                                    <path d="M13.5 6.5l4 4" />
+                                </svg>
+                                <span>
+                                    <strong>{t.kvalitet.ikkeKvalitetssikret}</strong> {t.kvalitet.forklaring}
+                                </span>
+                            </p>
+                        )
+                    }
+                </div>
             </div>
         </header>
-        <main>
-            <slot />
-        </main>
-        <footer>
-            <p>{t.lagetAv}</p>
+        <div class="rad sideinnhold">
+            <main id="innhold" tabindex="-1">
+                <slot />
+            </main>
+            {harMarg && <slot name="marg" />}
+        </div>
+        <footer class="bunn">
+            <div class="rad">
+                <p>{t.lagetAv}</p>
+            </div>
         </footer>
         <script>
             import '../scripts/meny.ts';

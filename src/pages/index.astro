@@ -4,8 +4,7 @@ import { lenke } from '../lib/innhold';
 import { t } from '../i18n';
 ---
 
-<Grunnside tittel={t.sideNavn}>
-    <h1>{t.sideNavn}</h1>
+<Grunnside tittel={t.sideNavn} undertittel={t.forside.ingress}>
     <p>{t.forside.underArbeid}</p>
-    <p><a href={lenke('emner/')}>{t.forside.seEmnene}</a></p>
+    <p><a class="knapp" href={lenke('emner/')}>{t.forside.seEmnene}</a></p>
 </Grunnside>

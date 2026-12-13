@@ -36,3 +36,6 @@ playwright-report/
 
 # Godkjenningsverktøyet: lærerens kommentarer, lastes aldri opp (B14d)
 .lokal/
+
+# Impeccable: lokal hurtigbuffer
+.impeccable/hook.cache.json

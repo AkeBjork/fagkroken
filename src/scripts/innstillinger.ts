@@ -55,3 +55,70 @@ export function settSkjulteFag(alleFag: string[], skjulte: string[]) {
     lagre(NOKKEL_SKJULTE_FAG, JSON.stringify(skjulte));
     varsle();
 }
+
+// Lys eller mørk modus (B69). «system» følger maskinen og lagres som ingen verdi.
+export type Tema = 'system' | 'lys' | 'mork';
+export const NOKKEL_TEMA = 'fagkroken-tema';
+
+export function hentTema(): Tema {
+    const tema = document.documentElement.dataset.tema;
+    return tema === 'lys' || tema === 'mork' ? tema : 'system';
+}
+
+export function settTema(tema: Tema) {
+    if (tema === 'system') {
+        delete document.documentElement.dataset.tema;
+        fjern(NOKKEL_TEMA);
+    } else {
+        document.documentElement.dataset.tema = tema;
+        lagre(NOKKEL_TEMA, tema);
+    }
+    varsle();
+}
+
+// Skrift (B73). Atkinson Hyperlegible er standard. Lexend kan velges i menyen.
+export type Skrift = 'lexend' | 'atkinson';
+export const NOKKEL_SKRIFT = 'fagkroken-skrift';
+
+export function hentSkrift(): Skrift {
+    return document.documentElement.dataset.skrift === 'lexend' ? 'lexend' : 'atkinson';
+}
+
+export function settSkrift(skrift: Skrift) {
+    if (skrift === 'lexend') {
+        document.documentElement.dataset.skrift = 'lexend';
+        lagre(NOKKEL_SKRIFT, skrift);
+    } else {
+        delete document.documentElement.dataset.skrift;
+        fjern(NOKKEL_SKRIFT);
+    }
+    varsle();
+}
+
+// Skrift i koden (B79). JetBrains Mono er standard. Cascadia Mono og Source Code Pro kan velges.
+export type Kodeskrift = 'cascadia' | 'jetbrains' | 'source';
+export const NOKKEL_KODESKRIFT = 'fagkroken-kodeskrift';
+
+export function hentKodeskrift(): Kodeskrift {
+    const k = document.documentElement.dataset.kodeskrift;
+    return k === 'cascadia' || k === 'source' ? k : 'jetbrains';
+}
+
+export function settKodeskrift(skrift: Kodeskrift) {
+    if (skrift === 'jetbrains') {
+        delete document.documentElement.dataset.kodeskrift;
+        fjern(NOKKEL_KODESKRIFT);
+    } else {
+        document.documentElement.dataset.kodeskrift = skrift;
+        lagre(NOKKEL_KODESKRIFT, skrift);
+    }
+    varsle();
+}
+
+function fjern(nokkel: string) {
+    try {
+        localStorage.removeItem(nokkel);
+    } catch {
+        // Lagring kan være slått av.
+    }
+}

@@ -1,32 +1,332 @@
-/* Grunnoppsett for menyen. Midlertidig utseende: farger og avstander flyttes til design tokens i iterasjon 3.
-   Mobil først: menyen er en knapp som åpner et panel. */
+/* Grunnoppsett for alle sider: arket, toppfeltet med ruter, marglinja, menyen og teksten.
+   Mobil først. Alle verdier kommer fra tokens.css. */
 
-.topp {
+/* ---------- Grunnen ---------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scrollbar-color: var(--strek-tydelig) var(--ark);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
+    flex-direction: column;
+    background: var(--ark);
+    color: var(--blekk);
+    font-family: var(--skrift-tekst);
+    font-size: var(--str-tekst);
+    font-weight: var(--tykkelse-tekst);
+    line-height: var(--linjehoyde);
+    caret-color: var(--penn);
+}
+
+::selection {
+    background: var(--penn-svak);
+    color: var(--blekk);
+}
+
+:focus-visible {
+    outline: var(--fokus-bredde) solid var(--penn);
+    outline-offset: 2px;
+    border-radius: var(--hjorne);
+}
+
+h1,
+h2,
+h3,
+h4 {
+    line-height: var(--linjehoyde-tett);
+    text-wrap: balance;
+    font-weight: var(--tykkelse-fet);
+}
+
+h1 {
+    margin: 0;
+    font-size: var(--str-h1);
+    letter-spacing: -0.02em;
+    color: var(--penn);
+}
+
+h2 {
+    margin: var(--rom-7) 0 var(--rom-3);
+    font-size: var(--str-h2);
+    letter-spacing: -0.01em;
+    color: var(--penn);
+}
+
+h3 {
+    margin: var(--rom-6) 0 var(--rom-2);
+    font-size: var(--str-h3);
+}
+
+p,
+ul,
+ol {
+    margin: 0 0 var(--rom-4);
+}
+
+main p,
+main li {
+    max-width: var(--lesebredde);
+}
+
+a {
+    color: var(--penn);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+a:hover {
+    color: var(--penn-sterk);
+    text-decoration-thickness: 2px;
+}
+
+strong {
+    font-weight: var(--tykkelse-fet);
 }
 
 /* Trykkflater på minst 24 × 24 piksler (WCAG 2.2, 2.5.8) for lenker som ikke står inne i en setning. */
 :where(li, header, nav) a,
-p > a:only-child {
+:where(p > a:only-child) {
     display: inline-block;
     min-width: 1.5rem;
     min-height: 1.5rem;
-    line-height: 1.5rem;
 }
 
-.meny-knapp {
-    min-height: 2.75rem;
-    padding: 0 1rem;
+:not(pre) > code {
+    font-family: var(--skrift-kode);
+    font-size: 0.9em;
+    background: var(--flate);
+    border-radius: var(--hjorne);
+    padding: 0.1em 0.35em;
+}
+
+.skjult-for-oyet {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.ikon {
+    width: 1.25em;
+    height: 1.25em;
+    flex-shrink: 0;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- Hopp til innholdet ---------- */
+
+.hopp {
+    position: absolute;
+    left: var(--rom-4);
+    top: var(--rom-2);
+    z-index: 20;
+    padding: var(--rom-2) var(--rom-4);
+    background: var(--ark);
+    border: var(--strek-bredde) solid var(--penn);
+    border-radius: var(--hjorne);
+    transform: translateY(-200%);
+}
+
+.hopp:focus {
+    transform: none;
+}
+
+/* ---------- Arket: rader med marg og marglinje ---------- */
+
+/* Hver rad har samme kolonner, så den røde marglinja går sammenhengende fra toppen til bunnen. */
+.rad {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--marg-bredde) minmax(0, 1fr);
+    column-gap: var(--marg-mellomrom);
+    width: 100%;
+    max-width: var(--sidebredde);
+    margin-inline: auto;
+    padding-inline: var(--side-luft);
+}
+
+.rad > * {
+    grid-column: 2;
+    min-width: 0;
+}
+
+.rad::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--side-luft) + var(--marg-bredde) + var(--marg-mellomrom) / 2 - 1px);
+    width: 2px;
+    background: var(--marg);
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* ---------- Toppfeltet med ruter ---------- */
+
+.topp {
+    position: relative;
+    background-color: var(--ark-rute);
+    background-image:
+        linear-gradient(var(--rute) 1px, transparent 1px),
+        linear-gradient(90deg, var(--rute) 1px, transparent 1px);
+    background-size: var(--rute-storrelse) var(--rute-storrelse);
+    background-position: -1px -1px;
+    border-bottom: var(--strek-bredde) solid var(--strek);
+}
+
+.topp-linje {
+    padding-block: var(--rom-3);
+}
+
+.topp-rad {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--rom-3);
+}
+
+.merke {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--trykkflate);
+    font-size: var(--str-h3);
+    font-weight: var(--tykkelse-fet);
+    letter-spacing: -0.01em;
+    color: var(--penn);
+    text-decoration: none;
+}
+
+.merke:hover {
+    text-decoration: underline;
+}
+
+.topp-tittel {
+    padding-block: var(--rom-5) var(--rom-6);
+}
+
+@media (min-width: 64rem) {
+    .topp-tittel {
+        padding-block: var(--rom-6) var(--rom-7);
+    }
+}
+
+/* Brødsmulesti (B68) */
+.brodsmuler ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--rom-2);
+    margin: 0 0 var(--rom-2);
+    padding: 0;
+    list-style: none;
+    font-size: var(--str-litt-liten);
+    color: var(--blekk-dempet);
+}
+
+.brodsmuler li {
+    display: flex;
+    align-items: center;
+    gap: var(--rom-2);
+}
+
+.brodsmuler li + li::before {
+    content: '›' / '';
+    color: var(--blekk-dempet);
+}
+
+.brodsmuler a {
+    color: var(--blekk-dempet);
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+}
+
+.brodsmuler a:hover {
+    color: var(--penn);
+}
+
+.brodsmuler [aria-current='page'] {
+    color: var(--blekk);
+}
+
+.undertittel {
+    margin: var(--rom-3) 0 0;
+    color: var(--blekk-dempet);
+    max-width: var(--lesebredde);
+}
+
+/* Merket for innhold som ikke er kvalitetssikret (B15): stiplet ramme, ikon og tekst, ikke bare farge. */
+.utkast {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--rom-3);
+    margin: var(--rom-5) 0 0;
+    padding: var(--rom-3) var(--rom-4);
+    max-width: var(--lesebredde);
+    background: var(--ark);
+    border: 1.5px dashed var(--strek-tydelig);
+    border-radius: var(--hjorne-stor);
+    font-size: var(--str-litt-liten);
+    line-height: 1.5;
+}
+
+.utkast .ikon {
+    margin-top: 0.1em;
+    color: var(--blekk-dempet);
+}
+
+/* ---------- Menyen ---------- */
+
+.meny-knapp,
+.knapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--rom-2);
+    min-height: var(--trykkflate);
+    padding: 0 var(--rom-4);
     font: inherit;
+    font-size: var(--str-litt-liten);
+    font-weight: var(--tykkelse-halvfet);
+    color: var(--penn);
+    background: var(--ark);
+    border: 1.5px solid var(--penn);
+    border-radius: var(--hjorne);
     cursor: pointer;
+    text-decoration: none;
+    transition: background-color var(--tid-kort) var(--kurve-ut);
+}
+
+.meny-knapp:hover,
+.knapp:hover {
+    background: var(--penn-svak);
+    color: var(--penn);
+}
+
+.meny-knapp[aria-expanded='true'] {
+    background: var(--penn-svak);
 }
 
 .meny {
-    flex-basis: 100%;
+    margin-top: var(--rom-3);
 }
 
 /* Uten JavaScript vises menyen alltid, og knappen og innstillingene (som trenger JavaScript) skjules. */
@@ -39,25 +339,318 @@ p > a:only-child {
     display: none;
 }
 
-.meny nav a {
-    display: inline-block;
-    min-height: 2.75rem;
-    line-height: 2.75rem;
+:root.js .meny {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% - var(--rom-1));
+    right: var(--side-luft);
+    width: min(24rem, calc(100vw - 2 * var(--side-luft)));
+    max-height: calc(100vh - 5rem);
+    overflow-y: auto;
+    margin: 0;
+    padding: var(--rom-4) var(--rom-5) var(--rom-5);
+    background: var(--ark);
+    border: var(--strek-bredde) solid var(--strek);
+    border-radius: var(--hjorne-stor);
+    box-shadow: var(--skygge-lapp);
 }
 
-.innstillinger label {
+.topp-linje {
+    position: relative;
+}
+
+.meny nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--rom-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.meny nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--trykkflate);
+    font-weight: var(--tykkelse-halvfet);
+}
+
+.innstillinger {
+    margin-top: var(--rom-3);
+    padding-top: var(--rom-3);
+    border-top: var(--strek-bredde) solid var(--strek);
+}
+
+.innstillinger h2 {
+    margin: 0 0 var(--rom-2);
+    font-size: var(--str-litt-liten);
+    color: var(--blekk);
+}
+
+.innstillinger fieldset,
+.kodestil-valg fieldset {
+    margin: 0 0 var(--rom-3);
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.innstillinger legend,
+.kodestil-valg legend {
+    padding: 0;
+    margin-bottom: var(--rom-1);
+    font-size: var(--str-liten);
+    font-weight: var(--tykkelse-halvfet);
+    color: var(--blekk-dempet);
+}
+
+.innstillinger label,
+.kodestil-valg label {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    min-height: 2.75rem;
+    gap: var(--rom-3);
+    min-height: var(--trykkflate);
+    font-size: var(--str-litt-liten);
+    cursor: pointer;
 }
 
-.innstillinger input {
+input[type='checkbox'],
+input[type='radio'] {
     width: 1.25rem;
     height: 1.25rem;
+    margin: 0;
+    accent-color: var(--penn);
+    flex-shrink: 0;
 }
 
 .hjelpetekst {
-    margin: 0.25rem 0 0;
-    font-size: 0.875rem;
+    margin: 0;
+    font-size: var(--str-liten);
+    color: var(--blekk-dempet);
+}
+
+/* ---------- Innholdet ---------- */
+
+.sideinnhold {
+    flex: 1;
+    padding-block: var(--rom-6) var(--rom-8);
+}
+
+main > :first-child {
+    margin-top: 0;
+}
+
+main ul,
+main ol {
+    padding-left: 1.25em;
+}
+
+main li {
+    margin-bottom: var(--rom-1);
+}
+
+/* Margen: underemnene i emnet. På mobil står den under teksten. */
+.i-margen {
+    margin-top: var(--rom-7);
+    padding-top: var(--rom-5);
+    border-top: var(--strek-bredde) solid var(--strek);
+}
+
+.i-margen h2 {
+    margin: 0 0 var(--rom-2);
+    font-size: var(--str-litt-liten);
+    color: var(--blekk-dempet);
+}
+
+.i-margen ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--str-litt-liten);
+    line-height: 1.35;
+}
+
+.i-margen li {
+    margin: 0;
+}
+
+.i-margen a,
+.i-margen .ikke-klar {
+    display: block;
+    padding: var(--rom-2) var(--rom-3);
+    margin-inline: calc(-1 * var(--rom-3));
+    border-radius: var(--hjorne);
+}
+
+.i-margen a {
+    color: var(--blekk);
+    text-decoration: none;
+}
+
+.i-margen a:hover {
+    color: var(--penn);
+    text-decoration: underline;
+}
+
+/* «Her er du»: som en strek med markeringstusj, og fet skrift. Ikke bare farge. */
+.i-margen a[aria-current='page'] {
+    background: var(--penn-svak);
+    color: var(--penn);
+    font-weight: var(--tykkelse-fet);
+}
+
+.i-margen .ikke-klar {
+    color: var(--blekk-dempet);
+}
+
+.ikke-klar-merke {
+    display: inline-block;
+    margin-left: var(--rom-1);
+    padding: 0 0.45em;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    white-space: nowrap;
+    border: 1px dashed var(--strek-tydelig);
+    border-radius: 999px;
+}
+
+@media (min-width: 64rem) {
+    .i-margen {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: start;
+        position: sticky;
+        top: var(--rom-5);
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+        text-align: right;
+    }
+
+    .i-margen a,
+    .i-margen .ikke-klar {
+        margin-inline: 0 calc(-1 * var(--rom-3));
+    }
+}
+
+/* Forrige og neste (B68) */
+.bla {
+    display: grid;
+    gap: var(--rom-3);
+    margin-top: var(--rom-7);
+    padding-top: var(--rom-5);
+    border-top: var(--strek-bredde) solid var(--strek);
+}
+
+@media (min-width: 40rem) {
+    .bla {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.bla a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rom-1);
+    padding: var(--rom-3) var(--rom-4);
+    border: var(--strek-bredde) solid var(--strek);
+    border-radius: var(--hjorne-stor);
+    text-decoration: none;
+    transition: border-color var(--tid-kort) var(--kurve-ut), background-color var(--tid-kort) var(--kurve-ut);
+}
+
+.bla a:hover {
+    border-color: var(--penn);
+    background: var(--penn-svak);
+}
+
+.bla .neste {
+    text-align: right;
+    grid-column: -2;
+}
+
+.bla small {
+    font-size: var(--str-liten);
+    color: var(--blekk-dempet);
+}
+
+.bla span {
+    font-weight: var(--tykkelse-halvfet);
+}
+
+/* Linjerte lister (emner og underemner), som linjene i en skrivebok */
+.linjert {
+    margin: 0 0 var(--rom-6);
+    padding: 0;
+    list-style: none;
+    max-width: var(--lesebredde);
+    border-top: var(--strek-bredde) solid var(--rute);
+}
+
+main .linjert li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--rom-2);
+    margin: 0;
+    padding: var(--rom-2) 0;
+    border-bottom: var(--strek-bredde) solid var(--rute);
+}
+
+/* Lenkene i listene er mørke, så de skiller seg fra de blå overskriftene. Blå og understrek ved pekerhover. */
+.linjert a {
+    font-weight: var(--tykkelse-halvfet);
+    color: var(--blekk);
+    text-decoration: none;
+}
+
+.linjert a:hover {
+    color: var(--penn);
+    text-decoration: underline;
+}
+
+.linjert .ikke-klar {
+    color: var(--blekk-dempet);
+}
+
+.linjert .fagmerke {
+    font-size: var(--str-liten);
+    color: var(--blekk-dempet);
+}
+
+@media (min-width: 48rem) {
+    .linjert.to-spalter {
+        max-width: none;
+        columns: 2;
+        column-gap: var(--rom-7);
+        border-top: 0;
+    }
+
+    .linjert.to-spalter li {
+        break-inside: avoid;
+    }
+}
+
+.fakta {
+    color: var(--blekk-dempet);
+    font-size: var(--str-litt-liten);
+}
+
+/* ---------- Bunnen ---------- */
+
+.bunn {
+    border-top: var(--strek-bredde) solid var(--strek);
+    background: var(--ark-rute);
+}
+
+.bunn p {
+    margin: 0;
+    padding-block: var(--rom-5);
+    font-size: var(--str-liten);
+    color: var(--blekk-dempet);
+}
+
+/* Fokus flyttes hit av «Hopp til innholdet». Selve hovedområdet trenger ingen ramme. */
+main:focus {
+    outline: none;
 }

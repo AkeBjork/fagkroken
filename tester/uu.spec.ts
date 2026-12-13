@@ -24,6 +24,15 @@ for (const side of sider) {
             expect(resultat.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
         });
 
+        test('har ingen brudd i mørk modus', async ({ page }) => {
+            await page.emulateMedia({ colorScheme: 'dark' });
+            await page.goto(side);
+            const resultat = await new AxeBuilder({ page })
+                .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+                .analyze();
+            expect(resultat.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+        });
+
         test('er ikke søkbar, er på norsk og ruller ikke sidelengs', async ({ page }) => {
             await page.goto(side);
             await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
