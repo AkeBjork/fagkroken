@@ -1,0 +1,41 @@
+---
+// Oversikt over alle emner, ordnet etter fag.
+import Grunnside from '../../layouts/Grunnside.astro';
+import { hentInnhold, lenke } from '../../lib/innhold';
+
+const { fag, emner } = await hentInnhold();
+
+const felles = emner.filter((e) => e.data.type === 'standard' && e.data.fag.length > 1);
+const bareEttFag = (fagId: string, type: 'standard' | 'fordypning') =>
+    emner.filter((e) => e.data.type === type && e.data.fag.length === 1 && e.data.fag[0] === fagId);
+---
+
+<Grunnside tittel="Emner">
+    <h1>Emner</h1>
+
+    <section>
+        <h2>Felles for {fag.map((f) => f.data.kortnavn).join(' og ')}</h2>
+        <ul>
+            {felles.map((e) => <li><a href={lenke(`emner/${e.id}/`)}>{e.data.tittel}</a></li>)}
+        </ul>
+    </section>
+
+    {
+        fag.map((f) => (
+            <section>
+                <h2>Bare {f.data.kortnavn}</h2>
+                <ul>
+                    {bareEttFag(f.id, 'standard').map((e) => (
+                        <li><a href={lenke(`emner/${e.id}/`)}>{e.data.tittel}</a></li>
+                    ))}
+                </ul>
+                <h3>Fordypning i {f.data.kortnavn}</h3>
+                <ul>
+                    {bareEttFag(f.id, 'fordypning').map((e) => (
+                        <li><a href={lenke(`emner/${e.id}/`)}>{e.data.tittel}</a></li>
+                    ))}
+                </ul>
+            </section>
+        ))
+    }
+</Grunnside>

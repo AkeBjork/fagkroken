@@ -1,0 +1,14 @@
+# Faglisten (B38). Et nytt fag legges til her, uten å endre koden.
+# Fagene har ingen egen farge (B66).
+
+- id: it1
+  navn: Informasjonsteknologi 1
+  kortnavn: IT1
+  programmeringssprak: [javascript]
+  rekkefolge: 1
+
+- id: it2
+  navn: Informasjonsteknologi 2
+  kortnavn: IT2
+  programmeringssprak: [python]
+  rekkefolge: 2

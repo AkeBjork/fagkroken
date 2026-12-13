@@ -1,0 +1,34 @@
+---
+// Én side per underemne som har tekst i src/content/underemner/.
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import Grunnside from '../../../layouts/Grunnside.astro';
+import { hentInnhold, lenke } from '../../../lib/innhold';
+
+export const getStaticPaths = (async () => {
+    const { tekster } = await hentInnhold();
+    return tekster.map((tekst) => {
+        const [emne, underemne] = tekst.id.split('/');
+        return { params: { emne, underemne }, props: { tekst } };
+    });
+}) satisfies GetStaticPaths;
+
+const { tekst } = Astro.props;
+const { emner } = await hentInnhold();
+const emne = emner.find((e) => e.id === Astro.params.emne)!;
+const under = emne.data.underemner.find((u) => u.id === Astro.params.underemne)!;
+const { Content } = await render(tekst);
+---
+
+<Grunnside tittel={`${under.tittel} – ${emne.data.tittel}`}>
+    <p><a href={lenke(`emner/${emne.id}/`)}>{emne.data.tittel}</a></p>
+    <h1>{under.tittel}</h1>
+    {
+        !tekst.data.kvalitetssikret && (
+            <p>
+                <strong>Ikke kvalitetssikret:</strong> Denne teksten er laget med KI og er ikke gjennomgått av læreren ennå.
+            </p>
+        )
+    }
+    <Content />
+</Grunnside>

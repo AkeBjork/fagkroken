@@ -1,0 +1,49 @@
+---
+// Én side per emne, med listen over underemner.
+import type { GetStaticPaths } from 'astro';
+import Grunnside from '../../../layouts/Grunnside.astro';
+import { fagForUnderemne, hentInnhold, lenke } from '../../../lib/innhold';
+
+export const getStaticPaths = (async () => {
+    const { emner } = await hentInnhold();
+    return emner.map((emne) => ({ params: { emne: emne.id } }));
+}) satisfies GetStaticPaths;
+
+const { fag, emner, bokkobling, tekster } = await hentInnhold();
+const emne = emner.find((e) => e.id === Astro.params.emne)!;
+const kortnavn = (id: string) => fag.find((f) => f.id === id)?.data.kortnavn ?? id;
+const harTekst = (underId: string) => tekster.some((t) => t.id === `${emne.id}/${underId}`);
+const kapitler = bokkobling.filter((k) => k.data.emner.includes(emne.id));
+---
+
+<Grunnside tittel={emne.data.tittel}>
+    <h1>{emne.data.tittel}</h1>
+    <p>
+        Fag: {emne.data.fag.map(kortnavn).join(' og ')}
+        {emne.data.type === 'fordypning' && <span> · Fordypning</span>}
+    </p>
+
+    {
+        emne.data.underemner.length > 0 && (
+            <ul>
+                {emne.data.underemner.map((u) => {
+                    const fagListe = fagForUnderemne(emne, u);
+                    const merke = fagListe.length < emne.data.fag.length ? ` (bare ${fagListe.map(kortnavn).join(', ')})` : '';
+                    return harTekst(u.id) ? (
+                        <li><a href={lenke(`emner/${emne.id}/${u.id}/`)}>{u.tittel}</a>{merke}</li>
+                    ) : (
+                        <li>{u.tittel}{merke} – kommer senere</li>
+                    );
+                })}
+            </ul>
+        )
+    }
+
+    {
+        kapitler.length > 0 && (
+            <p>
+                I læreboka: {kapitler.map((k) => `${kortnavn(k.data.fag)} ${k.data.kapittel}`).join(', ')}
+            </p>
+        )
+    }
+</Grunnside>

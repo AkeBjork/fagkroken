@@ -1,0 +1,36 @@
+/* Kodeblokker. Midlertidig utseende: farger og avstander flyttes til design tokens i iterasjon 3. */
+
+pre.med-linjenummer .linjenummer {
+    display: inline-block;
+    min-width: 2ch;
+    margin-right: 1.5ch;
+    text-align: right;
+    color: #9ca3af;
+    user-select: none;
+}
+
+/* Knappen står i en egen linje over koden, så den aldri dekker koden på smale skjermer. */
+.kodeblokk-verktoy {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.kodeblokk pre {
+    margin-top: 0;
+}
+
+.kopier-knapp {
+    min-height: 2.75rem; /* stort nok trykkområde på mobil */
+    padding: 0 1rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.skjult-for-oyet {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

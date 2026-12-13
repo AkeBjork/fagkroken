@@ -1,0 +1,57 @@
+// Innholdssamlingene til Fagkroken. Astro sjekker hver fil mot skjemaet når siden bygges.
+// Sammenhengen mellom samlingene (for eksempel at et emne finnes) sjekkes i src/lib/innhold.ts.
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
+import { file, glob } from 'astro/loaders';
+
+// Adresser: små bokstaver, tall og bindestrek, uten æøå (B10).
+const adresse = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Bare a–z, 0–9 og bindestrek');
+
+const fag = defineCollection({
+    loader: file('src/data/fag.yaml'),
+    schema: z.object({
+        navn: z.string(),
+        kortnavn: z.string(),
+        programmeringssprak: z.array(z.enum(['javascript', 'python'])),
+        rekkefolge: z.number(),
+    }),
+});
+
+const emner = defineCollection({
+    loader: file('src/data/emner.yaml'),
+    schema: z.object({
+        id: adresse,
+        tittel: z.string(),
+        fag: z.array(z.string()).min(1),
+        type: z.enum(['standard', 'fordypning']),
+        underemner: z.array(
+            z.object({
+                id: adresse,
+                tittel: z.string(),
+                fag: z.array(z.string()).min(1).optional(),
+            }),
+        ),
+    }),
+});
+
+const bokkobling = defineCollection({
+    loader: file('src/data/bokkobling.yaml'),
+    schema: z.object({
+        fag: z.string(),
+        kapittel: z.string(),
+        emner: z.array(z.string()).min(1),
+    }),
+});
+
+// Selve teksten i hvert underemne: src/content/underemner/<emne>/<underemne>.md
+const underemner = defineCollection({
+    loader: glob({ pattern: '**/*.md', base: './src/content/underemner' }),
+    schema: z.object({
+        // Innhold som læreren ikke har kvalitetssikret, merkes på siden (B15).
+        kvalitetssikret: z.boolean().default(false),
+        // Språkkode, klar for engelsk senere (B30).
+        sprak: z.enum(['nb', 'en']).default('nb'),
+    }),
+});
+
+export const collections = { fag, emner, bokkobling, underemner };

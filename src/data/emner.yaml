@@ -1,0 +1,295 @@
+# Alle emner og underemner (B10, B10b, B12b–B12d). Grunnlag: plan/09_emner.md.
+# id er adressen (/emner/<id>/<underemne>). Uten æøå, og endres ikke når den er i bruk.
+# fag: hvilke fag emnet hører til. Et underemne kan begrense seg til færre fag.
+# type: standard eller fordypning.
+
+# Felles emner
+
+- id: variabler
+  tittel: Variabler og datatyper
+  fag: [it1, it2]
+  type: standard
+  underemner:
+    - { id: variabler, tittel: Variabler }
+    - { id: datatyper, tittel: Datatyper }
+    - { id: operatorer, tittel: Operatorer }
+    - { id: tekst, tittel: Tekst }
+    - { id: f-strenger, tittel: f-strenger, fag: [it2] }
+    - { id: input, tittel: Input fra brukeren }
+
+- id: valg
+  tittel: Valg
+  fag: [it1, it2]
+  type: standard
+  underemner:
+    - { id: if-else, tittel: if og else }
+    - { id: sammenligning, tittel: Sammenligning }
+    - { id: logiske-operatorer, tittel: Logiske operatorer }
+    - { id: flytdiagram, tittel: Flytdiagram }
+
+- id: lokker
+  tittel: Løkker
+  fag: [it1, it2]
+  type: standard
+  underemner:
+    - { id: for-lokker, tittel: for-løkker }
+    - { id: while-lokker, tittel: while-løkker }
+    - { id: nostede-lokker, tittel: Nøstede løkker }
+    - { id: sum-og-snitt, tittel: Sum og gjennomsnitt }
+    - { id: try-except, tittel: Validering med try og except, fag: [it2] }
+
+- id: tilfeldige-tall
+  tittel: Tilfeldige tall
+  fag: [it1, it2]
+  type: standard
+  underemner:
+    - { id: tilfeldige-tall, tittel: Tilfeldige tall }
+    - { id: hva-er-tilfeldig, tittel: Hva er tilfeldig på en datamaskin? }
+
+- id: lister
+  tittel: Lister og arrayer
+  fag: [it1, it2]
+  type: standard
+  underemner:
+    - { id: indekser, tittel: Indekser }
+    - { id: legge-til-og-fjerne, tittel: Legge til og fjerne }
+    - { id: gaa-gjennom-lister, tittel: Gå gjennom en liste }
+    - { id: todimensjonale-lister, tittel: Todimensjonale lister }
+
+- id: funksjoner
+  tittel: Funksjoner
+  fag: [it1, it2]
+  type: standard
+  underemner:
+    - { id: definere-og-kalle, tittel: Definere og kalle en funksjon }
+    - { id: parametere, tittel: Parametere }
+    - { id: returverdi, tittel: Returverdi }
+    - { id: lokale-og-globale-variabler, tittel: Lokale og globale variabler }
+
+- id: algoritmer
+  tittel: Algoritmer
+  fag: [it1, it2]
+  type: standard
+  underemner:
+    - { id: pseudokode, tittel: Pseudokode }
+    - { id: sok, tittel: Søk }
+    - { id: sortering, tittel: Sortering }
+    - { id: effektivitet, tittel: Effektivitet }
+
+# Bare IT1
+
+- id: datamaskiner-og-nettverk
+  tittel: Datamaskiner og nettverk
+  fag: [it1]
+  type: standard
+  underemner:
+    - { id: maskinvare, tittel: Maskinvare }
+    - { id: nettverk, tittel: Nettverk }
+    - { id: protokoller, tittel: Protokoller }
+
+- id: representasjon
+  tittel: Tall og representasjon
+  fag: [it1]
+  type: standard
+  underemner:
+    - { id: binaert, tittel: Binære tall }
+    - { id: heksadesimalt, tittel: Heksadesimale tall }
+    - { id: farger, tittel: Farger }
+    - { id: bilder, tittel: Punkt- og vektorgrafikk }
+    - { id: lyd, tittel: Lyd }
+    - { id: komprimering, tittel: Komprimering }
+
+- id: html
+  tittel: HTML
+  fag: [it1]
+  type: standard
+  underemner:
+    - { id: grunnstruktur, tittel: Grunnstruktur }
+    - { id: tekst-og-overskrifter, tittel: Tekst og overskrifter }
+    - { id: bilder-og-lenker, tittel: Bilder og lenker }
+    - { id: tabeller-og-lister, tittel: Tabeller og lister }
+
+- id: css
+  tittel: CSS
+  fag: [it1]
+  type: standard
+  underemner:
+    - { id: selektorer, tittel: Selektorer }
+    - { id: boksmodellen, tittel: Boksmodellen }
+    - { id: enheter, tittel: Enheter }
+    - { id: mobile-first, tittel: Mobile first }
+    - { id: flexbox, tittel: Flexbox }
+    - { id: grid, tittel: Grid }
+
+- id: universell-utforming
+  tittel: Planlegging og universell utforming
+  fag: [it1]
+  type: standard
+  underemner:
+    - { id: planlegging, tittel: Planlegging }
+    - { id: universell-utforming, tittel: Universell utforming }
+
+- id: objekter
+  tittel: Objekter
+  fag: [it1]
+  type: standard
+  underemner:
+    - { id: nokler-og-verdier, tittel: Nøkler og verdier }
+    - { id: lister-med-objekter, tittel: Lister med objekter }
+
+- id: interaktive-nettsider
+  tittel: Interaktive nettsider
+  fag: [it1]
+  type: standard
+  underemner:
+    - { id: dom, tittel: DOM }
+    - { id: hendelser, tittel: Hendelser }
+    - { id: brukerinput, tittel: Input fra brukeren }
+
+- id: personvern
+  tittel: Informasjonskapsler og personvern
+  fag: [it1]
+  type: standard
+  underemner:
+    - { id: localstorage, tittel: localStorage }
+    - { id: informasjonskapsler, tittel: Informasjonskapsler }
+    - { id: gdpr, tittel: GDPR }
+
+- id: firebase
+  tittel: Databaser med Firebase
+  fag: [it1]
+  type: standard
+  underemner:
+    - { id: oppsett, tittel: Oppsett }
+    - { id: hente-og-skrive, tittel: Hente og skrive data }
+    - { id: endre-og-slette, tittel: Endre og slette data }
+
+# Bare IT2
+
+- id: ordboker
+  tittel: Ordbøker
+  fag: [it2]
+  type: standard
+  underemner:
+    - { id: nokler-og-verdier, tittel: Nøkler og verdier }
+    - { id: tupler, tittel: Tupler }
+    - { id: lister-med-ordboker, tittel: Lister med ordbøker }
+
+- id: klasser
+  tittel: Klasser og objekter
+  fag: [it2]
+  type: standard
+  underemner:
+    - { id: klasser-og-objekter, tittel: Klasser og objekter }
+    - { id: konstruktor, tittel: Konstruktøren }
+    - { id: metoder, tittel: Metoder }
+    - { id: arv, tittel: Arv }
+    - { id: str-metoden, tittel: __str__-metoden }
+    - { id: private-variabler, tittel: Private variabler }
+
+- id: uml
+  tittel: UML og klassediagram
+  fag: [it2]
+  type: standard
+  underemner:
+    - { id: klassediagram, tittel: Klassediagram }
+    - { id: relasjoner, tittel: Relasjoner }
+
+- id: systemutvikling
+  tittel: Systemutvikling
+  fag: [it2]
+  type: standard
+  underemner:
+    - { id: metoder, tittel: Utviklingsmetoder }
+    - { id: testing, tittel: Testing }
+    - { id: git, tittel: Git }
+
+- id: grafer
+  tittel: Grafer
+  fag: [it2]
+  type: standard
+  underemner:
+    - { id: linjediagram, tittel: Linjediagram }
+    - { id: punktdiagram, tittel: Punktdiagram }
+    - { id: stolpe-og-sektor, tittel: Stolpe- og sektordiagram }
+    - { id: tilpasning, tittel: Tilpasse et diagram }
+
+- id: filer
+  tittel: Filer og datasett
+  fag: [it2]
+  type: standard
+  underemner:
+    - { id: lese-tekstfiler, tittel: Lese tekstfiler }
+    - { id: lese-csv, tittel: Lese CSV-filer }
+    - { id: skrive-til-fil, tittel: Skrive til fil }
+    - { id: filstier, tittel: Filstier med Path }
+
+- id: pygame
+  tittel: PyGame
+  fag: [it2]
+  type: standard
+  underemner:
+    - { id: vindu-og-spillokke, tittel: Vindu og spill-løkke }
+    - { id: tegning, tittel: Tegning }
+    - { id: animasjon, tittel: Animasjon }
+    - { id: tastatur, tittel: Tastatur }
+    - { id: kollisjon, tittel: Kollisjon }
+    - { id: mus-og-knapper, tittel: Mus og knapper }
+
+- id: kunstig-intelligens
+  tittel: Kunstig intelligens
+  fag: [it2]
+  type: standard
+  underemner:
+    - { id: muligheter-og-utfordringer, tittel: Muligheter og utfordringer }
+    - { id: drofting, tittel: Drøfting }
+
+# Fordypning (ingen bokkobling)
+
+- id: statemanager
+  tittel: StateManager i PyGame
+  fag: [it2]
+  type: fordypning
+  underemner: []
+
+- id: pip
+  tittel: Installere med pip
+  fag: [it2]
+  type: fordypning
+  underemner: []
+
+- id: vscode-innstillinger
+  tittel: Innstillinger i VS Code
+  fag: [it2]
+  type: fordypning
+  underemner: []
+
+- id: github
+  tittel: GitHub
+  fag: [it2]
+  type: fordypning
+  underemner: []
+
+- id: fraktaltrekant
+  tittel: Fraktaltrekant
+  fag: [it2]
+  type: fordypning
+  underemner: []
+
+- id: firebase-innlogging
+  tittel: Innlogging med Google i Firebase
+  fag: [it1]
+  type: fordypning
+  underemner: []
+
+- id: yatzy
+  tittel: Yatzy
+  fag: [it1]
+  type: fordypning
+  underemner: []
+
+- id: drofting
+  tittel: Drøfting
+  fag: [it1]
+  type: fordypning
+  underemner: []

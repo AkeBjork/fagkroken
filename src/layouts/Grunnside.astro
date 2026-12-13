@@ -1,0 +1,42 @@
+---
+// Felles ramme for alle sider. Ennå uten design (det kommer i iterasjon 3).
+// Ikke søkbar med vilje (B04c, B04d): noindex og ingen beskrivelse for søkemotorer.
+import { lenke } from '../lib/innhold';
+import '../styles/kode.css';
+
+interface Props {
+    tittel: string;
+}
+
+const { tittel } = Astro.props;
+const sidetittel = tittel === 'Fagkroken' ? tittel : `${tittel} – Fagkroken`;
+---
+
+<html lang="nb">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex, nofollow" />
+        <link rel="icon" type="image/svg+xml" href={lenke('favicon.svg')} />
+        <title>{sidetittel}</title>
+    </head>
+    <body>
+        <header>
+            <nav aria-label="Hovedmeny">
+                <ul>
+                    <li><a href={lenke('/')}>Fagkroken</a></li>
+                    <li><a href={lenke('emner/')}>Emner</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <slot />
+        </main>
+        <footer>
+            <p>Laget av Stein.</p>
+        </footer>
+        <script>
+            import '../scripts/kopier.ts';
+        </script>
+    </body>
+</html>

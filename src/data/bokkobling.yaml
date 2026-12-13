@@ -1,0 +1,38 @@
+# Kobling mellom lærebokas kapitler og emnene (B11).
+# Bare kapittelnummer, ingen titler (B50). Bytter vi bok, lages en ny fil. Ingen sider må endres.
+
+- { id: it1-1A, fag: it1, kapittel: 1A, emner: [datamaskiner-og-nettverk] }
+- { id: it1-1B, fag: it1, kapittel: 1B, emner: [representasjon] }
+- { id: it1-2A, fag: it1, kapittel: 2A, emner: [html] }
+- { id: it1-2B, fag: it1, kapittel: 2B, emner: [html, css] }
+- { id: it1-2C, fag: it1, kapittel: 2C, emner: [css] }
+- { id: it1-2D, fag: it1, kapittel: 2D, emner: [html] }
+- { id: it1-2E, fag: it1, kapittel: 2E, emner: [css] }
+- { id: it1-2F, fag: it1, kapittel: 2F, emner: [css] }
+- { id: it1-2G, fag: it1, kapittel: 2G, emner: [universell-utforming] }
+- { id: it1-3A, fag: it1, kapittel: 3A, emner: [variabler] }
+- { id: it1-3B, fag: it1, kapittel: 3B, emner: [variabler] }
+- { id: it1-3C, fag: it1, kapittel: 3C, emner: [valg, lokker, tilfeldige-tall] }
+- { id: it1-3D, fag: it1, kapittel: 3D, emner: [funksjoner] }
+- { id: it1-3E, fag: it1, kapittel: 3E, emner: [lister, lokker] }
+- { id: it1-3F, fag: it1, kapittel: 3F, emner: [objekter] }
+- { id: it1-3G, fag: it1, kapittel: 3G, emner: [algoritmer] }
+- { id: it1-4A, fag: it1, kapittel: 4A, emner: [interaktive-nettsider] }
+- { id: it1-4B, fag: it1, kapittel: 4B, emner: [interaktive-nettsider] }
+- { id: it1-4C, fag: it1, kapittel: 4C, emner: [interaktive-nettsider] }
+- { id: it1-5A, fag: it1, kapittel: 5A, emner: [personvern] }
+- { id: it1-5B, fag: it1, kapittel: 5B, emner: [firebase] }
+
+- { id: it2-1A, fag: it2, kapittel: 1A, emner: [variabler] }
+- { id: it2-1B, fag: it2, kapittel: 1B, emner: [valg] }
+- { id: it2-1C, fag: it2, kapittel: 1C, emner: [lokker, tilfeldige-tall] }
+- { id: it2-1D, fag: it2, kapittel: 1D, emner: [lister, algoritmer] }
+- { id: it2-1E, fag: it2, kapittel: 1E, emner: [ordboker] }
+- { id: it2-1F, fag: it2, kapittel: 1F, emner: [funksjoner] }
+- { id: it2-2A, fag: it2, kapittel: 2A, emner: [klasser, uml] }
+- { id: it2-2B, fag: it2, kapittel: 2B, emner: [uml, systemutvikling] }
+- { id: it2-3A, fag: it2, kapittel: 3A, emner: [grafer] }
+- { id: it2-3B, fag: it2, kapittel: 3B, emner: [filer] }
+- { id: it2-4A, fag: it2, kapittel: 4A, emner: [pygame] }
+- { id: it2-4B, fag: it2, kapittel: 4B, emner: [pygame] }
+- { id: it2-5A, fag: it2, kapittel: 5A, emner: [kunstig-intelligens] }
