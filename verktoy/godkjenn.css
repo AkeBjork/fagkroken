@@ -7,6 +7,23 @@ body {
     line-height: 1.5;
 }
 
+/* Tydelige størrelsestrinn mellom overskriftene og brødteksten. */
+h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin-top: 2rem;
+}
+
+h3 {
+    font-size: 1.25rem;
+    margin: 0;
+}
+
 .kort {
     border: 1px solid #6b7280;
     border-radius: 0.5rem;
