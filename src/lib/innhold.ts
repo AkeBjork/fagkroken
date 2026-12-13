@@ -77,6 +77,54 @@ export function fagForUnderemne(emne: Emne, under: Underemne): string[] {
     return under.fag ?? emne.data.fag;
 }
 
+/** Verdien til data-fag: fag-id-ene sortert og skilt med mellomrom, for eksempel «it1 it2». */
+export function fagAttributt(fag: string[]): string {
+    return [...fag].sort().join(' ');
+}
+
+/**
+ * CSS for fagvelgeren (B23): et element med data-fag skjules når alle fagene det hører til, er skjult.
+ * Uten JavaScript er ingenting skjult. Lages fra faglisten, så nye fag virker uten å endre koden.
+ */
+export function fagvelgerCss(fagId: string[]): string {
+    const regler: string[] = [];
+    const n = fagId.length;
+    for (let maske = 1; maske < 1 << n; maske++) {
+        const utvalg = fagId.filter((_, i) => maske & (1 << i));
+        const rot = utvalg.map((f) => `[data-skjul-${f}]`).join('');
+        regler.push(`:root${rot} [data-fag="${fagAttributt(utvalg)}"]`);
+    }
+    return `${regler.join(',\n')} { display: none !important; }`;
+}
+
+const sprakAlias: Record<string, string> = { js: 'javascript', javascript: 'javascript', py: 'python', python: 'python' };
+const sprakOverskrift: Record<string, string> = { javascript: 'JavaScript', python: 'Python' };
+
+/**
+ * Merker kodeblokker og språkoverskrifter («## JavaScript», «## Python») med fagene som bruker språket,
+ * så fagvelgeren kan skjule dem på felles emner (B23).
+ */
+export function merkFag(html: string, fag: Fag[]): string {
+    const fagForSprak = (sprak: string) =>
+        fag.filter((f) => (f.data.programmeringssprak as string[]).includes(sprak)).map((f) => f.id);
+
+    html = html.replace(/<pre([^>]*)data-language="([^"]*)"/g, (alt, foran: string, kode: string) => {
+        const sprak = sprakAlias[kode];
+        const ider = sprak ? fagForSprak(sprak) : [];
+        return ider.length > 0 ? `<pre${foran}data-language="${kode}" data-fag="${fagAttributt(ider)}"` : alt;
+    });
+
+    for (const [sprak, tekst] of Object.entries(sprakOverskrift)) {
+        const ider = fagForSprak(sprak);
+        if (ider.length === 0) continue;
+        html = html.replace(
+            new RegExp(`<(h[2-4])([^>]*)>${tekst}</h[2-4]>`, 'g'),
+            (_alt, tagg: string, attr: string) => `<${tagg}${attr} data-fag="${fagAttributt(ider)}">${tekst}</${tagg}>`,
+        );
+    }
+    return html;
+}
+
 /** Lenke med riktig base (/fagkroken). */
 export function lenke(sti: string): string {
     const base = import.meta.env.BASE_URL.replace(/\/$/, '');

@@ -22,7 +22,7 @@ const bareEttFag = (fagId: string, type: 'standard' | 'fordypning') =>
 
     {
         fag.map((f) => (
-            <section>
+            <section data-fag={f.id}>
                 <h2>Bare {f.data.kortnavn}</h2>
                 <ul>
                     {bareEttFag(f.id, 'standard').map((e) => (

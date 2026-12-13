@@ -1,47 +1,25 @@
 // Verktøylinja over hver kodeblokk: viser valgt kodestil med en «Endre»-knapp, og en kopieringsknapp.
-// Kodestilen lagres i nettleseren (B08) og settes som data-kodestil på <html> (se Grunnside.astro).
 // Utskrift fra et program (uten linjenummer) får ingen verktøylinje.
-
-const NOKKEL = 'fagkroken-kodestil';
-type Sprak = 'en' | 'nb';
-type Skrivemate = 'camel' | 'snake';
-
-const sprakNavn: Record<Sprak, string> = { en: 'Engelske navn', nb: 'Norske navn' };
-const skrivemateNavn: Record<Skrivemate, string> = { camel: 'camelCase', snake: 'snake_case' };
-
-function hentKodestil(): { sprak: Sprak; skrivemate: Skrivemate } {
-    const [sprak, skrivemate] = (document.documentElement.dataset.kodestil ?? 'en-camel').split('-');
-    return {
-        sprak: sprak === 'nb' ? 'nb' : 'en',
-        skrivemate: skrivemate === 'snake' ? 'snake' : 'camel',
-    };
-}
-
-function settKodestil(sprak: Sprak, skrivemate: Skrivemate) {
-    const verdi = `${sprak}-${skrivemate}`;
-    document.documentElement.dataset.kodestil = verdi;
-    try {
-        localStorage.setItem(NOKKEL, verdi);
-    } catch {
-        // Lagring kan være slått av. Valget gjelder da bare denne siden.
-    }
-    oppdaterAlleLinjer();
-}
-
-function beskrivelse(): string {
-    const { sprak, skrivemate } = hentKodestil();
-    return `${sprakNavn[sprak]} · ${skrivemateNavn[skrivemate]}`;
-}
+import {
+    HENDELSE,
+    hentKodestil,
+    kodestilTekst,
+    settKodestil,
+    skrivemateNavn,
+    sprakNavn,
+    type Skrivemate,
+    type Sprak,
+} from './innstillinger';
 
 const stilTekster: HTMLElement[] = [];
 const valgPaneler: HTMLElement[] = [];
 
-function oppdaterAlleLinjer() {
+function oppdaterAlle() {
     const naa = hentKodestil();
-    stilTekster.forEach((t) => (t.textContent = beskrivelse()));
+    stilTekster.forEach((t) => (t.textContent = kodestilTekst()));
     valgPaneler.forEach((panel) => {
         panel.querySelectorAll<HTMLInputElement>('input').forEach((input) => {
-            input.checked = input.value === naa[input.name.split('-')[0] as 'sprak' | 'skrivemate'];
+            input.checked = input.value === naa[input.dataset.gruppe as 'sprak' | 'skrivemate'];
         });
     });
 }
@@ -63,34 +41,41 @@ function hentKode(pre: HTMLPreElement): string {
 
 let teller = 0;
 
-function lagRadioGruppe<T extends string>(navn: string, overskrift: string, valg: Record<T, string>, onValg: (v: T) => void) {
-    const gruppe = document.createElement('fieldset');
+function lagRadioGruppe<T extends string>(
+    gruppe: 'sprak' | 'skrivemate',
+    overskrift: string,
+    valg: Record<T, string>,
+    onValg: (v: T) => void,
+) {
+    const fieldset = document.createElement('fieldset');
     const legend = document.createElement('legend');
     legend.textContent = overskrift;
-    gruppe.append(legend);
+    fieldset.append(legend);
     for (const [verdi, tekst] of Object.entries(valg) as [T, string][]) {
         const etikett = document.createElement('label');
         const input = document.createElement('input');
         input.type = 'radio';
-        input.name = navn;
+        input.name = `${gruppe}-${teller}`;
         input.value = verdi;
+        input.dataset.gruppe = gruppe;
         input.addEventListener('change', () => onValg(verdi));
         etikett.append(input, ` ${tekst}`);
-        gruppe.append(etikett);
+        fieldset.append(etikett);
     }
-    return gruppe;
+    return fieldset;
 }
 
 function lagVerktoylinje(pre: HTMLPreElement) {
     teller += 1;
     const ramme = document.createElement('div');
     ramme.className = 'kodeblokk';
+    // Fagvelgeren skjuler hele blokken, også verktøylinja.
+    if (pre.dataset.fag) ramme.dataset.fag = pre.dataset.fag;
     pre.replaceWith(ramme);
 
     const linje = document.createElement('div');
     linje.className = 'kodeblokk-verktoy';
 
-    // Kodestil og «Endre»
     const stil = document.createElement('p');
     stil.className = 'kodestil';
     const stilTekst = document.createElement('span');
@@ -109,8 +94,8 @@ function lagVerktoylinje(pre: HTMLPreElement) {
     endre.setAttribute('aria-controls', panel.id);
     valgPaneler.push(panel);
     panel.append(
-        lagRadioGruppe<Sprak>(`sprak-${teller}`, 'Navn i koden', sprakNavn, (v) => settKodestil(v, hentKodestil().skrivemate)),
-        lagRadioGruppe<Skrivemate>(`skrivemate-${teller}`, 'Skrivemåte', skrivemateNavn, (v) =>
+        lagRadioGruppe<Sprak>('sprak', 'Navn i koden', sprakNavn, (v) => settKodestil(v, hentKodestil().skrivemate)),
+        lagRadioGruppe<Skrivemate>('skrivemate', 'Skrivemåte', skrivemateNavn, (v) =>
             settKodestil(hentKodestil().sprak, v),
         ),
     );
@@ -120,7 +105,6 @@ function lagVerktoylinje(pre: HTMLPreElement) {
         panel.hidden = apen;
     });
 
-    // Kopier
     const knapp = document.createElement('button');
     knapp.type = 'button';
     knapp.className = 'kopier-knapp';
@@ -151,4 +135,5 @@ function lagVerktoylinje(pre: HTMLPreElement) {
 }
 
 document.querySelectorAll<HTMLPreElement>('pre.med-linjenummer').forEach(lagVerktoylinje);
-oppdaterAlleLinjer();
+oppdaterAlle();
+document.addEventListener(HENDELSE, oppdaterAlle);

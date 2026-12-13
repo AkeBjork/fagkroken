@@ -1,0 +1,54 @@
+/* Grunnoppsett for menyen. Midlertidig utseende: farger og avstander flyttes til design tokens i iterasjon 3.
+   Mobil først: menyen er en knapp som åpner et panel. */
+
+.topp {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.meny-knapp {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.meny {
+    flex-basis: 100%;
+}
+
+/* Uten JavaScript vises menyen alltid, og knappen og innstillingene (som trenger JavaScript) skjules. */
+:root:not(.js) .meny-knapp,
+:root:not(.js) .innstillinger {
+    display: none;
+}
+
+:root.js .meny:not(.apen) {
+    display: none;
+}
+
+.meny nav a {
+    display: inline-block;
+    min-height: 2.75rem;
+    line-height: 2.75rem;
+}
+
+.innstillinger label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+}
+
+.innstillinger input {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.hjelpetekst {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+}

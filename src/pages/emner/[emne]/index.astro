@@ -2,7 +2,7 @@
 // Én side per emne, med listen over underemner.
 import type { GetStaticPaths } from 'astro';
 import Grunnside from '../../../layouts/Grunnside.astro';
-import { fagForUnderemne, hentInnhold, lenke } from '../../../lib/innhold';
+import { fagAttributt, fagForUnderemne, hentInnhold, lenke } from '../../../lib/innhold';
 
 export const getStaticPaths = (async () => {
     const { emner } = await hentInnhold();
@@ -28,11 +28,13 @@ const kapitler = bokkobling.filter((k) => k.data.emner.includes(emne.id));
             <ul>
                 {emne.data.underemner.map((u) => {
                     const fagListe = fagForUnderemne(emne, u);
-                    const merke = fagListe.length < emne.data.fag.length ? ` (bare ${fagListe.map(kortnavn).join(', ')})` : '';
+                    const delvis = fagListe.length < emne.data.fag.length;
+                    const merke = delvis ? ` (bare ${fagListe.map(kortnavn).join(', ')})` : '';
+                    const dataFag = delvis ? fagAttributt(fagListe) : undefined;
                     return harTekst(u.id) ? (
-                        <li><a href={lenke(`emner/${emne.id}/${u.id}/`)}>{u.tittel}</a>{merke}</li>
+                        <li data-fag={dataFag}><a href={lenke(`emner/${emne.id}/${u.id}/`)}>{u.tittel}</a>{merke}</li>
                     ) : (
-                        <li>{u.tittel}{merke} – kommer senere</li>
+                        <li data-fag={dataFag}>{u.tittel}{merke} – kommer senere</li>
                     );
                 })}
             </ul>

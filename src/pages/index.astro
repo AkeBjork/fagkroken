@@ -1,20 +1,10 @@
 ---
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+import Grunnside from '../layouts/Grunnside.astro';
+import { lenke } from '../lib/innhold';
 ---
 
-<html lang="nb">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="robots" content="noindex, nofollow" />
-        <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
-        <title>Fagkroken</title>
-    </head>
-    <body>
-        <main>
-            <h1>Fagkroken</h1>
-            <p>Siden er under arbeid.</p>
-            <p><a href={`${base}/emner/`}>Se emnene</a></p>
-        </main>
-    </body>
-</html>
+<Grunnside tittel="Fagkroken">
+    <h1>Fagkroken</h1>
+    <p>Siden er under arbeid.</p>
+    <p><a href={lenke('emner/')}>Se emnene</a></p>
+</Grunnside>
