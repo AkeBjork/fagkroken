@@ -192,6 +192,40 @@ test('et ord blir knapp bare første gang i hver del (B102)', async ({ page }) =
     await expect(iTeksten).toHaveCount(1);
 });
 
+test('valget «Forklaring av ord» gir knapp første gang, hver gang eller aldri, og huskes (B104)', async ({ page }) => {
+    await page.goto(whileSide);
+    const knapper = page.locator('button.ordforklaring');
+    const alle = page.locator('[data-ord]');
+    const forste = await page.locator('[data-ord][data-forste]').count();
+    const totalt = await alle.count();
+    expect(totalt).toBeGreaterThan(forste);
+    await expect(knapper).toHaveCount(forste);
+
+    await page.getByRole('button', { name: 'Meny' }).click();
+    await page.getByRole('radio', { name: 'Hver gang' }).check();
+    await expect(knapper).toHaveCount(totalt);
+
+    await page.getByRole('radio', { name: 'Av', exact: true }).check();
+    await expect(knapper).toHaveCount(0);
+    await expect(page.locator('.ord-tekst')).toHaveCount(totalt);
+
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-ordforklaring', 'av');
+    await expect(knapper).toHaveCount(0);
+
+    await page.getByRole('button', { name: 'Meny' }).click();
+    await page.getByRole('radio', { name: 'Første gang' }).check();
+    await expect(knapper).toHaveCount(forste);
+});
+
+test('med «Hver gang» åpner også en senere forekomst den samme boksen', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('fagkroken-ordforklaring', 'alle'));
+    await page.goto(whileSide);
+    const senere = page.locator('button.ordforklaring:not([data-forste])').first();
+    await senere.click();
+    await expect(page.locator('.ordboble:popover-open')).toHaveCount(1);
+});
+
 test('fanetittelen bruker vanlig bindestrek (B95)', async ({ page }) => {
     await page.goto(whileSide);
     await expect(page).toHaveTitle('while-løkker - Løkker - Fagkroken');

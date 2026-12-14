@@ -196,3 +196,23 @@ export function settRetting(retting: Retting) {
     else fjern(NOKKEL_RETTING);
     varsle();
 }
+
+// Forklaring av ord (B104): første gang (standard), hver gang eller av. Standard lagres som ingen verdi.
+export type OrdforklaringValg = 'forste' | 'alle' | 'av';
+export const NOKKEL_ORDFORKLARING = 'fagkroken-ordforklaring';
+
+export function hentOrdforklaring(): OrdforklaringValg {
+    const v = document.documentElement.dataset.ordforklaring;
+    return v === 'alle' || v === 'av' ? v : 'forste';
+}
+
+export function settOrdforklaring(valg: OrdforklaringValg) {
+    if (valg === 'forste') {
+        delete document.documentElement.dataset.ordforklaring;
+        fjern(NOKKEL_ORDFORKLARING);
+    } else {
+        document.documentElement.dataset.ordforklaring = valg;
+        lagre(NOKKEL_ORDFORKLARING, valg);
+    }
+    varsle();
+}

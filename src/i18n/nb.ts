@@ -29,6 +29,11 @@ export const nb = {
         bevegelseHjelp: 'Som på maskinen: rolig hvis du har slått på «Reduser bevegelse», ellers middels.',
         lyd: 'Lyd',
         lydPa: 'Lyd ved riktig og feil svar',
+        ordforklaring: 'Forklaring av ord',
+        ordforklaringForste: 'Første gang',
+        ordforklaringAlle: 'Hver gang',
+        ordforklaringAv: 'Av',
+        ordforklaringHjelp: 'Ord med prikket strek under kan trykkes på og gir en kort forklaring med eksempel.',
     },
 
     side: {

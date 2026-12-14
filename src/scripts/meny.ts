@@ -4,6 +4,7 @@ import {
     hentBevegelseValg,
     hentKodeskrift,
     hentLyd,
+    hentOrdforklaring,
     hentKodestil,
     hentSkjulteFag,
     hentSkrift,
@@ -11,11 +12,13 @@ import {
     settBevegelse,
     settKodeskrift,
     settLyd,
+    settOrdforklaring,
     settKodestil,
     settSkjulteFag,
     settSkrift,
     settTema,
     type BevegelseValg,
+    type OrdforklaringValg,
     type Kodeskrift,
     type Skrift,
     type Skrivemate,
@@ -100,6 +103,8 @@ const bevegelseValg = [...document.querySelectorAll<HTMLInputElement>('input[nam
 bevegelseValg.forEach((r) => r.addEventListener('change', () => settBevegelse(r.value as BevegelseValg)));
 const lydBoks = document.querySelector<HTMLInputElement>('input[name="meny-lyd"]');
 lydBoks?.addEventListener('change', () => settLyd(lydBoks.checked));
+const ordValg = [...document.querySelectorAll<HTMLInputElement>('input[name="meny-ordforklaring"]')];
+ordValg.forEach((r) => r.addEventListener('change', () => settOrdforklaring(r.value as OrdforklaringValg)));
 
 function oppdaterUtseende() {
     const tema = hentTema();
@@ -111,6 +116,8 @@ function oppdaterUtseende() {
     const bevegelse = hentBevegelseValg();
     bevegelseValg.forEach((r) => (r.checked = r.value === bevegelse));
     if (lydBoks) lydBoks.checked = hentLyd();
+    const ord = hentOrdforklaring();
+    ordValg.forEach((r) => (r.checked = r.value === ord));
 }
 
 function oppdater() {

@@ -1,7 +1,8 @@
 // Ord som kan trykkes på (B101-B103): fagbegreper fra begrepslisten og kodeord fra src/data/kodeord.yaml.
 // Ordet blir en knapp som åpner en liten boks (nettleserens innebygde popover) med forklaring og eksempel.
 // Popover virker med tastatur og uten JavaScript, og lukkes med Escape eller ved å trykke utenfor.
-// Et ord blir en knapp bare første gang i hver del: teksten, og hver øvingsoppgave (B102).
+// Første gang i hver del (teksten, og hver øvingsoppgave) blir ordet en knapp (B102). Senere forekomster blir vanlig tekst
+// med data-ord, så valget «Hver gang» kan gjøre dem til knapper, og «Av» kan gjøre alle til tekst (B104, scripts/ordforklaring.ts).
 import type { CollectionEntry } from 'astro:content';
 import type { Fag } from './innhold';
 import { fagAttributt, lenke } from './innhold';
@@ -68,7 +69,7 @@ export class Ordforklaringer {
 
     /** Lager en ny del. Ord som allerede er gjort til knapp i delen, blir ikke det igjen (B102). */
     nyDel() {
-        const sett = new Set<string>();
+        const sett = new Map<string, string>();
         return { merk: (html: string) => this.merk(html, sett) };
     }
 
@@ -78,13 +79,15 @@ export class Ordforklaringer {
         return ider.length < this.fag.length ? fagAttributt(ider) : undefined;
     }
 
-    private async merk(html: string, sett: Set<string>): Promise<string> {
+    private async merk(html: string, sett: Map<string, string>): Promise<string> {
         const bokser: Promise<string>[] = [];
         const lagKnapp = (f: Forklaring, innhold: string) => {
-            sett.add(f.nokkel);
+            const brukt = sett.get(f.nokkel);
+            if (brukt) return `<span class="ord-tekst" data-ord="${brukt}">${innhold}</span>`;
             const id = `${this.prefiks}-${++this.teller}`;
+            sett.set(f.nokkel, id);
             bokser.push(this.boks(id, f));
-            return `<button type="button" class="ordforklaring" popovertarget="${id}" aria-describedby="${id}-hint">${innhold}</button>`;
+            return `<button type="button" class="ordforklaring" data-ord="${id}" data-forste="" popovertarget="${id}" aria-describedby="${id}-hint">${innhold}</button>`;
         };
 
         const biter = html.split(/(<[^>]+>)/);
@@ -111,7 +114,7 @@ export class Ordforklaringer {
                     const tekst = dekodet(
                         innhold.replace(/<span class="v-(?!en-camel)[^"]*">[^<]*<\/span>/g, '').replace(/<[^>]+>/g, ''),
                     );
-                    const treff = this.kodeord.find((k) => !sett.has(`kodeord/${k.id}`) && k.data.sok.some((s) => tekst.includes(s)));
+                    const treff = this.kodeord.find((k) => k.data.sok.some((s) => tekst.includes(s)));
                     if (treff) {
                         biter.splice(i, j - i + 1, lagKnapp(this.fraKodeord(treff), innhold));
                     }
@@ -128,14 +131,13 @@ export class Ordforklaringer {
                 continue;
             }
 
-            // Vanlig tekst: hvert begrep som ikke er brukt ennå i delen, det som står først i teksten først.
+            // Vanlig tekst: alle begrepene, det som står først i teksten først.
             if (iPre > 0 || stabel.some((s) => hoppOver.has(s)) || bit.trim() === '') continue;
             let rest = bit;
             let ferdig = '';
             for (;;) {
                 let forst: { begrep: Begrep; index: number; ord: string } | undefined;
                 for (const { begrep, monster } of this.begreper) {
-                    if (sett.has(`begreper/${begrep.id}`)) continue;
                     const m = rest.match(monster);
                     if (m?.index !== undefined && (!forst || m.index < forst.index)) forst = { begrep, index: m.index, ord: m[0] };
                 }

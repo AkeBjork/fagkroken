@@ -65,6 +65,8 @@ const oppstart = JSON.stringify({ fag: fagId, kodestiler, standardBevegelse });
                     bevegelse = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'a' : o.standardBevegelse;
                 }
                 rot.dataset.bevegelse = bevegelse;
+                var ordforklaring = localStorage.getItem('fagkroken-ordforklaring');
+                if (ordforklaring === 'alle' || ordforklaring === 'av') rot.dataset.ordforklaring = ordforklaring;
                 var kodeskrift = localStorage.getItem('fagkroken-kodeskrift');
                 if (kodeskrift === 'cascadia' || kodeskrift === 'source') rot.dataset.kodeskrift = kodeskrift;
                 var skjulte = JSON.parse(localStorage.getItem('fagkroken-skjulte-fag') || '[]');
@@ -142,6 +144,13 @@ const oppstart = JSON.stringify({ fag: fagId, kodestiler, standardBevegelse });
                             <p class="hjelpetekst">{t.meny.bevegelseHjelp}</p>
                         </fieldset>
                         <fieldset>
+                            <legend>{t.meny.ordforklaring}</legend>
+                            <label><input type="radio" name="meny-ordforklaring" value="forste" checked /> {t.meny.ordforklaringForste}</label>
+                            <label><input type="radio" name="meny-ordforklaring" value="alle" /> {t.meny.ordforklaringAlle}</label>
+                            <label><input type="radio" name="meny-ordforklaring" value="av" /> {t.meny.ordforklaringAv}</label>
+                            <p class="hjelpetekst">{t.meny.ordforklaringHjelp}</p>
+                        </fieldset>
+                        <fieldset>
                             <legend>{t.meny.lyd}</legend>
                             <label><input type="checkbox" name="meny-lyd" /> {t.meny.lydPa}</label>
                         </fieldset>
@@ -197,6 +206,7 @@ const oppstart = JSON.stringify({ fag: fagId, kodestiler, standardBevegelse });
         </footer>
         <script>
             import '../scripts/meny.ts';
+            import '../scripts/ordforklaring.ts';
             import '../scripts/kodeblokk.ts';
         </script>
     </body>
