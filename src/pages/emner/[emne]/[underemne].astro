@@ -4,7 +4,7 @@ import type { GetStaticPaths } from 'astro';
 import Grunnside from '../../../layouts/Grunnside.astro';
 import Quiz from '../../../components/Quiz.astro';
 import Oppgaver from '../../../components/Oppgaver.astro';
-import { fagAttributt, fagForUnderemne, hentInnhold, lenke, merkFag } from '../../../lib/innhold';
+import { delEtterSprak, fagAttributt, fagForUnderemne, hentInnhold, lenke, merkFag } from '../../../lib/innhold';
 import { byttNavnIHtml } from '../../../lib/ordbok';
 import { forberedQuiz } from '../../../lib/quiz';
 import { forberedOppgaver } from '../../../lib/oppgaver';
@@ -26,7 +26,7 @@ const quizGodkjent = godkjente.has(`quiz/${tekst.id}`);
 const emne = emner.find((e) => e.id === Astro.params.emne)!;
 const under = emne.data.underemner.find((u) => u.id === Astro.params.underemne)!;
 // Navn i koden og i `kode` i teksten følger kodevelgeren (B20, B24), og kode merkes med fag (B23).
-const raHtml = merkFag(byttNavnIHtml(tekst.rendered?.html ?? '', `${tekst.id}.md`), fag);
+const raHtml = delEtterSprak(merkFag(byttNavnIHtml(tekst.rendered?.html ?? '', `${tekst.id}.md`), fag), `${tekst.id}.md`);
 
 // Ord som kan trykkes på (B101, B102): første gang i teksten og første gang i hver øvingsoppgave.
 const ordforklaringer = new Ordforklaringer(begreper, kodeord, fag, godkjente, (sti) => tekster.some((x) => x.id === sti));

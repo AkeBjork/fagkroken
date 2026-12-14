@@ -241,6 +241,15 @@ test('hint og løsningsforslag følger fagvelgeren, men utskriften vises for beg
     await expect(losning.locator('pre[data-language="text"]').first()).toBeVisible();
 });
 
+test('teksten på underemnet følger fagvelgeren, og utskriften vises for begge språk', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('fagkroken-skjulte-fag', '["it2"]'));
+    await page.goto(whileSide);
+    const tekst = page.locator('main .sprakdel[data-fag="it2"]').first();
+    await expect(tekst).toBeHidden();
+    await expect(page.locator('main .sprakdel[data-fag="it1"]').first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Utskrift', exact: true }).first()).toBeVisible();
+});
+
 test('margen har snarveier til delene på siden under det aktive underemnet', async ({ page }) => {
     await page.goto(whileSide);
     const snarveier = page.getByRole('list', { name: 'På denne siden' });

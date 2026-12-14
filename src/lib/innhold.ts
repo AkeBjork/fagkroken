@@ -165,6 +165,34 @@ export function merkFag(html: string, fag: Fag[]): string {
     return html;
 }
 
+/**
+ * Tekst under en språkoverskrift («JavaScript» eller «Python») hører til det språket, fram til neste overskrift.
+ * Delen pakkes inn med data-fag, så fagvelgeren skjuler hele delen, ikke bare koden (B23, B108).
+ * Felles tekst skrives før språkene eller under en annen overskrift, for eksempel «### Utskrift».
+ * Varsler når felles tekst nevner ett av språkene («I Python …»), fordi den da bør deles.
+ */
+export function delEtterSprak(html: string, kilde: string): string {
+    let ut = '';
+    let apen = false;
+    const felles: string[] = [];
+    for (const bit of html.split(/(<h[2-6][^>]*>[\s\S]*?<\/h[2-6]>)/)) {
+        const m = bit.match(/^<h[2-6][^>]*\sdata-fag="([^"]+)"/);
+        if (/^<h[2-6]/.test(bit)) {
+            if (apen) ut += '</div>';
+            apen = !!m;
+            if (m) ut += `<div class="sprakdel" data-fag="${m[1]}">`;
+        } else if (!apen) {
+            felles.push(bit.replace(/<pre[\s\S]*?<\/pre>/g, '').replace(/<[^>]+>/g, ' '));
+        }
+        ut += bit;
+    }
+    const blandet = felles.join(' ').match(/\b[Ii] (JavaScript|Python)\b[^.]*\./g);
+    if (blandet) {
+        console.warn(`[språk] ${kilde}: felles tekst som nevner ett språk, bør stå under «### JavaScript» eller «### Python»:\n  ${blandet.join('\n  ')}`);
+    }
+    return apen ? `${ut}</div>` : ut;
+}
+
 /** Lenke med riktig base (/fagkroken). */
 export function lenke(sti: string): string {
     const base = import.meta.env.BASE_URL.replace(/\/$/, '');

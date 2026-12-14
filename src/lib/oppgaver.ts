@@ -2,7 +2,7 @@
 // Teksten deles ved «## Hint» og «## Løsning …». Kodeblokkene får kodevelger og fagvelger som resten av siden.
 import type { CollectionEntry } from 'astro:content';
 import type { Fag } from './innhold';
-import { fagAttributt, merkFag } from './innhold';
+import { delEtterSprak, fagAttributt, merkFag } from './innhold';
 import { byttNavnIHtml } from './ordbok';
 
 export type Niva = CollectionEntry<'oppgaver'>['data']['niva'];
@@ -27,26 +27,6 @@ function flyttOverskrifter(html: string, nivaer: number): string {
         const nytt = Math.min(6, Number(n) + nivaer);
         return `<${slutt}h${nytt}${slutt ? '' : attr.replace(/\s*id="[^"]*"/, '')}>`;
     });
-}
-
-/**
- * Tekst under «### JavaScript» eller «### Python» hører til det språket, fram til neste overskrift.
- * Delen pakkes inn med data-fag, så fagvelgeren skjuler hele delen, ikke bare koden (B23).
- * Felles tekst skrives før språkene eller under en annen overskrift, for eksempel «### Utskrift».
- */
-function delEtterSprak(html: string): string {
-    let ut = '';
-    let apen = false;
-    for (const bit of html.split(/(<h[2-6][^>]*>[\s\S]*?<\/h[2-6]>)/)) {
-        const m = bit.match(/^<h[2-6][^>]*\sdata-fag="([^"]+)"/);
-        if (/^<h[2-6]/.test(bit)) {
-            if (apen) ut += '</div>';
-            apen = !!m;
-            if (m) ut += `<div class="sprakdel" data-fag="${m[1]}">`;
-        }
-        ut += bit;
-    }
-    return apen ? `${ut}</div>` : ut;
 }
 
 export function forberedOppgaver(
@@ -79,9 +59,9 @@ export function forberedOppgaver(
             tittel: o.data.tittel,
             niva: o.data.niva,
             // Under oppgavetittelen (h3): ### i Markdown blir h4. Med flere løsninger står «Løsning 1» som h4, og ### blir h5.
-            tekst: flyttOverskrifter(delEtterSprak(tekstDel), 1),
-            hint: hint ? flyttOverskrifter(delEtterSprak(hint), 1) : undefined,
-            losninger: losningDeler.map((l) => flyttOverskrifter(delEtterSprak(l), flere ? 2 : 1)),
+            tekst: flyttOverskrifter(delEtterSprak(tekstDel, kilde), 1),
+            hint: hint ? flyttOverskrifter(delEtterSprak(hint, kilde), 1) : undefined,
+            losninger: losningDeler.map((l) => flyttOverskrifter(delEtterSprak(l, kilde), flere ? 2 : 1)),
             kvalitetssikret: godkjente.has(`oppgave/${o.id}`),
             fag: fagForOppgave.length < emneFag.length ? fagAttributt(fagForOppgave) : undefined,
         };

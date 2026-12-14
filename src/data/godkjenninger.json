@@ -124,7 +124,7 @@
         "dato": "2026-12-14"
     },
     "tekst/lokker/while-lokker": {
-        "innhold": "*Plassholdertekst for å teste strukturen. Den byttes ut i iterasjon 5.*\n\nEn `while`-løkke gjentar kode så lenge en betingelse er sann. Her dobles `totalAmount` helt til verdien er over 100.\n\n## JavaScript\n\n```js\n// Dobler beløpet til det er over 100\nlet totalAmount = 1;\nwhile (totalAmount <= 100) {\n    totalAmount *= 2;\n}\nconsole.log(`Beløpet ble ${totalAmount}`);\n```\n\n## Python\n\n```python\n# Dobler beløpet til det er over 100\ntotalAmount = 1\nwhile totalAmount <= 100:\n    totalAmount *= 2\nprint(f\"Beløpet ble {totalAmount}\")\n```\n\nUtskrift:\n\n```text\nBeløpet ble 128\n```",
+        "innhold": "*Plassholdertekst for å teste strukturen. Den byttes ut i iterasjon 5.*\n\nEn `while`-løkke gjentar kode så lenge en betingelse er sann. Her dobles `totalAmount` helt til verdien er over 100.\n\n## JavaScript\n\n```js\n// Dobler beløpet til det er over 100\nlet totalAmount = 1;\nwhile (totalAmount <= 100) {\n    totalAmount *= 2;\n}\nconsole.log(`Beløpet ble ${totalAmount}`);\n```\n\n## Python\n\n```python\n# Dobler beløpet til det er over 100\ntotalAmount = 1\nwhile totalAmount <= 100:\n    totalAmount *= 2\nprint(f\"Beløpet ble {totalAmount}\")\n```\n\n## Utskrift\n\n```text\nBeløpet ble 128\n```",
         "dato": "2026-12-14"
     }
 }

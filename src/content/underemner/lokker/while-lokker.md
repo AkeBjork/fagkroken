@@ -65,7 +65,7 @@ while totalAmount <= 100:
 print(f"Beløpet ble {totalAmount}")
 ```
 
-Utskrift:
+## Utskrift
 
 ```text
 Beløpet ble 128
