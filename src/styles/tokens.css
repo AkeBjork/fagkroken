@@ -45,9 +45,14 @@
     --str-h3: 1.25rem;
     --str-h2: 1.625rem;
     --str-h1: clamp(2.125rem, 1.5rem + 2.6vw, 3.25rem);
+    --str-bitte: 0.8125rem; /* små merker, for eksempel «kommer» */
     --str-kode: 0.9375rem;
+    --str-kode-liten: 0.875rem; /* kode på mobil */
     --linjehoyde: 1.65;
     --linjehoyde-tett: 1.15;
+    --linjehoyde-kompakt: 1.4; /* lister og korte tekster i margen */
+    --linjehoyde-middels: 1.5; /* merker og tilbakemeldinger */
+    --linjehoyde-kode: 1.6;
     --tykkelse-tekst: 400;
     --tykkelse-halvfet: 600;
     --tykkelse-fet: 700;
@@ -74,6 +79,10 @@
     --hjorne: 4px;
     --hjorne-stor: 6px;
     --strek-bredde: 1px;
+    --strek-tykk: 1.5px; /* knapper, felt og svaralternativer */
+    --strek-tykkere: 2.5px; /* valgt eller besvart alternativ */
+    --hjorne-pille: 999px; /* små merker og fremdriftslinja */
+    --hjorne-rute: 1px; /* rutene som spretter ut (nivå C) */
     --fokus-bredde: 3px;
     --trykkflate: 2.75rem; /* 44 px, godt over kravet på 24 px (WCAG 2.2) */
     --skygge-lapp: 0 1px 2px var(--skygge-farge), 0 6px 16px -6px var(--skygge-farge);

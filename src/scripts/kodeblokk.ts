@@ -42,6 +42,8 @@ function hentKode(pre: HTMLPreElement): string {
 
 let teller = 0;
 
+const hakeIkon = '<svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
 function lagRadioGruppe<T extends string>(
     gruppe: 'sprak' | 'skrivemate',
     overskrift: string,
@@ -117,7 +119,7 @@ function lagVerktoylinje(pre: HTMLPreElement) {
     knapp.addEventListener('click', async () => {
         try {
             await navigator.clipboard.writeText(hentKode(pre));
-            knapp.textContent = t.kopier.kopiert;
+            knapp.innerHTML = `${hakeIkon}<span>${t.kopier.kopiert}</span>`;
             knapp.classList.add('kopiert');
             status.textContent = t.kopier.statusKopiert;
         } catch {
@@ -138,5 +140,29 @@ function lagVerktoylinje(pre: HTMLPreElement) {
 }
 
 document.querySelectorAll<HTMLPreElement>('pre.med-linjenummer').forEach(lagVerktoylinje);
+
+// Kode som er bredere enn skjermen: kan rulles med tastatur, og kanten tones ut til eleven har rullet til enden.
+function sjekkRulling(pre: HTMLPreElement) {
+    const kanRulle = pre.scrollWidth > pre.clientWidth + 1;
+    if (kanRulle) {
+        pre.tabIndex = 0;
+        pre.setAttribute('role', 'region');
+        pre.setAttribute('aria-label', t.kopier.kodeRuller);
+    } else {
+        pre.removeAttribute('tabindex');
+        pre.removeAttribute('role');
+        pre.removeAttribute('aria-label');
+    }
+    const iEnden = pre.scrollLeft + pre.clientWidth >= pre.scrollWidth - 2;
+    pre.classList.toggle('kan-rulle', kanRulle && !iEnden);
+}
+
+const alleKoder = [...document.querySelectorAll<HTMLPreElement>('pre.astro-code')];
+alleKoder.forEach((pre) => {
+    sjekkRulling(pre);
+    pre.addEventListener('scroll', () => sjekkRulling(pre), { passive: true });
+});
+window.addEventListener('resize', () => alleKoder.forEach(sjekkRulling));
+document.fonts?.ready.then(() => alleKoder.forEach(sjekkRulling));
 oppdaterAlle();
 document.addEventListener(HENDELSE, oppdaterAlle);

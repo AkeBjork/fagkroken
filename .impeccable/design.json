@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T12:00:00Z",
+  "title": "Design System: Fagkroken",
+  "extensions": {
+    "colorMeta": {
+      "ark": {
+        "role": "neutral",
+        "displayName": "Ark",
+        "canonical": "light-dark(#ffffff, #161a22)",
+        "tonalRamp": [
+          "#161a22",
+          "#262d3a",
+          "#3d4656",
+          "#5d6676",
+          "#8a93a3",
+          "#b9c0cc",
+          "#e1e7f0",
+          "#ffffff"
+        ]
+      },
+      "ark-rute": {
+        "role": "neutral",
+        "displayName": "Ark med ruter",
+        "canonical": "light-dark(#f5f7fb, #1a1f29)",
+        "tonalRamp": [
+          "#1a1f29",
+          "#2a3140",
+          "#414a5b",
+          "#626b7c",
+          "#8e97a7",
+          "#bcc3cf",
+          "#e3e8f0",
+          "#f5f7fb"
+        ]
+      },
+      "rute": {
+        "role": "neutral",
+        "displayName": "Rute",
+        "canonical": "light-dark(#e1e7f0, #262d3a)",
+        "tonalRamp": [
+          "#1d222c",
+          "#2e3543",
+          "#465061",
+          "#677183",
+          "#919aab",
+          "#bcc4d1",
+          "#e1e7f0",
+          "#f3f6fa"
+        ]
+      },
+      "flate": {
+        "role": "neutral",
+        "displayName": "Flate",
+        "canonical": "light-dark(#f1f4f8, #1e2430)",
+        "tonalRamp": [
+          "#1e2430",
+          "#2d3442",
+          "#444d5d",
+          "#656e7e",
+          "#8f98a7",
+          "#bcc3ce",
+          "#e2e7ee",
+          "#f1f4f8"
+        ]
+      },
+      "blekk": {
+        "role": "neutral",
+        "displayName": "Blekk",
+        "canonical": "light-dark(#1e2430, #e6e9ef)",
+        "tonalRamp": [
+          "#1e2430",
+          "#2f3644",
+          "#474f5e",
+          "#676f7e",
+          "#8f96a3",
+          "#b8bdc7",
+          "#dfe2e8",
+          "#f1f3f6"
+        ]
+      },
+      "blekk-dempet": {
+        "role": "neutral",
+        "displayName": "Dempet blekk",
+        "canonical": "light-dark(#535c6a, #a7b0be)",
+        "tonalRamp": [
+          "#22262d",
+          "#353b45",
+          "#4a525e",
+          "#535c6a",
+          "#7c8593",
+          "#a7b0be",
+          "#d2d7df",
+          "#eef0f3"
+        ]
+      },
+      "penn": {
+        "role": "primary",
+        "displayName": "Blå penn",
+        "canonical": "light-dark(#23408e, #a3b8f2)",
+        "tonalRamp": [
+          "#121f45",
+          "#18306f",
+          "#23408e",
+          "#3a5ab0",
+          "#6683cf",
+          "#a3b8f2",
+          "#c4d2f7",
+          "#e7ecf8"
+        ]
+      },
+      "penn-sterk": {
+        "role": "primary",
+        "displayName": "Sterk penn",
+        "canonical": "light-dark(#18306f, #c4d2f7)",
+        "tonalRamp": [
+          "#0e1c42",
+          "#18306f",
+          "#23408e",
+          "#3a5ab0",
+          "#6683cf",
+          "#a3b8f2",
+          "#c4d2f7",
+          "#e7ecf8"
+        ]
+      },
+      "penn-svak": {
+        "role": "primary",
+        "displayName": "Svak penn",
+        "canonical": "light-dark(#e7ecf8, #232c42)",
+        "tonalRamp": [
+          "#151a28",
+          "#232c42",
+          "#36446a",
+          "#566aa0",
+          "#8197cf",
+          "#b2c1e8",
+          "#d6def3",
+          "#e7ecf8"
+        ]
+      },
+      "marg": {
+        "role": "secondary",
+        "displayName": "Marglinje",
+        "canonical": "light-dark(#c4544d, #b4605a)",
+        "tonalRamp": [
+          "#3a1513",
+          "#5e221f",
+          "#86322d",
+          "#a3352f",
+          "#c4544d",
+          "#d98a85",
+          "#ebbcb9",
+          "#f8e8e7"
+        ]
+      },
+      "strek": {
+        "role": "neutral",
+        "displayName": "Strek",
+        "canonical": "light-dark(#cdd4de, #353d4c)",
+        "tonalRamp": [
+          "#20252e",
+          "#353d4c",
+          "#4d5666",
+          "#6b7484",
+          "#959dab",
+          "#b4bbc6",
+          "#cdd4de",
+          "#eef1f5"
+        ]
+      },
+      "strek-tydelig": {
+        "role": "neutral",
+        "displayName": "Tydelig strek",
+        "canonical": "light-dark(#6b7484, #8a93a3)",
+        "tonalRamp": [
+          "#20252e",
+          "#353d4c",
+          "#4d5666",
+          "#6b7484",
+          "#8a93a3",
+          "#b4bbc6",
+          "#cdd4de",
+          "#eef1f5"
+        ]
+      },
+      "kode-bunn": {
+        "role": "neutral",
+        "displayName": "Kodebunn",
+        "canonical": "light-dark(#ffffff, #1f1f1f)",
+        "tonalRamp": [
+          "#1f1f1f",
+          "#2e2e2e",
+          "#474747",
+          "#666666",
+          "#8c8c8c",
+          "#b5b5b5",
+          "#dedede",
+          "#ffffff"
+        ]
+      },
+      "kode-tekst": {
+        "role": "neutral",
+        "displayName": "Kodetekst",
+        "canonical": "light-dark(#1f1f1f, #d4d4d4)",
+        "tonalRamp": [
+          "#1f1f1f",
+          "#2e2e2e",
+          "#474747",
+          "#666666",
+          "#8c8c8c",
+          "#b5b5b5",
+          "#d4d4d4",
+          "#f2f2f2"
+        ]
+      },
+      "linjenummer": {
+        "role": "neutral",
+        "displayName": "Linjenummer",
+        "canonical": "light-dark(#6e7681, #8b949e)",
+        "tonalRamp": [
+          "#22262b",
+          "#363b42",
+          "#4d545d",
+          "#6e7681",
+          "#8b949e",
+          "#b1b8c0",
+          "#d5dadf",
+          "#f0f2f4"
+        ]
+      },
+      "riktig": {
+        "role": "status",
+        "displayName": "Riktig",
+        "canonical": "light-dark(#1f6b3a, #86d3a0)",
+        "tonalRamp": [
+          "#0f2a18",
+          "#1b2d23",
+          "#1f6b3a",
+          "#2f8a50",
+          "#55ad74",
+          "#86d3a0",
+          "#bfe6cb",
+          "#e5f2e9"
+        ]
+      },
+      "riktig-svak": {
+        "role": "status",
+        "displayName": "Svak riktig",
+        "canonical": "light-dark(#e5f2e9, #1b2d23)",
+        "tonalRamp": [
+          "#0f2a18",
+          "#1b2d23",
+          "#1f6b3a",
+          "#2f8a50",
+          "#55ad74",
+          "#86d3a0",
+          "#bfe6cb",
+          "#e5f2e9"
+        ]
+      },
+      "feil": {
+        "role": "status",
+        "displayName": "Feil",
+        "canonical": "light-dark(#a3352f, #f1a59f)",
+        "tonalRamp": [
+          "#2a1210",
+          "#36211f",
+          "#7d2823",
+          "#a3352f",
+          "#c9625b",
+          "#f1a59f",
+          "#f6cdca",
+          "#f8e8e7"
+        ]
+      },
+      "feil-svak": {
+        "role": "status",
+        "displayName": "Svak feil",
+        "canonical": "light-dark(#f8e8e7, #36211f)",
+        "tonalRamp": [
+          "#2a1210",
+          "#36211f",
+          "#7d2823",
+          "#a3352f",
+          "#c9625b",
+          "#f1a59f",
+          "#f6cdca",
+          "#f8e8e7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "h1": {
+        "displayName": "H1",
+        "purpose": "Sidetittel i toppfeltet, blå penn."
+      },
+      "h2": {
+        "displayName": "H2",
+        "purpose": "Seksjoner, blå penn."
+      },
+      "h3": {
+        "displayName": "H3",
+        "purpose": "Underseksjoner og quizspørsmål, blekk."
+      },
+      "tekst": {
+        "displayName": "Tekst",
+        "purpose": "Brødtekst, 18 px, lesebredde 66ch."
+      },
+      "litt-liten": {
+        "displayName": "Litt liten",
+        "purpose": "Knapper, meny, brødsmulesti og margen."
+      },
+      "liten": {
+        "displayName": "Liten",
+        "purpose": "Hjelpetekst, verktøylinja på kodelappene, bunnfeltet."
+      },
+      "kode": {
+        "displayName": "Kode",
+        "purpose": "Kodelapper og utskrift, uten ligaturer. Cascadia Mono og Source Code Pro kan velges."
+      }
+    },
+    "shadows": [
+      {
+        "name": "skygge-lapp",
+        "value": "0 1px 2px var(--skygge-farge), 0 6px 16px -6px var(--skygge-farge)",
+        "purpose": "Kodelapper, flippkort og åpen meny. --skygge-farge er light-dark(rgb(30 36 48 / 0.12), rgb(0 0 0 / 0.45))."
+      },
+      {
+        "name": "variantlinje-mobil",
+        "value": "0 -4px 16px -8px var(--skygge-farge)",
+        "purpose": "Fast linje nederst med varianter på lekeplassen under 64rem."
+      }
+    ],
+    "motion": [
+      {
+        "name": "tid-kort",
+        "value": "150ms",
+        "purpose": "Fargeskift ved pekerhover."
+      },
+      {
+        "name": "kurve-ut",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Standardkurve for alle overganger."
+      },
+      {
+        "name": "kurve-sprett",
+        "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "purpose": "Overskudd, bare i nivå C."
+      },
+      {
+        "name": "bevegelse-a",
+        "value": "--tid-middels: 0ms; --tid-lang: 0ms; --flipp-tid: 0ms; --rist-avstand: 0px",
+        "purpose": "Rolig: ingen bevegelse. Brukes når maskinen ber om mindre bevegelse, og uten JavaScript."
+      },
+      {
+        "name": "bevegelse-b",
+        "value": "--tid-middels: 300ms; --tid-lang: 500ms; --flipp-tid: 500ms; --sprett-skala: 1.03; --rist-avstand: 4px",
+        "purpose": "Middels, standard (src/lib/standardvalg.ts)."
+      },
+      {
+        "name": "bevegelse-c",
+        "value": "--tid-middels: 320ms; --tid-lang: 550ms; --flipp-tid: 650ms; --sprett-skala: 1.07; --rist-avstand: 7px; kurve-sprett",
+        "purpose": "Livlig, med sprett og ruter som spretter ut ved riktig svar."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "liten",
+        "value": "40rem"
+      },
+      {
+        "name": "middels",
+        "value": "48rem"
+      },
+      {
+        "name": "marg",
+        "value": "64rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Knapp",
+      "kind": "button",
+      "refersTo": "knapp",
+      "description": "Hvit knapp med ramme i blå penn. Brukes til handlinger som Sjekk, Prøv igjen og menyen.",
+      "html": "<button class=\"ds-knapp\">Sjekk svaret</button>",
+      "css": ".ds-knapp { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1rem; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 1rem; font-weight: 600; color: #23408e; background: #ffffff; border: 1.5px solid #23408e; border-radius: 4px; cursor: pointer; transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 150ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-knapp:hover { background: #e7ecf8; } .ds-knapp:focus-visible { outline: 3px solid #23408e; outline-offset: 2px; } .ds-knapp:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Kodelapp",
+      "kind": "custom",
+      "refersTo": "kodeblokk",
+      "description": "Hvit lapp limt inn på arket, med verktøylinje på ruteflate og kode i VS Code-farger.",
+      "html": "<div class=\"ds-kodeblokk\"><div class=\"ds-verktoy\"><span>JavaScript</span><button class=\"ds-kopier\"><svg class=\"ds-ikon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a1 1 0 0 1 1-1h9\"/></svg>Kopier</button></div><pre class=\"ds-pre\"><span class=\"ds-nr\">1</span><span style=\"color:#0000ff\">for</span> (<span style=\"color:#0000ff\">let</span> <span style=\"color:#001080\">i</span> = <span style=\"color:#098658\">0</span>; <span style=\"color:#001080\">i</span> &lt;= <span style=\"color:#098658\">3</span>; <span style=\"color:#001080\">i</span>++) {}</pre></div>",
+      "css": ".ds-kodeblokk { background: #ffffff; border: 1px solid #cdd4de; border-radius: 6px; box-shadow: 0 1px 2px rgb(30 36 48 / 0.12), 0 6px 16px -6px rgb(30 36 48 / 0.12); overflow: hidden; } .ds-verktoy { display: flex; align-items: center; justify-content: space-between; padding-left: 0.75rem; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 0.875rem; color: #535c6a; background: #f5f7fb; border-bottom: 1px solid #cdd4de; } .ds-kopier { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.5rem; font: inherit; font-weight: 600; color: #23408e; background: transparent; border: 0; border-radius: 4px; cursor: pointer; } .ds-kopier:hover { background: #e7ecf8; } .ds-kopier:focus-visible { outline: 3px solid #23408e; outline-offset: -3px; } .ds-ikon { width: 1.1em; height: 1.1em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .ds-pre { margin: 0; padding: 1rem 1rem 1rem 0.75rem; font-family: 'JetBrains Mono', Consolas, ui-monospace, monospace; font-size: 0.9375rem; line-height: 1.6; font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; color: #1f1f1f; overflow-x: auto; } .ds-nr { display: inline-block; min-width: 2ch; margin-right: 2ch; text-align: right; color: #6e7681; user-select: none; }"
+    },
+    {
+      "name": "Utskrift",
+      "kind": "custom",
+      "refersTo": "utskrift",
+      "description": "Utskrift fra programmet: flat boks på --flate, uten linjenummer og skygge.",
+      "html": "<pre class=\"ds-utskrift\">0\n1\n2\n3</pre>",
+      "css": ".ds-utskrift { margin: 0; padding: 1rem; font-family: 'JetBrains Mono', Consolas, ui-monospace, monospace; font-size: 0.9375rem; line-height: 1.6; font-variant-ligatures: none; color: #1e2430; background: #f1f4f8; border: 1px solid #cdd4de; border-radius: 6px; }"
+    },
+    {
+      "name": "Utkastmerke",
+      "kind": "custom",
+      "refersTo": "utkast",
+      "description": "Merket for innhold som ikke er kvalitetssikret. Stiplet ramme brukes bare her.",
+      "html": "<p class=\"ds-utkast\"><svg class=\"ds-ikon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 8v5M12 16.5v.01\"/></svg><span>Ikke kvalitetssikret av læreren ennå.</span></p>",
+      "css": ".ds-utkast { display: flex; align-items: flex-start; gap: 0.75rem; margin: 0; padding: 0.75rem 1rem; max-width: 66ch; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 1rem; line-height: 1.5; color: #1e2430; background: #ffffff; border: 1.5px dashed #6b7484; border-radius: 6px; } .ds-ikon { width: 1.25em; height: 1.25em; margin-top: 0.1em; flex-shrink: 0; color: #535c6a; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }"
+    },
+    {
+      "name": "Linjert liste",
+      "kind": "nav",
+      "refersTo": "linjert-lenke",
+      "description": "Emner som linjer i en skrivebok. Lenkene er blekk, blå med understrek ved pekerhover.",
+      "html": "<ul class=\"ds-linjert\"><li><a href=\"#\">Variabler</a><span class=\"ds-fag\">IT1 og IT2</span></li><li><a href=\"#\">Løkker</a><span class=\"ds-fag\">IT1 og IT2</span></li><li><span class=\"ds-ikke-klar\">Funksjoner</span></li></ul>",
+      "css": ".ds-linjert { margin: 0; padding: 0; list-style: none; max-width: 66ch; border-top: 1px solid #e1e7f0; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 1.125rem; } .ds-linjert li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; padding: 0.5rem 0; border-bottom: 1px solid #e1e7f0; } .ds-linjert a { font-weight: 600; color: #1e2430; text-decoration: none; } .ds-linjert a:hover { color: #23408e; text-decoration: underline; } .ds-linjert a:focus-visible { outline: 3px solid #23408e; outline-offset: 2px; border-radius: 4px; } .ds-fag { font-size: 0.875rem; color: #535c6a; } .ds-ikke-klar { color: #535c6a; }"
+    },
+    {
+      "name": "Margen med underemner",
+      "kind": "nav",
+      "refersTo": "marg-lenke-her",
+      "description": "Underemnene i margen. «Her er du» markeres som med tusj: svak penn, blå og fet.",
+      "html": "<nav class=\"ds-marg\"><ol><li><a href=\"#\">Hva er en løkke?</a></li><li><a href=\"#\" aria-current=\"page\">for-løkker</a></li><li><a href=\"#\">while-løkker</a></li></ol></nav>",
+      "css": ".ds-marg ol { margin: 0; padding: 0; list-style: none; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 1rem; line-height: 1.35; text-align: right; max-width: 13rem; } .ds-marg a { display: block; padding: 0.5rem 0.75rem; border-radius: 4px; color: #1e2430; text-decoration: none; } .ds-marg a:hover { color: #23408e; text-decoration: underline; } .ds-marg a:focus-visible { outline: 3px solid #23408e; outline-offset: 2px; } .ds-marg a[aria-current='page'] { background: #e7ecf8; color: #23408e; font-weight: 700; }"
+    },
+    {
+      "name": "Quizalternativ",
+      "kind": "input",
+      "refersTo": "quiz-alternativ",
+      "description": "Svaralternativ med radioknapp. Valgt er blått, riktig og feil får farge, tykk ramme og tekst.",
+      "html": "<div class=\"ds-valg\"><label class=\"ds-alt\"><input type=\"radio\" name=\"q\">let</label><label class=\"ds-alt ds-riktig\"><input type=\"radio\" name=\"q\" checked>const</label><label class=\"ds-alt ds-feil\"><input type=\"radio\" name=\"q\">var</label></div>",
+      "css": ".ds-valg { display: grid; gap: 0.5rem; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 1.125rem; } .ds-alt { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; padding: 0.5rem 1rem; color: #1e2430; background: #ffffff; border: 1.5px solid #6b7484; border-radius: 6px; cursor: pointer; line-height: 1.4; transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-alt input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: #23408e; } .ds-alt:hover { border-color: #23408e; } .ds-alt:has(input:checked) { border-color: #23408e; background: #e7ecf8; } .ds-alt:has(input:focus-visible) { outline: 3px solid #23408e; outline-offset: 2px; } .ds-alt:active { background: #e7ecf8; } .ds-riktig, .ds-riktig:has(input:checked) { border-color: #1f6b3a; border-width: 2.5px; background: #e5f2e9; } .ds-feil { border-color: #a3352f; border-width: 2.5px; background: #f8e8e7; } .ds-riktig::after, .ds-feil::after { margin-left: auto; padding-left: 0.75rem; font-size: 0.875rem; font-weight: 700; white-space: nowrap; } .ds-riktig::after { content: 'Riktig'; color: #1f6b3a; } .ds-feil::after { content: 'Ditt svar'; color: #a3352f; }"
+    },
+    {
+      "name": "Tilbakemelding",
+      "kind": "custom",
+      "refersTo": "svar-riktig",
+      "description": "Svar etter quiz: ikon, fet «Riktig!» eller «Ikke helt.» og forklaring i blekk.",
+      "html": "<p class=\"ds-svar ds-svar-riktig\"><svg class=\"ds-ikon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg><span><strong>Riktig!</strong> const kan ikke få ny verdi.</span></p><p class=\"ds-svar ds-svar-feil\"><svg class=\"ds-ikon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 7l10 10M17 7L7 17\"/></svg><span><strong>Ikke helt.</strong> Se på hva som skjer når verdien endres.</span></p>",
+      "css": ".ds-svar { display: flex; align-items: flex-start; gap: 0.75rem; margin: 0 0 1rem; padding: 0.75rem 1rem; max-width: 66ch; border-radius: 6px; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 1rem; line-height: 1.5; } .ds-svar span { color: #1e2430; } .ds-svar-riktig { color: #1f6b3a; background: #e5f2e9; border: 1.5px solid #1f6b3a; } .ds-svar-riktig strong { color: #1f6b3a; } .ds-svar-feil { color: #a3352f; background: #f8e8e7; border: 1.5px solid #a3352f; } .ds-svar-feil strong { color: #a3352f; } .ds-ikon { width: 1.25em; height: 1.25em; margin-top: 0.15em; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }"
+    },
+    {
+      "name": "Toppfelt med ruter",
+      "kind": "custom",
+      "description": "Rammen med rutearket: merke, brødsmulesti og blå tittel. Rød marglinje går ned gjennom siden.",
+      "html": "<header class=\"ds-topp\"><div class=\"ds-linje\"></div><div class=\"ds-inni\"><a class=\"ds-merke\" href=\"#\">Fagkroken</a><nav class=\"ds-smuler\"><a href=\"#\">Emner</a> › <span>Løkker</span></nav><h1 class=\"ds-h1\">Løkker</h1></div></header>",
+      "css": ".ds-topp { position: relative; padding: 0.75rem 1rem 2rem 2.5rem; background-color: #f5f7fb; background-image: linear-gradient(#e1e7f0 1px, transparent 1px), linear-gradient(90deg, #e1e7f0 1px, transparent 1px); background-size: 22px 22px; background-position: -1px -1px; border-bottom: 1px solid #cdd4de; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; } .ds-linje { position: absolute; top: 0; bottom: 0; left: 1.25rem; width: 2px; background: #c4544d; opacity: 0.6; } .ds-merke { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; color: #23408e; text-decoration: none; } .ds-merke:hover { text-decoration: underline; } .ds-merke:focus-visible, .ds-smuler a:focus-visible { outline: 3px solid #23408e; outline-offset: 2px; border-radius: 4px; } .ds-smuler { margin: 0.5rem 0; font-size: 1rem; color: #535c6a; } .ds-smuler a { color: #535c6a; } .ds-smuler a:hover { color: #23408e; } .ds-smuler span { color: #1e2430; } .ds-h1 { margin: 0; font-size: clamp(2.125rem, 1.5rem + 2.6vw, 3.25rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: #23408e; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Rutearket",
+    "overview": "Fagkroken er en ryddig kladdebok. Rammen er rutearket eleven kjenner fra matte og IT, mens lesekolonnen er ren og hvit. Ruter står bare i toppfeltet, i verktøylinja på kodelappene og i bunnen, aldri bak brødtekst. En tynn, dempet rød marglinje går sammenhengende fra toppen til bunnen og skiller margen fra teksten. Blå penn er eneste aksent.\n\nKode står på hvite lapper som er «limt inn» på arket, med fargene fra standardtemaet i VS Code (light-plus og dark-plus via Shiki). Status vises med form, ikon og tekst, aldri med farge alene. Siden er rolig: bevegelse er et valg i menyen med tre nivåer, og lyd er av til eleven slår den på.\n\nMørk modus følger maskinen og kan overstyres i menyen (`data-tema`). Arket blir mørk skifer med svake ruter, og den blå pennen lysner. Siden avviser den vanlige dokumentasjonssiden med grå sidemeny og blå lenker overalt.",
+    "keyCharacteristics": [
+      "Hvitt ark, ruter bare i rammen, rød marglinje gjennom hele siden.",
+      "Blå penn til overskrifter, lenker, knapper og «her er du». Ingen andre aksentfarger.",
+      "Lenker i lister er blekkfarget (blå ved pekerhover), så de skiller seg fra de blå overskriftene.",
+      "Kodelapper i VS Code-farger, uten ligaturer.",
+      "Stiplet ramme betyr alltid «ikke kvalitetssikret».",
+      "Tegnede SVG-ikoner med strek, aldri tegn som ikoner."
+    ],
+    "rules": [
+      {
+        "name": "The Én penn Rule",
+        "body": "Blå penn er eneste aksent. Ingen ny farge per side, emne eller fag.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ruter i rammen Rule",
+        "body": "Rutemønsteret står bare i rammen (toppfelt, bunn, verktøylinjer). Aldri bak brødtekst.",
+        "section": "colors"
+      },
+      {
+        "name": "The Aldri bare farge Rule",
+        "body": "Riktig og feil har alltid ikon, ramme og tekst («Riktig», «Ditt svar»). Fargen er dempet og alene betyr den ingenting.",
+        "section": "colors"
+      },
+      {
+        "name": "The Limt inn Rule",
+        "body": "Bare lapper som ligger oppå arket, får skygge. Flater som tilhører arket, har bare tynn strek.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Stiplet betyr utkast Rule",
+        "body": "Stiplet ramme brukes bare på merket for innhold som ikke er kvalitetssikret (`.utkast`), sammen med ikon og tekst.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do hent alle farger, størrelser og avstander fra `src/styles/tokens.css`.",
+      "Do bruk `--penn` (#23408e) som eneste aksent, og `--blekk` på lenker i lister.",
+      "Do vis riktig og feil med ikon, ramme og tekst i tillegg til `--riktig` og `--feil`.",
+      "Do legg kode på kodelapp med `--kode-bunn`, 1px `--strek` og `--skygge-lapp`, uten ligaturer.",
+      "Do bruk tegnede SVG-ikoner med klassen `.ikon`.",
+      "Do gi alle trykkflater minst `--trykkflate` (44 px) og fokusring på 3px `--penn`.",
+      "Do la bevegelse styres av `data-bevegelse`, og sørg for at nivå A viser alt uten bevegelse."
+    ],
+    "donts": [
+      "Don't legg ruter bak brødtekst.",
+      "Don't innfør nye farger per side, emne eller fag.",
+      "Don't bruk stiplet ramme til noe annet enn «ikke kvalitetssikret».",
+      "Don't la `--marg` bære informasjon. Den er bare marglinja.",
+      "Don't bruk tegn eller emoji som ikoner.",
+      "Don't gi skygge til flater som tilhører arket.",
+      "Don't slå på lyd uten at eleven har valgt det."
+    ]
+  }
+}

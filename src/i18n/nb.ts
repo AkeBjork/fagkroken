@@ -3,7 +3,7 @@
 
 export const nb = {
     sideNavn: 'Fagkroken',
-    lagetAv: 'Laget av Stein.',
+    lagetAv: 'Laget av en lærer.',
 
     meny: {
         knapp: 'Meny',
@@ -39,6 +39,7 @@ export const nb = {
         neste: 'Neste',
         blaINavigasjon: 'Forrige og neste underemne',
         kommer: 'kommer',
+        alleUnderemner: (emne: string) => `Alle underemner i ${emne}`,
     },
 
     kodestil: {
@@ -53,9 +54,10 @@ export const nb = {
 
     kopier: {
         knapp: 'Kopier',
-        kopiert: 'Kopiert ✓',
+        kopiert: 'Kopiert',
         feilet: 'Kunne ikke kopiere',
         statusKopiert: 'Koden er kopiert',
+        kodeRuller: 'Kode. Rull sidelengs for å se hele linjene.',
         statusFeilet: 'Kunne ikke kopiere koden',
     },
 

@@ -19,7 +19,7 @@ Når de bruker siden:
 - **Før prøver og eksamen**, til konsentrert repetisjon.
 - **Læreren viser siden på storskjerm** i undervisningen.
 
-Andre lesere: læreren (Stein), som skriver og godkjenner innholdet.
+Andre lesere: læreren, som skriver og godkjenner innholdet.
 
 ## Product Purpose
 
@@ -57,7 +57,7 @@ Oppslag og eksamensforberedelse kommer i tillegg. Siden lykkes når elevene velg
 
 ## Brand Commitments
 
-- Navnet er **Fagkroken**. Laget av Stein (bare fornavn).
+- Navnet er **Fagkroken**. Laget av en lærer (ingen navn inntil videre).
 - All tekst på norsk bokmål. Kode med engelske navn og camelCase som standard.
 - Ærlig om KI: siden sier hvordan den er laget, og innhold som ikke er kvalitetssikret, merkes.
 

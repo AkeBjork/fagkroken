@@ -7,7 +7,10 @@ pre.astro-code {
     overflow-x: auto;
     font-family: var(--skrift-kode);
     font-size: var(--str-kode);
-    line-height: 1.6;
+    line-height: var(--linjehoyde-kode);
+    /* Ingen ligaturer: <= skal se ut som <=, ikke ≤, så eleven skriver riktige tegn. */
+    font-variant-ligatures: none;
+    font-feature-settings: 'liga' 0, 'calt' 0;
     tab-size: 4;
     color: var(--kode-tekst);
     background: var(--kode-bunn);
@@ -31,8 +34,6 @@ pre.astro-code:not(.med-linjenummer) {
     background: var(--flate);
     color: var(--blekk);
     box-shadow: none;
-    border-style: dashed;
-    border-color: var(--strek-tydelig);
 }
 
 pre.med-linjenummer .linjenummer {
@@ -41,6 +42,7 @@ pre.med-linjenummer .linjenummer {
     margin-right: 2ch;
     text-align: right;
     color: var(--linjenummer);
+    font-variant-numeric: tabular-nums;
     user-select: none;
 }
 
@@ -154,6 +156,12 @@ pre.med-linjenummer .linjenummer {
 
 @media (max-width: 39.99rem) {
     pre.astro-code {
-        font-size: 0.875rem;
+        font-size: var(--str-kode-liten);
     }
+}
+
+/* Kode som er bredere enn skjermen: kanten tones ut, så eleven ser at den kan rulles sidelengs.
+   Klassen settes av kodeblokk.ts, og forsvinner når eleven har rullet til enden. */
+pre.astro-code.kan-rulle {
+    mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
 }

@@ -6,6 +6,7 @@
    Rolig (A) bruker farge, ikon og tekst, ingen bevegelse. Alt som betyr noe, vises også uten bevegelse. */
 
 :root {
+    --sprett-kurve: var(--kurve-ut);
     --sprett-skala: 1;
     --rist-avstand: 0px;
     --flipp-tid: 0ms;
@@ -24,6 +25,7 @@
 }
 
 :root[data-bevegelse='c'] {
+    --sprett-kurve: var(--kurve-sprett); /* overskudd bare i det livlige nivået */
     --sprett-skala: 1.07;
     --rist-avstand: 7px;
     --flipp-tid: 650ms;
@@ -35,7 +37,7 @@
 /* Bevegelsene. Skriptene setter klassene bare i B og C. */
 :root[data-bevegelse='b'] .sprett,
 :root[data-bevegelse='c'] .sprett {
-    animation: sprett var(--tid-middels) var(--kurve-sprett);
+    animation: sprett var(--tid-middels) var(--sprett-kurve);
 }
 
 :root[data-bevegelse='b'] .rist,
@@ -96,7 +98,7 @@
 
 :root[data-bevegelse='c'] .kopier-knapp.kopiert {
     background: var(--riktig-svak);
-    animation: sprett var(--tid-middels) var(--kurve-sprett);
+    animation: sprett var(--tid-middels) var(--sprett-kurve);
 }
 
 /* Små ruter som spretter ut ved riktig svar (bare C) */
@@ -105,6 +107,6 @@
     z-index: 50;
     width: 8px;
     height: 8px;
-    border-radius: 1px;
+    border-radius: var(--hjorne-rute);
     pointer-events: none;
 }

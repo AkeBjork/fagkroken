@@ -229,7 +229,11 @@ strong {
 
 @media (min-width: 64rem) {
     .topp-tittel {
-        padding-block: var(--rom-6) var(--rom-7);
+        padding-block: var(--rom-2) var(--rom-5);
+    }
+
+    .topp-linje {
+        padding-block: var(--rom-2);
     }
 }
 
@@ -278,7 +282,8 @@ strong {
     max-width: var(--lesebredde);
 }
 
-/* Merket for innhold som ikke er kvalitetssikret (B15): stiplet ramme, ikon og tekst, ikke bare farge. */
+/* Merket for innhold som ikke er kvalitetssikret (B15): stiplet ramme, ikon og tekst, ikke bare farge.
+   Stiplet ramme brukes bare til dette, så formen alltid betyr «ikke kvalitetssikret». */
 .utkast {
     display: flex;
     align-items: flex-start;
@@ -287,10 +292,10 @@ strong {
     padding: var(--rom-3) var(--rom-4);
     max-width: var(--lesebredde);
     background: var(--ark);
-    border: 1.5px dashed var(--strek-tydelig);
+    border: var(--strek-tykk) dashed var(--strek-tydelig);
     border-radius: var(--hjorne-stor);
     font-size: var(--str-litt-liten);
-    line-height: 1.5;
+    line-height: var(--linjehoyde-middels);
 }
 
 .utkast .ikon {
@@ -313,7 +318,7 @@ strong {
     font-weight: var(--tykkelse-halvfet);
     color: var(--penn);
     background: var(--ark);
-    border: 1.5px solid var(--penn);
+    border: var(--strek-tykk) solid var(--penn);
     border-radius: var(--hjorne);
     cursor: pointer;
     text-decoration: none;
@@ -472,7 +477,7 @@ main li {
     padding: 0;
     list-style: none;
     font-size: var(--str-litt-liten);
-    line-height: 1.35;
+    line-height: var(--linjehoyde-kompakt);
 }
 
 .i-margen li {
@@ -512,11 +517,11 @@ main li {
     display: inline-block;
     margin-left: var(--rom-1);
     padding: 0 0.45em;
-    font-size: 0.8125rem;
-    line-height: 1.5;
+    font-size: var(--str-bitte);
+    line-height: var(--linjehoyde-middels);
     white-space: nowrap;
-    border: 1px dashed var(--strek-tydelig);
-    border-radius: 999px;
+    border: var(--strek-bredde) solid var(--strek);
+    border-radius: var(--hjorne-pille);
 }
 
 @media (min-width: 64rem) {
@@ -658,4 +663,41 @@ main .linjert li {
 /* Fokus flyttes hit av «Hopp til innholdet». Selve hovedområdet trenger ingen ramme. */
 main:focus {
     outline: none;
+}
+
+/* Forrige/neste: små piler som ikoner */
+.bla small {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rom-1);
+}
+
+.bla .neste small {
+    justify-content: flex-end;
+}
+
+/* Kopier-knappen kan ha et hakeikon */
+.kopier-knapp .ikon {
+    width: 1.1em;
+    height: 1.1em;
+}
+
+/* Snarvei til underemnene. Bare på mobil, der underemnene står under teksten. */
+.til-underemner {
+    font-size: var(--str-litt-liten);
+}
+
+@media (min-width: 64rem) {
+    .til-underemner {
+        display: none;
+    }
+}
+
+/* På PC får merket «Ikke kvalitetssikret» plass på én linje, så toppfeltet blir lavere. */
+@media (min-width: 64rem) {
+    .utkast {
+        max-width: none;
+        width: fit-content;
+        margin-top: var(--rom-4);
+    }
 }

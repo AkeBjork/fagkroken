@@ -131,7 +131,7 @@ document.querySelectorAll<HTMLFormElement>('form.quiz').forEach((skjema) => {
         alternativer.forEach((a) => (a.disabled = true));
 
         svar.className = `quiz-svar ${erRiktig ? 'svar-riktig' : 'svar-feil'}`;
-        svar.innerHTML = `${erRiktig ? ikonRiktig : ikonFeil}<span><strong>${erRiktig ? t.ovelse.riktig : t.ovelse.feil}</strong> ${erRiktig ? svar.dataset.forklaring : ''}</span>`;
+        svar.innerHTML = `${erRiktig ? ikonRiktig : ikonFeil}<span><strong>${erRiktig ? t.ovelse.riktig : t.ovelse.feil}</strong> ${erRiktig ? svar.dataset.forklaring : (svar.dataset.hint ?? '')}</span>`;
         spill(svar, 'kom-inn');
 
         if (erRiktig) {

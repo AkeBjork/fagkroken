@@ -58,6 +58,7 @@ const sporsmal = [
         valg: ['8', '10', '16', 'Ingenting, løkka stopper aldri'],
         riktig: 2,
         forklaring: 'Verdien dobles: 1, 2, 4, 8 og 16. Når den er 16, er betingelsen usann, og løkka stopper.',
+        hint: 'Følg verdien gjennom løkka: 1, 2, 4 … Sjekk betingelsen i linje 2 før hver ny runde. Hva er verdien når den blir usann?',
     },
     {
         id: 'q2',
@@ -66,6 +67,7 @@ const sporsmal = [
         valg: ['0', '1', '-1', '-2'],
         riktig: 2,
         forklaring: 'Tallet blir 3, så 1 og så −1. Først når tallet er −1, er betingelsen usann.',
+        hint: 'Trekk fra 2 hver runde, og sjekk betingelsen i linje 2 før neste runde. Løkka stopper først når tallet ikke er større enn 0.',
     },
     {
         id: 'q3',
@@ -78,6 +80,7 @@ const sporsmal = [
         ],
         riktig: 1,
         forklaring: 'En while-løkke sjekker betingelsen før hver runde. Den passer når du ikke vet antallet på forhånd.',
+        hint: 'Tenk på hva while betyr: «så lenge». Når vet du ikke på forhånd hvor mange ganger noe skal skje?',
     },
 ];
 
@@ -135,8 +138,7 @@ const brodsmuler = [{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: 'Leke
                     <form class="quiz" data-riktig={s.riktig} novalidate>
                         <fieldset>
                             <legend>
-                                <span class="quiz-nr">Spørsmål {nr + 1} av {sporsmal.length}</span>
-                                {s.tekst}
+                                {nr + 1}. {s.tekst}
                             </legend>
                             {s.kode && <Fragment set:html={s.kode} />}
                             <div class="quiz-valg">
@@ -152,7 +154,7 @@ const brodsmuler = [{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: 'Leke
                             <button type="submit" class="knapp">{t.ovelse.sjekk}</button>
                             <button type="button" class="knapp quiz-igjen" hidden>{t.ovelse.provIgjen}</button>
                         </div>
-                        <div class="quiz-svar" role="status" aria-live="polite" data-forklaring={s.forklaring}></div>
+                        <div class="quiz-svar" role="status" aria-live="polite" data-forklaring={s.forklaring} data-hint={s.hint}></div>
                     </form>
                 ))
             }
@@ -163,7 +165,6 @@ const brodsmuler = [{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: 'Leke
             <h2 id="kort-tittel">Flippkort</h2>
             <p>Les begrepet, tenk på hva det betyr, og snu kortet.</p>
             <div class="flippkort" data-kort={JSON.stringify(kort)}>
-                <p class="flippkort-teller"></p>
                 <div class="flippkort-scene">
                     <button type="button" class="flippkort-kort" aria-describedby="flippkort-hjelp">
                         <span class="flippkort-side flippkort-forside"></span>
@@ -177,6 +178,7 @@ const brodsmuler = [{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: 'Leke
                     <button type="button" class="knapp" data-svar="ove">{t.ovelse.maOve}</button>
                 </div>
                 <div class="flippkort-fremdrift" aria-hidden="true"><span></span></div>
+                <p class="flippkort-teller"></p>
                 <div class="flippkort-ferdig" hidden>
                     <p role="status"></p>
                     <button type="button" class="knapp">{t.ovelse.startPaNytt}</button>

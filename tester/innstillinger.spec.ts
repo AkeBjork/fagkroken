@@ -29,7 +29,7 @@ test('kopier tar med valgt variant uten linjenummer', async ({ page, context, br
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto(whileSide);
     await page.getByRole('button', { name: 'Kopier' }).nth(1).click();
-    await expect(page.getByRole('button', { name: 'Kopiert ✓' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Kopiert' })).toBeVisible();
     // Windows gjør linjeskift om til \r\n på utklippstavlen. Det er normalt.
     const kopiert = (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n');
     expect(kopiert).toBe(

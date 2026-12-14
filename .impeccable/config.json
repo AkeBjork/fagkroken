@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "lexend",
+        "createdAt": "2026-12-14T08:25:53.997Z",
+        "reason": "Valgfri skrift eleven kan velge i menyen (lærerens beslutning B78/B79). Standard er Atkinson Hyperlegible og JetBrains Mono."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "cascadia mono",
+        "createdAt": "2026-12-14T08:25:54.098Z",
+        "reason": "Valgfri skrift eleven kan velge i menyen (lærerens beslutning B78/B79). Standard er Atkinson Hyperlegible og JetBrains Mono."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "source code pro",
+        "createdAt": "2026-12-14T08:25:54.223Z",
+        "reason": "Valgfri skrift eleven kan velge i menyen (lærerens beslutning B78/B79). Standard er Atkinson Hyperlegible og JetBrains Mono."
+      }
+    ]
+  }
+}

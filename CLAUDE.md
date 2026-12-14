@@ -1,6 +1,6 @@
 # Fagkroken
 
-En åpen nettside med oppsummering, hjelpemidler og øving for fagene Informasjonsteknologi 1 (HTML, CSS, JavaScript) og Informasjonsteknologi 2 (Python). Flere fag, som matte, kan komme senere. Laget av Stein, bygget med Astro og publisert med GitHub Pages på `akebjork.github.io/fagkroken`.
+En åpen nettside med oppsummering, hjelpemidler og øving for fagene Informasjonsteknologi 1 (HTML, CSS, JavaScript) og Informasjonsteknologi 2 (Python). Flere fag, som matte, kan komme senere. Laget av en lærer, bygget med Astro og publisert med GitHub Pages på `akebjork.github.io/fagkroken`.
 
 @AGENTS.md
 
@@ -20,7 +20,7 @@ Les `README.md`, `01_beslutninger.md` og den aktive iterasjonen i `iterasjoner/`
 
 1. **Ingenting om elever.** Ingen navn, innleveringer, karakterer eller vurderinger kommer på siden eller i repoet, heller ikke anonymisert eller som eksempel.
 1a. **Aldri elevkode.** Innhold og kode bygges aldri på elevarbeid. Et eksempel kan løst bygge på en vanlig oppgavetype, men skal aldri være så likt elevarbeid eller læreboka at det kan kjennes igjen.
-1b. **Anonym inntil videre.** Bare fornavnet Stein. Ingen etternavn, skole, kommune, fylke, lærebokas tittel eller forlag på siden eller i repoet. Lokale stier som avslører dette, hører hjemme i `CLAUDE.local.md`.
+1b. **Anonym inntil videre.** Bare «læreren» eller «en lærer», ingen navn. Ingen fornavn, etternavn, skole, kommune, fylke, lærebokas tittel eller forlag på siden eller i repoet. Lokale stier som avslører dette, hører hjemme i `CLAUDE.local.md`.
 1c. **Ikke søkbar med vilje.** `robots.txt` stenger for søkemotorer, og hver side har `<meta name="robots" content="noindex, nofollow">`. Ingen `meta description`, nøkkelord, sitemap, strukturerte data eller annen søkemotoroptimalisering. Spør læreren hvis du er usikker på om noe gjør siden lettere å finne.
 2. **Ingenting kopiert fra læreboka.** Lag eget innhold på samme nivå. Boka nevnes bare som «læreboka», uten tittel eller forlag, og feil i boka omtales ikke.
 3. **Norsk bokmål** i all tekst og alle kodekommentarer. Følg skillen `tekst-norsk` og fagreglene (skillen `it-fagregler`) for språk og begreper.
