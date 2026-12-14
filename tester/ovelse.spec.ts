@@ -1,0 +1,140 @@
+// Quiz og flippkort på emnesidene og underemnene (B86, B88-B92).
+import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { rett } from '../src/lib/retting';
+
+const forSide = 'emner/lokker/for-lokker/';
+const whileSide = 'emner/lokker/while-lokker/';
+const emneSide = 'emner/lokker/';
+
+test.describe('rettingen', () => {
+    test('tilgivende godtar anførselstegn, store og små bokstaver og mellomrom, med merknad', () => {
+        expect(rett('"10"', ['10'], 'tilgivende')).toEqual({ riktig: true, merknader: ['anforselstegn'], nesten: false });
+        expect(rett('While', ['while'], 'tilgivende').merknader).toEqual(['store-sma']);
+        expect(rett('Tallet  ble 27', ['Tallet ble 27'], 'tilgivende').merknader).toEqual(['mellomrom']);
+        expect(rett('Runde 1 \r\nRunde 2\nRunde 3\n', ['Runde 1\nRunde 2\nRunde 3'], 'tilgivende').riktig).toBe(true);
+    });
+
+    test('nøyaktig krever like tegn, men sier fra når svaret nesten er riktig', () => {
+        expect(rett('"10"', ['10'], 'noyaktig')).toEqual({ riktig: false, merknader: [], nesten: true });
+        expect(rett('10', ['10'], 'noyaktig').riktig).toBe(true);
+        expect(rett('11', ['10'], 'noyaktig').nesten).toBe(false);
+    });
+
+    test('x = x + 1 og x += 1 godtas begge, også med nøyaktig retting (B96)', () => {
+        expect(rett('totalAmount = totalAmount + number', ['totalAmount += number'], 'noyaktig').riktig).toBe(true);
+        expect(rett('number += 1', ['number = number + 1'], 'noyaktig').riktig).toBe(true);
+        expect(rett('number -= 3;', ['number = number - 3;'], 'tilgivende').riktig).toBe(true);
+        expect(rett('number = total + 1', ['number += 1'], 'tilgivende').riktig).toBe(false);
+    });
+
+    test('to svar er feil, selv om det ene er riktig', () => {
+        expect(rett('10 (eller 11)', ['10'], 'tilgivende').riktig).toBe(false);
+    });
+});
+
+test('feil svar gir hint og «Vis svaret», riktig svar gir forklaring', async ({ page }) => {
+    await page.goto(forSide);
+    const sporsmal = page.locator('form.quiz', { hasText: 'Når passer en for-løkke best?' });
+    await sporsmal.getByRole('radio', { name: /velge mellom to/ }).check();
+    await sporsmal.getByRole('button', { name: 'Sjekk svaret' }).click();
+    await expect(sporsmal.locator('.quiz-svar')).toContainText('Ikke helt.');
+    await expect(sporsmal.getByRole('button', { name: 'Vis svaret' })).toBeVisible();
+    await sporsmal.getByRole('radio', { name: /vet hvor mange ganger/ }).check();
+    await sporsmal.getByRole('button', { name: 'Sjekk svaret' }).click();
+    await expect(sporsmal.locator('.quiz-svar')).toContainText('Riktig!');
+    await expect(sporsmal.locator('.quiz-svar')).toContainText('antallet runder er kjent');
+});
+
+test('tilgivende retting godtar anførselstegn med en merknad (B92)', async ({ page }) => {
+    await page.goto(forSide);
+    const sporsmal = page.locator('form.quiz').first();
+    await sporsmal.getByLabel('Ditt svar').fill('"10"');
+    await sporsmal.getByRole('button', { name: 'Sjekk svaret' }).click();
+    await expect(sporsmal.locator('.quiz-svar')).toContainText('Riktig!');
+    await expect(sporsmal.locator('.quiz-svar')).toContainText('uten anførselstegn');
+});
+
+test('nøyaktig retting huskes på andre sider og sier «Nesten» (B89)', async ({ page }) => {
+    await page.goto(forSide);
+    await page.getByRole('radio', { name: /Nøyaktig som datamaskinen/ }).check();
+    const sporsmal = page.locator('form.quiz').first();
+    await sporsmal.getByLabel('Ditt svar').fill('"10"');
+    await sporsmal.getByRole('button', { name: 'Sjekk svaret' }).click();
+    await expect(sporsmal.locator('.quiz-svar')).toContainText('Nesten!');
+    await page.goto(whileSide);
+    await expect(page.getByRole('radio', { name: /Nøyaktig som datamaskinen/ })).toBeChecked();
+});
+
+test('utskrift over flere linjer rettes riktig', async ({ page }) => {
+    await page.goto(forSide);
+    const sporsmal = page.locator('form.quiz').nth(1);
+    await sporsmal.getByLabel('Ditt svar').fill('Runde 1\nRunde 2\nRunde 3');
+    await sporsmal.getByRole('button', { name: 'Sjekk svaret' }).click();
+    await expect(sporsmal.locator('.quiz-svar')).toContainText('Riktig!');
+});
+
+test('«Vis svaret» viser fasiten, og resultatet teller bare riktige på første forsøk', async ({ page }) => {
+    await page.goto(whileSide);
+    const quiz = page.locator('[data-quiz]');
+    const sporsmal = quiz.locator('form.quiz');
+    // 1: feil, så «Vis svaret»
+    await sporsmal.nth(0).getByLabel('Ditt svar').fill('4');
+    await sporsmal.nth(0).getByRole('button', { name: 'Sjekk svaret' }).click();
+    await sporsmal.nth(0).getByRole('button', { name: 'Vis svaret' }).click();
+    await expect(sporsmal.nth(0).locator('.quiz-fasit')).toBeVisible();
+    await expect(sporsmal.nth(0).locator('.quiz-fasit')).toContainText('1');
+    // 2-4: riktig på første forsøk
+    await sporsmal.nth(1).getByLabel('Ditt svar').fill('Tallet ble 27');
+    await sporsmal.nth(1).getByRole('button', { name: 'Sjekk svaret' }).click();
+    await sporsmal.nth(2).getByRole('radio', { name: 'Løkka stopper aldri' }).check();
+    await sporsmal.nth(2).getByRole('button', { name: 'Sjekk svaret' }).click();
+    await expect(quiz.locator('.quiz-slutt')).toBeHidden();
+    await sporsmal.nth(3).getByLabel('Ditt svar').fill('while');
+    await sporsmal.nth(3).getByRole('button', { name: 'Sjekk svaret' }).click();
+    await expect(quiz.locator('.quiz-resultat')).toHaveText('Du hadde 3 av 4 riktig på første forsøk.');
+    await quiz.getByRole('button', { name: 'Ta quizen på nytt' }).click();
+    await expect(quiz.locator('.quiz-slutt')).toBeHidden();
+    await expect(sporsmal.nth(0).getByLabel('Ditt svar')).toHaveValue('');
+});
+
+test('fagvelgeren skjuler spørsmål for faget som er valgt bort, og nummereringen følger etter', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('fagkroken-skjulte-fag', '["it2"]'));
+    await page.goto(forSide);
+    const synlige = page.locator('.quiz-liste > li:visible');
+    await expect(synlige).toHaveCount(3);
+    await expect(page.getByText('Hvilket tall må stå i')).toBeHidden();
+});
+
+test('emnesiden har flippkort og en samlet quiz fra alle underemnene', async ({ page }) => {
+    await page.goto(emneSide);
+    await expect(page.getByRole('heading', { name: 'Øv på begrepene' })).toBeVisible();
+    await expect(page.locator('.flippkort-forside')).not.toBeEmpty();
+    await expect(page.getByRole('heading', { name: 'Test deg selv på hele emnet' })).toBeVisible();
+    await expect(page.locator('[data-quiz] form.quiz')).toHaveCount(9);
+});
+
+test('fanetittelen bruker vanlig bindestrek (B95)', async ({ page }) => {
+    await page.goto(whileSide);
+    await expect(page).toHaveTitle('while-løkker - Løkker - Fagkroken');
+});
+
+for (const tema of ['light', 'dark'] as const) {
+    test(`quiz med svar og flippkort har ingen brudd på WCAG (${tema})`, async ({ page }) => {
+        await page.emulateMedia({ colorScheme: tema });
+        await page.goto(forSide);
+        const sporsmal = page.locator('form.quiz');
+        await sporsmal.nth(0).getByLabel('Ditt svar').fill('"10"');
+        await sporsmal.nth(0).getByRole('button', { name: 'Sjekk svaret' }).click();
+        await sporsmal.nth(1).getByLabel('Ditt svar').fill('feil');
+        await sporsmal.nth(1).getByRole('button', { name: 'Sjekk svaret' }).click();
+        await sporsmal.nth(1).getByRole('button', { name: 'Vis svaret' }).click();
+        const resultat = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+        expect(resultat.violations).toEqual([]);
+
+        await page.goto(emneSide);
+        await page.locator('.flippkort-kort').click();
+        const emne = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+        expect(emne.violations).toEqual([]);
+    });
+}

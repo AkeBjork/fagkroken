@@ -1,0 +1,124 @@
+---
+// Quiz med flervalg, «skriv svaret» og «hva skrives ut?» (B86, B88-B90, B92).
+// Feil svar gir hint og ny sjanse. Riktig svar eller «Vis svaret» gir forklaringen.
+// Til slutt vises antall riktige på første forsøk. Ingenting lagres om eleven.
+import type { ForberedtSporsmal } from '../lib/quiz';
+import { t } from '../i18n';
+
+interface Props {
+    /** Unikt prefiks for id-er på siden. */
+    id: string;
+    tittel: string;
+    intro?: string;
+    sporsmal: ForberedtSporsmal[];
+}
+
+const { id, tittel, intro, sporsmal } = Astro.props;
+const harSkriv = sporsmal.some((s) => s.type !== 'flervalg');
+const o = t.ovelse;
+---
+
+<section class="quiz-boks" aria-labelledby={`${id}-tittel`} data-quiz>
+    <h2 id={`${id}-tittel`}>{tittel}</h2>
+    {intro && <p>{intro}</p>}
+
+    {
+        harSkriv && (
+            <fieldset class="quiz-retting">
+                <legend>{o.retting}</legend>
+                <label>
+                    <input type="radio" name={`${id}-retting`} value="tilgivende" checked />
+                    <span>
+                        <strong>{o.rettingTilgivende}:</strong> {o.rettingTilgivendeHjelp}
+                    </span>
+                </label>
+                <label>
+                    <input type="radio" name={`${id}-retting`} value="noyaktig" />
+                    <span>
+                        <strong>{o.rettingNoyaktig}:</strong> {o.rettingNoyaktigHjelp}
+                    </span>
+                </label>
+            </fieldset>
+        )
+    }
+
+    <ol class="quiz-liste">
+        {
+            sporsmal.map((s, nr) => {
+                const sid = `${id}-${nr + 1}`;
+                return (
+                    <li data-fag={s.fag}>
+                        <form
+                            class="quiz"
+                            data-type={s.type}
+                            data-riktig={s.riktig}
+                            data-svar={s.svar ? JSON.stringify(s.svar) : undefined}
+                            novalidate
+                        >
+                            <fieldset>
+                                <legend>
+                                    <span class="quiz-nr" />
+                                    <Fragment set:html={s.tekst} />
+                                </legend>
+                                {s.kode && <Fragment set:html={s.kode} />}
+                                {s.type === 'flervalg' ? (
+                                    <div class="quiz-valg">
+                                        {s.valg.map((v, i) => (
+                                            <label class="quiz-alternativ">
+                                                <input type="radio" name={sid} value={i} />
+                                                <span set:html={v} />
+                                            </label>
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <div class="quiz-skriv">
+                                        <label for={`${sid}-svar`}>{o.dittSvar}</label>
+                                        {s.flereLinjer ? (
+                                            <textarea
+                                                id={`${sid}-svar`}
+                                                class={s.type === 'utskrift' ? 'som-utskrift' : undefined}
+                                                rows="3"
+                                                spellcheck="false"
+                                                autocapitalize="off"
+                                                autocomplete="off"
+                                            />
+                                        ) : (
+                                            <input
+                                                id={`${sid}-svar`}
+                                                type="text"
+                                                spellcheck="false"
+                                                autocapitalize="off"
+                                                autocomplete="off"
+                                            />
+                                        )}
+                                    </div>
+                                )}
+                            </fieldset>
+                            <div class="quiz-handling">
+                                <button type="submit" class="knapp">{o.sjekk}</button>
+                                <button type="button" class="knapp quiz-vis" hidden>{o.visSvaret}</button>
+                            </div>
+                            <div class="quiz-svar" role="status" aria-live="polite" />
+                            {s.fasit && (
+                                <p class="quiz-fasit" hidden>
+                                    <strong>{o.riktigSvarEr}</strong> <Fragment set:html={s.fasit} />
+                                </p>
+                            )}
+                            <template class="quiz-hint" set:html={s.hint} />
+                            <template class="quiz-forklaring" set:html={s.forklaring} />
+                        </form>
+                    </li>
+                );
+            })
+        }
+    </ol>
+
+    <div class="quiz-slutt" hidden>
+        <p class="quiz-resultat" role="status" aria-live="polite"></p>
+        <button type="button" class="knapp quiz-pa-nytt">{o.taQuizenPaNytt}</button>
+    </div>
+</section>
+
+<script>
+    import '../scripts/quiz.ts';
+</script>

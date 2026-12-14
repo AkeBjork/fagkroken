@@ -74,6 +74,11 @@ function sjekkSammenheng(
     }
 
     for (const tekst of tekster) {
+        tekst.data.quiz.forEach((s, i) => {
+            for (const f of s.fag ?? []) {
+                if (!fagId.has(f)) feil.push(`Spørsmål ${i + 1} i «${tekst.id}.md» viser til faget «${f}», som ikke finnes.`);
+            }
+        });
         const [e, u] = tekst.id.split('/');
         const emne = emner.find((x) => x.id === e);
         if (!emne || !emne.data.underemner.some((x) => x.id === u)) {

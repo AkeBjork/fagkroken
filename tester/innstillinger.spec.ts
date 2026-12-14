@@ -36,7 +36,7 @@ test('kopier tar med valgt variant uten linjenummer', async ({ page, context, br
         '# Dobler beløpet til det er over 100\n' +
             'totalAmount = 1\n' +
             'while totalAmount <= 100:\n' +
-            '    totalAmount = totalAmount * 2\n' +
+            '    totalAmount *= 2\n' +
             'print(f"Beløpet ble {totalAmount}")',
     );
 });
@@ -46,7 +46,9 @@ test('utskrift har ikke linjenummer eller kopieringsknapp', async ({ page }) => 
     const utskrift = page.locator('pre[data-language="text"]');
     await expect(utskrift).toHaveCount(1);
     await expect(utskrift.locator('.linjenummer')).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Kopier' })).toHaveCount(2);
+    // To kodeblokker i teksten. Koden i quizen har egne knapper.
+    const iTeksten = page.getByRole('button', { name: 'Kopier' }).and(page.locator(':not(.quiz-boks *)'));
+    await expect(iTeksten).toHaveCount(2);
 });
 
 test('menyen åpnes, lukkes med Escape og gir fokus tilbake', async ({ page }) => {

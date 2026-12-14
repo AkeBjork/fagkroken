@@ -1,0 +1,39 @@
+---
+// Flippkort med begreper (B91): bare begreper som læreren har godkjent.
+// Kortene ser ut som linjerte kartotekkort. Ingenting lagres om eleven.
+import { t } from '../i18n';
+
+interface Props {
+    /** Unikt prefiks for id-er på siden. */
+    id: string;
+    kort: { begrep: string; definisjon: string }[];
+}
+
+const { id, kort } = Astro.props;
+const o = t.ovelse;
+---
+
+<div class="flippkort" data-kort={JSON.stringify(kort)}>
+    <div class="flippkort-scene">
+        <button type="button" class="flippkort-kort" aria-describedby={`${id}-hjelp`}>
+            <span class="flippkort-side flippkort-forside"></span>
+            <span class="flippkort-side flippkort-bakside"></span>
+        </button>
+    </div>
+    <p id={`${id}-hjelp`} class="hjelpetekst flippkort-hjelp">{o.snuHjelp}</p>
+    <p class="flippkort-status skjult-for-oyet" role="status" aria-live="polite"></p>
+    <div class="flippkort-svar" hidden>
+        <button type="button" class="knapp" data-svar="kunne">{o.kunneDet}</button>
+        <button type="button" class="knapp" data-svar="ove">{o.maOve}</button>
+    </div>
+    <div class="flippkort-fremdrift" aria-hidden="true"><span></span></div>
+    <p class="flippkort-teller"></p>
+    <div class="flippkort-ferdig" hidden>
+        <p role="status"></p>
+        <button type="button" class="knapp">{o.startPaNytt}</button>
+    </div>
+</div>
+
+<script>
+    import '../scripts/flippkort.ts';
+</script>

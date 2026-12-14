@@ -182,3 +182,17 @@ function fjern(nokkel: string) {
         // Lagring kan være slått av.
     }
 }
+
+// Hvor strengt quizen retter svar som eleven skriver (B89). Tilgivende er standard og lagres som ingen verdi.
+export type Retting = 'tilgivende' | 'noyaktig';
+export const NOKKEL_RETTING = 'fagkroken-retting';
+
+export function hentRetting(): Retting {
+    return les(NOKKEL_RETTING) === 'noyaktig' ? 'noyaktig' : 'tilgivende';
+}
+
+export function settRetting(retting: Retting) {
+    if (retting === 'noyaktig') lagre(NOKKEL_RETTING, retting);
+    else fjern(NOKKEL_RETTING);
+    varsle();
+}

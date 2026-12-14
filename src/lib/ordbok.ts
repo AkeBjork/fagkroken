@@ -117,6 +117,11 @@ export function byttNavnIHtml(html: string, kilde: string): string {
             const kode = dekodet(
                 innhold.replace(/<span class="linjenummer"[^>]*>\d+<\/span>/g, '').replace(/<[^>]+>/g, ''),
             );
+            // Klasseregel (B96): `x += 1`, ikke `x = x + 1`.
+            const gjentatt = kode.match(/\b([A-Za-z_]\w*)\s*=\s*\1\s*[-+*/%]\s*/g);
+            if (gjentatt) {
+                console.warn(`[kodestil] ${kilde}: skriv ${gjentatt.map((g) => `«${g.trim()}»`).join(', ')} med +=, -=, *= eller /=.`);
+            }
             const mangler = manglendeNavn(kode, sprak, ordbok);
             if (mangler.length > 0) {
                 console.warn(`[kodevelger] ${kilde}: navn som mangler i src/data/ordbok.yaml: ${mangler.join(', ')}`);
@@ -160,4 +165,15 @@ export function manglendeNavn(kode: string, sprak: string, ordbok: Map<string, V
         }
     }
     return [...funnet];
+}
+
+/** Ren tekst i alle fire kodestilene, for eksempel et svar i quizen der et navn fra ordboka inngår. */
+export function tekstVarianter(tekst: string): Varianter {
+    const ordbok = lesOrdbok();
+    const monster = navnemonster(ordbok);
+    const ut = {} as Varianter;
+    for (const stil of kodestiler) {
+        ut[stil] = monster ? tekst.replace(monster, (navn) => ordbok.get(navn)![stil]) : tekst;
+    }
+    return ut;
 }

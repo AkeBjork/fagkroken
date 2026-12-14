@@ -10,6 +10,7 @@ import '../styles/tokens.css';
 import '../styles/grunn.css';
 import '../styles/kode.css';
 import '../styles/respons.css';
+import '../styles/ovelse.css';
 
 export interface Brodsmule {
     tekst: string;
@@ -30,7 +31,7 @@ interface Props {
 }
 
 const { tittel, overskrift = tittel, brodsmuler = [], undertittel, ikkeKvalitetssikret = false } = Astro.props;
-const sidetittel = tittel === t.sideNavn ? tittel : `${tittel} – ${t.sideNavn}`;
+const sidetittel = tittel === t.sideNavn ? tittel : `${tittel} - ${t.sideNavn}`;
 const harMarg = Astro.slots.has('marg');
 const harNotater = Astro.slots.has('notater');
 

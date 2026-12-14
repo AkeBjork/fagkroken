@@ -3,6 +3,7 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { file, glob } from 'astro/loaders';
+import { quizSkjema } from './lib/quizskjema';
 
 // Adresser: små bokstaver, tall og bindestrek, uten æøå (B10).
 const adresse = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Bare a–z, 0–9 og bindestrek');
@@ -51,6 +52,8 @@ const underemner = defineCollection({
         kvalitetssikret: z.boolean().default(false),
         // Språkkode, klar for engelsk senere (B30).
         sprak: z.enum(['nb', 'en']).default('nb'),
+        // Quiz nederst på underemnet og samlet på emnesiden (B86, B88).
+        quiz: quizSkjema,
     }),
 });
 

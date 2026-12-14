@@ -1,7 +1,8 @@
 ---
-// Lekeplassen (B62, B62b–d, B64, B64b): klassen prøver tre varianter av tilbakemelding og skriftene.
+// Lekeplassen (B62, B62b-d, B64, B64b): klassen prøver tre varianter av tilbakemelding og skriftene.
 // Ikke i menyen. Læreren deler lenken i Teams sammen med et Forms-skjema. Siden lagrer ingenting om eleven.
 import Grunnside from '../../layouts/Grunnside.astro';
+import Flippkort from '../../components/Flippkort.astro';
 import { hentInnhold, lenke } from '../../lib/innhold';
 import { kodeHtml } from '../../lib/kode';
 import { t } from '../../i18n';
@@ -15,7 +16,7 @@ const kodeJs = await kodeHtml(
     `
 let totalAmount = 1;
 while (totalAmount < 10) {
-    totalAmount = totalAmount * 2;
+    totalAmount *= 2;
 }
 console.log(totalAmount);
 `,
@@ -26,7 +27,7 @@ const kodePy = await kodeHtml(
     `
 number = 5
 while number > 0:
-    number = number - 2
+    number -= 2
 print(number)
 `,
     'python',
@@ -38,7 +39,7 @@ const kodeKopier = await kodeHtml(
 number = 1
 while number <= 3:
     print(number)
-    number = number + 1
+    number += 1
 `,
     'python',
     kilde,
@@ -46,7 +47,7 @@ while number <= 3:
 const proveKode = `# Summerer tallene fra 1 til 10
 totalAmount = 0
 for number in range(1, 11):
-    totalAmount = totalAmount + number
+    totalAmount += number
 print(f"Summen er {totalAmount}")  # 0O 1lI`;
 const proveKodeHtml = await kodeHtml(proveKode, 'python', kilde, { medLinjenummer: false });
 
@@ -164,26 +165,7 @@ const brodsmuler = [{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: 'Leke
         <section aria-labelledby="kort-tittel">
             <h2 id="kort-tittel">Flippkort</h2>
             <p>Les begrepet, tenk på hva det betyr, og snu kortet.</p>
-            <div class="flippkort" data-kort={JSON.stringify(kort)}>
-                <div class="flippkort-scene">
-                    <button type="button" class="flippkort-kort" aria-describedby="flippkort-hjelp">
-                        <span class="flippkort-side flippkort-forside"></span>
-                        <span class="flippkort-side flippkort-bakside"></span>
-                    </button>
-                </div>
-                <p id="flippkort-hjelp" class="hjelpetekst">Trykk på kortet for å snu det.</p>
-                <p class="flippkort-status skjult-for-oyet" role="status" aria-live="polite"></p>
-                <div class="flippkort-svar" hidden>
-                    <button type="button" class="knapp" data-svar="kunne">{t.ovelse.kunneDet}</button>
-                    <button type="button" class="knapp" data-svar="ove">{t.ovelse.maOve}</button>
-                </div>
-                <div class="flippkort-fremdrift" aria-hidden="true"><span></span></div>
-                <p class="flippkort-teller"></p>
-                <div class="flippkort-ferdig" hidden>
-                    <p role="status"></p>
-                    <button type="button" class="knapp">{t.ovelse.startPaNytt}</button>
-                </div>
-            </div>
+            <Flippkort id="lekeplass-kort" kort={kort} />
         </section>
 
         <section aria-labelledby="knapper-tittel">

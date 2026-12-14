@@ -2,6 +2,9 @@
 // Én side per emne, med listen over underemner.
 import type { GetStaticPaths } from 'astro';
 import Grunnside from '../../../layouts/Grunnside.astro';
+import Flippkort from '../../../components/Flippkort.astro';
+import Quiz from '../../../components/Quiz.astro';
+import { forberedQuiz } from '../../../lib/quiz';
 import { fagAttributt, fagForUnderemne, hentInnhold, lenke } from '../../../lib/innhold';
 import { liste, t } from '../../../i18n';
 
@@ -10,12 +13,33 @@ export const getStaticPaths = (async () => {
     return emner.map((emne) => ({ params: { emne: emne.id } }));
 }) satisfies GetStaticPaths;
 
-const { fag, emner, bokkobling, tekster } = await hentInnhold();
+const { fag, emner, bokkobling, tekster, begreper } = await hentInnhold();
 const emne = emner.find((e) => e.id === Astro.params.emne)!;
 const kortnavn = (id: string) => fag.find((f) => f.id === id)?.data.kortnavn ?? id;
 const harTekst = (underId: string) => tekster.some((t) => t.id === `${emne.id}/${underId}`);
 const kapitler = bokkobling.filter((k) => k.data.emner.includes(emne.id));
 const brodsmuler = [{ tekst: t.emner.tittel, href: lenke('emner/') }, { tekst: emne.data.tittel }];
+
+// Samlet quiz for hele emnet, med spørsmålene fra underemnene i samme rekkefølge (B88).
+const quiz = (
+    await Promise.all(
+        emne.data.underemner.map((u) => {
+            const tekst = tekster.find((x) => x.id === `${emne.id}/${u.id}`);
+            return tekst ? forberedQuiz(tekst.data.quiz, `${tekst.id}.md`, fag) : [];
+        }),
+    )
+).flat();
+
+// Flippkort (B91): godkjente begreper for emnet og godkjente begreper som står i tekstene i emnet.
+const emneTekst = tekster
+    .filter((x) => x.id.startsWith(`${emne.id}/`))
+    .map((x) => (x.body ?? '').toLowerCase())
+    .join(' ');
+const kort = begreper
+    .filter((b) => b.data.godkjent)
+    .filter((b) => b.data.emne === emne.id || new RegExp(`\\b${b.data.begrep.toLowerCase()}`, 'u').test(emneTekst))
+    .map((b) => ({ begrep: b.data.begrep, definisjon: b.data.definisjon }));
+
 const fakta = `${t.emner.fag}: ${liste(emne.data.fag.map(kortnavn))}${emne.data.type === 'fordypning' ? ` · ${t.emner.fordypning}` : ''}`;
 ---
 
@@ -51,4 +75,16 @@ const fakta = `${t.emner.fag}: ${liste(emne.data.fag.map(kortnavn))}${emne.data.
             </p>
         )
     }
+
+    {
+        kort.length > 0 && (
+            <section class="ovelse-del" aria-labelledby="kort-tittel">
+                <h2 id="kort-tittel">{t.ovelse.flippkortTittel}</h2>
+                <p>{t.ovelse.flippkortIntro}</p>
+                <Flippkort id="emne-kort" kort={kort} />
+            </section>
+        )
+    }
+
+    {quiz.length > 0 && <Quiz id="emnequiz" tittel={t.ovelse.quizEmneTittel} intro={t.ovelse.quizEmneIntro} sporsmal={quiz} />}
 </Grunnside>
