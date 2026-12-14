@@ -1,0 +1,121 @@
+---
+// Promptbyggeren (B81, B113-B116): eleven velger fag, emne, nivå og type hjelp, og får en ferdig prompt.
+// Prompten settes sammen i nettleseren (scripts/promptbygger.ts) og sendes ingen steder. Siden lagrer ingenting.
+import Grunnside from '../../layouts/Grunnside.astro';
+import { hentInnhold, lenke } from '../../lib/innhold';
+import { lesPromptbygger } from '../../lib/promptbygger';
+import { t } from '../../i18n';
+import '../../styles/ki-hjelp.css';
+
+const { fag, emner, godkjente } = await hentInnhold();
+const p = lesPromptbygger();
+const k = t.kiHjelp;
+
+// Alt som trengs for å sette sammen prompten i nettleseren.
+const data = {
+    tekster: p,
+    fag: fag.map((f) => ({
+        id: f.id,
+        navn: f.data.navn,
+        kortnavn: f.data.kortnavn,
+        sprak: (f.data.programmeringssprak as string[]).map((s) => k.sprak[s] ?? s).join(' og '),
+    })),
+    emner: emner.map((e) => ({
+        id: e.id,
+        tittel: e.data.tittel,
+        fag: e.data.fag,
+        underemner: e.data.underemner.map((u) => ({ id: u.id, tittel: u.tittel, fag: u.fag ?? e.data.fag })),
+    })),
+    ord: { heleFaget: k.heleFaget, heleEmnet: k.heleEmnet, engelskeNavn: k.engelskeNavn, norskeNavn: k.norskeNavn },
+};
+
+// Merket «Ikke kvalitetssikret» så lenge en av tekstene i promptbyggeren ikke er godkjent (B105, B116).
+const nokler = [
+    'prompt/felles',
+    'prompt/nivaer',
+    ...p.hjelpetyper.map((h) => `prompt/hjelpetype/${h.id}`),
+    ...Object.keys(p.klasseregler).map((f) => `prompt/klasseregler/${f}`),
+];
+const ikkeGodkjent = nokler.some((n) => !godkjente.has(n));
+const brodsmuler = [{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: k.tittel }];
+---
+
+<Grunnside tittel={k.tittel} brodsmuler={brodsmuler} undertittel={k.undertittel} ikkeKvalitetssikret={ikkeGodkjent}>
+    <div class="ki-info">
+        <p><strong>{p.side.hvor}</strong></p>
+        <ul>
+            <li>{p.side.personvern}</li>
+            <li>{p.side.eksamen}</li>
+        </ul>
+    </div>
+
+    <noscript><p class="ki-trenger-js">{k.trengerJs}</p></noscript>
+
+    <form class="promptbygger" data-promptbygger={JSON.stringify(data)} novalidate>
+        <fieldset class="ki-valg">
+            <legend>{k.fag}</legend>
+            {
+                fag.map((f, i) => (
+                    <label>
+                        <input type="radio" name="fag" value={f.id} checked={i === 0} />
+                        <span>{f.data.navn}</span>
+                    </label>
+                ))
+            }
+        </fieldset>
+
+        <div class="ki-rad">
+            <div class="ki-felt">
+                <label for="ki-emne">{k.emne}</label>
+                <select id="ki-emne" name="emne"></select>
+            </div>
+            <div class="ki-felt">
+                <label for="ki-underemne">{k.underemne}</label>
+                <select id="ki-underemne" name="underemne"></select>
+            </div>
+        </div>
+
+        <fieldset class="ki-valg">
+            <legend>{k.niva}</legend>
+            {
+                p.nivaer.map((n) => (
+                    <label>
+                        <input type="radio" name="niva" value={n.id} checked={n.id === 'middels'} />
+                        <span>
+                            <strong>{n.navn}:</strong> {n.hjelp}
+                        </span>
+                    </label>
+                ))
+            }
+        </fieldset>
+
+        <fieldset class="ki-valg">
+            <legend>{k.hjelp}</legend>
+            {
+                p.hjelpetyper.map((h, i) => (
+                    <label>
+                        <input type="radio" name="hjelp" value={h.id} checked={i === 0} />
+                        <span>
+                            <strong>{h.navn}:</strong> {h.hjelp}
+                        </span>
+                    </label>
+                ))
+            }
+        </fieldset>
+
+        <div class="ki-resultat">
+            <label for="ki-prompt">{k.prompt}</label>
+            <p id="ki-prompt-hjelp" class="hjelpetekst">{k.promptHjelp}</p>
+            <textarea id="ki-prompt" readonly rows="14" aria-describedby="ki-prompt-hjelp ki-elev"></textarea>
+            <p id="ki-elev" class="ki-elev"></p>
+            <p>
+                <button type="button" class="knapp ki-kopier">{k.kopier}</button>
+            </p>
+            <p class="ki-status" role="status" aria-live="polite"></p>
+        </div>
+    </form>
+
+    <script>
+        import '../../scripts/promptbygger.ts';
+    </script>
+</Grunnside>

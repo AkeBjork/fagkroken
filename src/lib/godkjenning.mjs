@@ -11,7 +11,7 @@ import { parse, stringify } from 'yaml';
 
 export const GODKJENNINGSFIL = join('src', 'data', 'godkjenninger.json');
 
-/** @typedef {'tekst' | 'quiz' | 'oppgave' | 'begrep' | 'begrep-eksempel' | 'kodeord' | 'ordbok'} Type */
+/** @typedef {'tekst' | 'quiz' | 'oppgave' | 'begrep' | 'begrep-eksempel' | 'kodeord' | 'prompt' | 'ordbok'} Type */
 /**
  * @typedef {object} Ting
  * @property {string} nokkel  For eksempel «tekst/lokker/for-lokker».
@@ -108,6 +108,20 @@ export function alleTing(rot = process.cwd()) {
             tittel: k.ord,
             innhold: somYaml({ ord: k.ord, forklaring: k.forklaring, sprak: k.sprak, sok: k.sok, eksempel: k.eksempel, utskrift: k.utskrift }),
         });
+    }
+
+    // Promptbyggeren (B116): felles tekst, nivåene, hver type hjelp og klassereglene for hvert fag godkjennes hver for seg.
+    const promptFil = join(rot, 'src', 'data', 'promptbygger.yaml');
+    if (existsSync(promptFil)) {
+        const p = parse(readFileSync(promptFil, 'utf-8')) ?? {};
+        ting.push({ nokkel: 'prompt/felles', type: 'prompt', tittel: 'Felles tekst og tekst på siden', innhold: somYaml({ felles: p.felles, side: p.side }), sti: 'ki-hjelp/' });
+        ting.push({ nokkel: 'prompt/nivaer', type: 'prompt', tittel: 'Nivåene', innhold: somYaml(p.nivaer), sti: 'ki-hjelp/' });
+        for (const h of p.hjelpetyper ?? []) {
+            ting.push({ nokkel: `prompt/hjelpetype/${h.id}`, type: 'prompt', tittel: `Type hjelp: ${h.navn}`, innhold: somYaml(h), sti: 'ki-hjelp/' });
+        }
+        for (const [fag, regler] of Object.entries(p.klasseregler ?? {})) {
+            ting.push({ nokkel: `prompt/klasseregler/${fag}`, type: 'prompt', tittel: `Klasseregler i prompten: ${fag.toUpperCase()}`, innhold: somYaml(regler), sti: 'ki-hjelp/' });
+        }
     }
 
     for (const o of lesYaml(rot, 'ordbok.yaml')) {

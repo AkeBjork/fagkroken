@@ -10,6 +10,7 @@ const grupper = [
     { type: 'begrep', tittel: 'Begreper' },
     { type: 'begrep-eksempel', tittel: 'Eksempler på begreper' },
     { type: 'kodeord', tittel: 'Kodeord' },
+    { type: 'prompt', tittel: 'Promptbyggeren (KI-hjelp)' },
     { type: 'ordbok', tittel: 'Navn i ordboka' },
 ];
 

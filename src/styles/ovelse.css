@@ -825,3 +825,8 @@
 :root[data-bevegelse='c'] {
     scroll-behavior: smooth;
 }
+
+/* Snarvei til promptbyggeren på underemnet (B113). */
+.ki-lenke {
+    margin-top: var(--rom-6);
+}

@@ -53,6 +53,12 @@ const margBegreper = begreper
     .filter((b) => godkjente.has(`begrep/${b.id}`))
     .filter((b) => b.data.emne === emne.id || (b.data.iTeksten && new RegExp(`\\b${b.data.begrep.toLowerCase()}`, 'u').test(rentTekst)));
 
+// Snarvei til promptbyggeren med fag og emne valgt (B113). Faget tas bare med når underemnet gjelder ett fag.
+const underFag = fagForUnderemne(emne, under);
+const kiLenke = lenke(
+    `ki-hjelp/?${new URLSearchParams({ ...(underFag.length === 1 ? { fag: underFag[0] } : {}), emne: emne.id, underemne: under.id })}`,
+);
+
 // Snarveier til delene på siden, under det aktive underemnet i margen.
 const deler = [
     { id: 'innhold', tekst: t.side.forklaring },
@@ -85,6 +91,10 @@ const neste = plass < klare.length - 1 ? klare[plass + 1] : undefined;
     <Fragment set:html={html} />
 
     {oppgaver.length > 0 && <Oppgaver oppgaver={oppgaver} sidenErKvalitetssikret={tekstGodkjent} />}
+
+    <p class="ki-lenke">
+        <a href={kiLenke}>{t.kiHjelp.lenkeUnderemne}</a>
+    </p>
 
     {quiz.length > 0 && <Quiz id="quiz" tittel={t.ovelse.quizTittel} sporsmal={quiz} ikkeKvalitetssikret={tekstGodkjent && !quizGodkjent} />}
 

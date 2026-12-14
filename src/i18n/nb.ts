@@ -11,6 +11,7 @@ export const nb = {
         forsiden: 'Forsiden',
         emner: 'Emner',
         begreper: 'Begreper',
+        kiHjelp: 'KI-hjelp',
         innstillinger: 'Innstillinger',
         visFag: 'Vis fag',
         minstEttFag: 'Minst ett fag må være valgt.',
@@ -167,7 +168,30 @@ export const nb = {
         sprak: 'Språk',
     },
 
-    // Ord som kan trykkes på (B101).
+    // Promptbyggeren (B81, B113-B116).
+    kiHjelp: {
+        tittel: 'KI-hjelp',
+        undertittel: 'Lag en god prompt til en KI-tjeneste, tilpasset faget, emnet og nivået ditt.',
+        fag: 'Fag',
+        emne: 'Emne',
+        heleFaget: 'Hele faget (øve til prøve)',
+        underemne: 'Underemne',
+        heleEmnet: 'Hele emnet',
+        niva: 'Nivå',
+        hjelp: 'Hva vil du ha hjelp til?',
+        prompt: 'Prompten din',
+        promptHjelp: 'Prompten endres når du endrer valgene over. Kopier den, og lim den inn i KI-tjenesten.',
+        kopier: 'Kopier prompten',
+        kopiert: 'Prompten er kopiert',
+        kunneIkkeKopiere: 'Kunne ikke kopiere. Merk teksten og kopier den selv.',
+        trengerJs: 'Promptbyggeren trenger JavaScript. Slå det på i nettleseren for å bruke den.',
+        lenkeUnderemne: 'Få hjelp av KI med dette underemnet',
+        engelskeNavn: 'engelske navn',
+        norskeNavn: 'norske navn',
+        sprak: { javascript: 'JavaScript (med HTML og CSS)', python: 'Python' } as Record<string, string>,
+    },
+
+        // Ord som kan trykkes på (B101).
     ordforklaring: {
         lukk: 'Lukk',
         utskrift: 'Utskrift:',

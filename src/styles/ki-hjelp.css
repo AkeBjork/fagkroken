@@ -1,0 +1,141 @@
+/* Promptbyggeren (B81, B113-B116). */
+
+.ki-info {
+    max-width: var(--lesebredde);
+    padding: var(--rom-3) var(--rom-4);
+    background: var(--flate);
+    border-radius: var(--hjorne-stor);
+}
+
+.ki-info p {
+    margin: 0;
+}
+
+.ki-info ul {
+    margin: var(--rom-2) 0 0;
+    padding-left: var(--rom-5);
+}
+
+.ki-trenger-js {
+    font-weight: var(--tykkelse-halvfet);
+}
+
+/* Uten JavaScript kan prompten ikke lages, så skjemaet skjules. */
+:root:not(.js) .promptbygger {
+    display: none;
+}
+
+.promptbygger {
+    display: grid;
+    gap: var(--rom-6);
+    margin-top: var(--rom-6);
+    max-width: 48rem;
+}
+
+.ki-valg {
+    display: grid;
+    gap: var(--rom-1);
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.ki-valg legend,
+.ki-felt label,
+.ki-resultat > label {
+    padding: 0;
+    margin-bottom: var(--rom-2);
+    font-weight: var(--tykkelse-fet);
+}
+
+.ki-valg label {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--rom-2);
+    min-height: var(--trykkflate);
+    padding-top: var(--rom-2);
+    cursor: pointer;
+    line-height: var(--linjehoyde-middels);
+}
+
+.ki-valg input {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.2em;
+    accent-color: var(--penn);
+}
+
+.ki-rad {
+    display: grid;
+    gap: var(--rom-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.ki-felt {
+    display: grid;
+}
+
+.ki-felt select {
+    min-height: var(--trykkflate);
+    padding: 0 var(--rom-3);
+    font: inherit;
+    color: var(--blekk);
+    background: var(--ark);
+    border: var(--strek-tykk) solid var(--strek-tydelig);
+    border-radius: var(--hjorne-stor);
+}
+
+.ki-felt select:disabled {
+    color: var(--blekk-dempet);
+}
+
+.ki-felt select:focus-visible,
+.ki-resultat textarea:focus-visible {
+    outline: var(--fokus-bredde) solid var(--penn);
+    outline-offset: 2px;
+}
+
+.ki-resultat {
+    display: grid;
+    padding-top: var(--rom-5);
+    border-top: 3px solid var(--strek-tydelig);
+}
+
+.ki-resultat .hjelpetekst {
+    margin: 0 0 var(--rom-2);
+}
+
+.ki-resultat textarea {
+    width: 100%;
+    padding: var(--rom-3);
+    font-family: var(--skrift-kode);
+    font-size: var(--str-kode);
+    font-variant-ligatures: none;
+    line-height: var(--linjehoyde-kode);
+    color: var(--blekk);
+    background: var(--flate);
+    border: var(--strek-tykk) solid var(--strek-tydelig);
+    border-radius: var(--hjorne-stor);
+    resize: vertical;
+}
+
+.ki-elev {
+    margin: var(--rom-2) 0 0;
+    font-weight: var(--tykkelse-halvfet);
+}
+
+.ki-elev[hidden],
+.ki-status:empty {
+    display: none;
+}
+
+.ki-status {
+    margin: 0;
+    font-weight: var(--tykkelse-halvfet);
+}
+
+/* Snarveien fra underemnet. */
+.ki-lenke {
+    margin-top: var(--rom-5);
+}
