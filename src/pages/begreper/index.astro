@@ -1,0 +1,200 @@
+---
+// Begrepslisten (B13, B13b, B109-B112): fagbegreper alfabetisk med bokstavlenker og søk, og kodeordene som egen del.
+// Ved hvert begrep: kilde, eksempel bak en knapp og lenke til emnet. Det som ikke er godkjent, er merket (B103, B105).
+import Grunnside from '../../layouts/Grunnside.astro';
+import { begrepNavn, fagAttributt, hentInnhold, lenke } from '../../lib/innhold';
+import { eksempelHtml, fagForSprak } from '../../lib/ordforklaring';
+import { t } from '../../i18n';
+import '../../styles/begreper.css';
+
+const { begreper, kodeord, emner, tekster, fag, godkjente } = await hentInnhold();
+const b = t.begreper;
+const alleFag = fag.map((f) => f.id);
+const sorter = (a: string, c: string) => a.localeCompare(c, 'nb');
+
+const harTekst = (sti: string) => tekster.some((x) => x.id === sti);
+const emneTittel = (id: string) => emner.find((e) => e.id === id)?.data.tittel ?? id;
+const underTittel = (sti: string) => {
+    const [e, u] = sti.split('/');
+    return emner.find((x) => x.id === e)?.data.underemner.find((x) => x.id === u)?.tittel ?? u;
+};
+
+const fagbegreper = await Promise.all(
+    [...begreper]
+        .sort((a, c) => sorter(a.data.begrep, c.data.begrep))
+        .map(async (x) => {
+            const godkjent = godkjente.has(`begrep/${x.id}`) && (!x.data.eksempel || godkjente.has(`begrep-eksempel/${x.id}`));
+            const lesMer = x.data.lesMer && harTekst(x.data.lesMer) ? x.data.lesMer : undefined;
+            return {
+                id: x.id,
+                navn: begrepNavn(x),
+                bokstav: x.data.begrep.charAt(0).toLocaleUpperCase('nb'),
+                definisjon: x.data.definisjon,
+                kilde: x.data.kilde,
+                emne: x.data.emne,
+                lesMer,
+                godkjent,
+                eksempel: x.data.eksempel ? await eksempelHtml(x.data.eksempel, x.data.utskrift, fag, `begreper.yaml ${x.id}`) : '',
+                fag: x.data.fag.length < alleFag.length ? fagAttributt(x.data.fag) : undefined,
+                sok: [x.data.begrep, x.data.engelsk ?? '', x.data.definisjon].join(' ').toLowerCase(),
+            };
+        }),
+);
+
+const bokstaver = [...new Set(fagbegreper.map((x) => x.bokstav))];
+
+const kode = await Promise.all(
+    [...kodeord]
+        .sort((a, c) => sorter(a.data.ord.replace(/^[^\p{L}]+/u, ''), c.data.ord.replace(/^[^\p{L}]+/u, '')))
+        .map(async (k) => {
+            const fagListe = k.data.sprak.length === 1 ? fagForSprak(k.data.sprak[0], fag) : undefined;
+            return {
+                id: k.id,
+                ord: k.data.ord,
+                sprak: k.data.sprak.map((s) => (s === 'js' ? 'JavaScript' : 'Python')).join(' og '),
+                forklaring: k.data.forklaring,
+                godkjent: godkjente.has(`kodeord/${k.id}`),
+                eksempel: await eksempelHtml(k.data.eksempel, k.data.utskrift, fag, `kodeord.yaml ${k.id}`),
+                fag: fagListe,
+                sok: [k.data.ord, k.data.forklaring].join(' ').toLowerCase(),
+            };
+        }),
+);
+
+const brodsmuler = [{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: b.tittel }];
+---
+
+<Grunnside tittel={b.tittel} brodsmuler={brodsmuler} undertittel={b.undertittel}>
+    <div class="begrepsliste" data-begrepsliste>
+        <div class="begrep-sok">
+            <label for="begrep-sok">{b.sok}</label>
+            <input id="begrep-sok" type="search" autocomplete="off" spellcheck="false" aria-describedby="begrep-sok-hjelp" />
+            <p id="begrep-sok-hjelp" class="hjelpetekst">{b.sokHjelp}</p>
+            <p class="begrep-treff" role="status" aria-live="polite"></p>
+        </div>
+
+        <nav class="bokstavnav" aria-label={b.bokstaver}>
+            <ul>
+                {
+                    bokstaver.map((l) => (
+                        <li>
+                            <a href={`#bokstav-${l}`}>{l}</a>
+                        </li>
+                    ))
+                }
+                {kode.length > 0 && (
+                    <li class="til-kodeord">
+                        <a href="#kodeord-tittel">{b.kodeord}</a>
+                    </li>
+                )}
+            </ul>
+        </nav>
+
+        <section aria-labelledby="fagbegreper-tittel">
+            <h2 id="fagbegreper-tittel">{b.fagbegreper}</h2>
+            {
+                bokstaver.map((l) => (
+                    <section class="bokstavgruppe" aria-labelledby={`bokstav-${l}`}>
+                        <h3 id={`bokstav-${l}`} class="bokstav">
+                            {l}
+                        </h3>
+                        {fagbegreper
+                            .filter((x) => x.bokstav === l)
+                            .map((x) => (
+                                <article class="begrep" id={`begrep-${x.id}`} data-fag={x.fag} data-sok={x.sok} aria-labelledby={`begrep-${x.id}-navn`}>
+                                    <h4 id={`begrep-${x.id}-navn`}>{x.navn}</h4>
+                                    {!x.godkjent && (
+                                        <p class="utkast utkast-liten">
+                                            <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M4 20h4L19 9l-4-4L4 16v4z" />
+                                                <path d="M13.5 6.5l4 4" />
+                                            </svg>
+                                            <span>
+                                                <strong>{t.kvalitet.ikkeKvalitetssikret}</strong>
+                                            </span>
+                                        </p>
+                                    )}
+                                    <p class="begrep-definisjon">{x.definisjon}</p>
+                                    <p class="begrep-fakta">
+                                        <span>
+                                            {b.kilde}:{' '}
+                                            {x.kilde.lenke ? (
+                                                <a href={x.kilde.lenke}>{x.kilde.tekst ?? b.kilder[x.kilde.type]}</a>
+                                            ) : (
+                                                (x.kilde.tekst ?? b.kilder[x.kilde.type])
+                                            )}
+                                        </span>
+                                        <span>
+                                            {x.lesMer ? (
+                                                <>
+                                                    {b.lesMer}: <a href={lenke(`emner/${x.lesMer}/`)}>{underTittel(x.lesMer)}</a>
+                                                </>
+                                            ) : (
+                                                <>
+                                                    {b.emne}: <a href={lenke(`emner/${x.emne}/`)}>{emneTittel(x.emne)}</a>
+                                                </>
+                                            )}
+                                        </span>
+                                    </p>
+                                    {x.eksempel && (
+                                        <details class="oppgave-mer begrep-eksempel">
+                                            <summary>
+                                                <span class="vis">{b.visEksempel}</span>
+                                                <span class="skjul">{b.skjulEksempel}</span>
+                                            </summary>
+                                            <div class="begrep-eksempel-innhold" set:html={x.eksempel} />
+                                        </details>
+                                    )}
+                                </article>
+                            ))}
+                    </section>
+                ))
+            }
+        </section>
+
+        {
+            kode.length > 0 && (
+                <section class="kodeordliste" aria-labelledby="kodeord-tittel">
+                    <h2 id="kodeord-tittel">{b.kodeord}</h2>
+                    {kode.map((k) => (
+                        <article class="begrep" id={`kodeord-${k.id}`} data-fag={k.fag} data-sok={k.sok} aria-labelledby={`kodeord-${k.id}-navn`}>
+                            <h3 id={`kodeord-${k.id}-navn`}>
+                                <code>{k.ord}</code>
+                            </h3>
+                            {!k.godkjent && (
+                                <p class="utkast utkast-liten">
+                                    <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M4 20h4L19 9l-4-4L4 16v4z" />
+                                        <path d="M13.5 6.5l4 4" />
+                                    </svg>
+                                    <span>
+                                        <strong>{t.kvalitet.ikkeKvalitetssikret}</strong>
+                                    </span>
+                                </p>
+                            )}
+                            <p class="begrep-definisjon">{k.forklaring}</p>
+                            <p class="begrep-fakta">
+                                <span>
+                                    {b.sprak}: {k.sprak}
+                                </span>
+                            </p>
+                            <details class="oppgave-mer begrep-eksempel">
+                                <summary>
+                                    <span class="vis">{b.visEksempel}</span>
+                                    <span class="skjul">{b.skjulEksempel}</span>
+                                </summary>
+                                <div class="begrep-eksempel-innhold" set:html={k.eksempel} />
+                            </details>
+                        </article>
+                    ))}
+                </section>
+            )
+        }
+
+        <p class="begrep-ingen" hidden>{b.ingenTreff}</p>
+    </div>
+
+    <script>
+        import '../../scripts/begrepsliste.ts';
+    </script>
+</Grunnside>

@@ -91,6 +91,10 @@ const begreper = defineCollection({
     loader: file('src/data/begreper.yaml'),
     schema: z.object({
         begrep: z.string(),
+        // Engelsk term i parentes når den er vanligere i norske IT-yrker enn den norske (B112).
+        engelsk: z.string().optional(),
+        // false for ord som også er vanlige ord («teller», «steg»): da blir de ikke knapper i teksten (B101).
+        iTeksten: z.boolean().default(true),
         definisjon: z.string(),
         kilde: z.object({
             type: z.enum(['laereboka', 'udir', 'dokumentasjon', 'laereren']),

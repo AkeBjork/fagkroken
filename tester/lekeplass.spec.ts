@@ -29,17 +29,20 @@ test('quizen ber om et svar før den sjekker', async ({ page }) => {
 });
 
 test('flippkortet snus og går videre til neste kort', async ({ page }) => {
+    // Antallet kort avhenger av hvor mange begreper læreren har godkjent (B91, B105).
     const kort = page.locator('.flippkort');
-    await expect(kort.locator('.flippkort-teller')).toHaveText('Kort 1 av 3');
+    const teller = kort.locator('.flippkort-teller');
+    await expect(teller).toHaveText(/^Kort 1 av \d+$/);
+    const antall = Number((await teller.textContent())!.match(/av (\d+)/)![1]);
     await kort.locator('.flippkort-kort').click();
     await expect(kort.locator('.flippkort-bakside')).not.toHaveAttribute('aria-hidden');
     await kort.getByRole('button', { name: 'Kunne det' }).click();
-    await expect(kort.locator('.flippkort-teller')).toHaveText('Kort 2 av 3');
-    for (let i = 0; i < 2; i++) {
+    for (let i = 1; i < antall; i++) {
+        await expect(teller).toHaveText(`Kort ${i + 1} av ${antall}`);
         await kort.locator('.flippkort-kort').click();
         await kort.getByRole('button', { name: 'Må øve mer' }).click();
     }
-    await expect(kort.locator('.flippkort-ferdig')).toContainText('Du kunne 1 av 3');
+    await expect(kort.locator('.flippkort-ferdig')).toContainText(`Du kunne 1 av ${antall}`);
 });
 
 test('variantvalget på lekeplassen gjelder hele siden, og lyden er av til eleven slår den på', async ({ page }) => {

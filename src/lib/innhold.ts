@@ -193,6 +193,11 @@ export function delEtterSprak(html: string, kilde: string): string {
     return apen ? `${ut}</div>` : ut;
 }
 
+/** Begrepet med engelsk term i parentes når den finnes (B112): «løkke (loop)». */
+export function begrepNavn(b: CollectionEntry<'begreper'>): string {
+    return b.data.engelsk ? `${b.data.begrep} (${b.data.engelsk})` : b.data.begrep;
+}
+
 /** Lenke med riktig base (/fagkroken). */
 export function lenke(sti: string): string {
     const base = import.meta.env.BASE_URL.replace(/\/$/, '');

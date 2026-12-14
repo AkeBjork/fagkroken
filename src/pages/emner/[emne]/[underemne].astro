@@ -4,7 +4,7 @@ import type { GetStaticPaths } from 'astro';
 import Grunnside from '../../../layouts/Grunnside.astro';
 import Quiz from '../../../components/Quiz.astro';
 import Oppgaver from '../../../components/Oppgaver.astro';
-import { delEtterSprak, fagAttributt, fagForUnderemne, hentInnhold, lenke, merkFag } from '../../../lib/innhold';
+import { begrepNavn, delEtterSprak, fagAttributt, fagForUnderemne, hentInnhold, lenke, merkFag } from '../../../lib/innhold';
 import { byttNavnIHtml } from '../../../lib/ordbok';
 import { forberedQuiz } from '../../../lib/quiz';
 import { forberedOppgaver } from '../../../lib/oppgaver';
@@ -51,7 +51,7 @@ const quiz = await forberedQuiz(tekst.data.quiz, `${tekst.id}.md`, fag);
 const rentTekst = raHtml.replace(/<[^>]+>/g, ' ').toLowerCase();
 const margBegreper = begreper
     .filter((b) => godkjente.has(`begrep/${b.id}`))
-    .filter((b) => b.data.emne === emne.id || new RegExp(`\\b${b.data.begrep.toLowerCase()}`, 'u').test(rentTekst));
+    .filter((b) => b.data.emne === emne.id || (b.data.iTeksten && new RegExp(`\\b${b.data.begrep.toLowerCase()}`, 'u').test(rentTekst)));
 
 // Snarveier til delene på siden, under det aktive underemnet i margen.
 const deler = [
@@ -120,7 +120,7 @@ const neste = plass < klare.length - 1 ? klare[plass + 1] : undefined;
                 <dl>
                     {margBegreper.map((b) => (
                         <div>
-                            <dt>{b.data.begrep}</dt>
+                            <dt>{begrepNavn(b)}</dt>
                             <dd>{b.data.definisjon}</dd>
                         </div>
                     ))}

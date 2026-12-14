@@ -1,0 +1,155 @@
+/* Begrepslisten (B109-B111). Samme uttrykk som resten av siden: tekst på arket, ruter bare i toppfeltet. */
+
+.begrep-sok {
+    display: grid;
+    gap: var(--rom-2);
+    max-width: 34rem;
+}
+
+.begrep-sok label {
+    font-weight: var(--tykkelse-halvfet);
+}
+
+.begrep-sok input {
+    width: 100%;
+    min-height: var(--trykkflate);
+    padding: var(--rom-2) var(--rom-3);
+    font: inherit;
+    color: var(--blekk);
+    background: var(--ark);
+    border: var(--strek-tykk) solid var(--strek-tydelig);
+    border-radius: var(--hjorne-stor);
+}
+
+.begrep-sok input:focus-visible {
+    outline: var(--fokus-bredde) solid var(--penn);
+    outline-offset: 2px;
+}
+
+.begrep-sok .hjelpetekst,
+.begrep-treff {
+    margin: 0;
+}
+
+.begrep-treff:empty {
+    display: none;
+}
+
+.begrep-treff {
+    font-weight: var(--tykkelse-halvfet);
+}
+
+/* Bokstavene øverst: små lenker på rad, som fanene i en kladdebok. */
+.bokstavnav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--rom-2);
+    margin: var(--rom-5) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bokstavnav li[hidden] {
+    display: none;
+}
+
+.bokstavnav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--trykkflate);
+    min-height: var(--trykkflate);
+    padding: 0 var(--rom-2);
+    font-weight: var(--tykkelse-fet);
+    color: var(--penn);
+    text-decoration: none;
+    border: var(--strek-tykk) solid var(--strek);
+    border-radius: var(--hjorne);
+}
+
+.bokstavnav a:hover {
+    background: var(--penn-svak);
+}
+
+.bokstavnav a:focus-visible {
+    outline: var(--fokus-bredde) solid var(--penn);
+    outline-offset: 2px;
+}
+
+.bokstavnav .til-kodeord a {
+    padding: 0 var(--rom-3);
+}
+
+.begrepsliste > section {
+    margin-top: var(--rom-7);
+}
+
+.begrepsliste > section[hidden],
+.bokstavgruppe[hidden],
+.begrep[hidden] {
+    display: none;
+}
+
+.bokstav {
+    margin: var(--rom-6) 0 0;
+    padding-bottom: var(--rom-1);
+    font-size: var(--str-h2);
+    color: var(--penn);
+    border-bottom: 2px solid var(--marg);
+    scroll-margin-top: var(--rom-5);
+}
+
+#kodeord-tittel {
+    scroll-margin-top: var(--rom-5);
+}
+
+.begrep {
+    max-width: 48rem;
+    padding: var(--rom-4) 0;
+    border-bottom: var(--strek-bredde) solid var(--rute);
+    scroll-margin-top: var(--rom-5);
+}
+
+.begrep h3,
+.begrep h4 {
+    margin: 0;
+    font-size: var(--str-h3);
+}
+
+.begrep h3 code {
+    font-size: 1em;
+}
+
+.begrep-definisjon {
+    margin: var(--rom-2) 0 0;
+    max-width: var(--lesebredde);
+}
+
+.begrep-fakta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--rom-1) var(--rom-5);
+    margin: var(--rom-2) 0 0;
+    font-size: var(--str-liten);
+    color: var(--blekk-dempet);
+}
+
+.begrep-eksempel {
+    margin-top: var(--rom-3);
+}
+
+.begrep-eksempel-innhold {
+    margin-top: var(--rom-3);
+    max-width: 34rem;
+}
+
+.begrep-eksempel-innhold pre,
+.begrep-eksempel-innhold pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.begrep-ingen {
+    margin-top: var(--rom-5);
+    font-weight: var(--tykkelse-halvfet);
+}

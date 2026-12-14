@@ -10,6 +10,7 @@ export const nb = {
         hovedmeny: 'Hovedmeny',
         forsiden: 'Forsiden',
         emner: 'Emner',
+        begreper: 'Begreper',
         innstillinger: 'Innstillinger',
         visFag: 'Vis fag',
         minstEttFag: 'Minst ett fag må være valgt.',
@@ -144,6 +145,26 @@ export const nb = {
         flereForslag: (antall: number) => `Her er ${antall} måter å løse oppgaven på. Andre løsninger kan også være riktige.`,
         losning: (nr: number) => `Løsning ${nr}`,
         iEmnet: 'Øvingsoppgaver i emnet',
+    },
+
+    // Begrepslisten (B13, B109-B112).
+    begreper: {
+        tittel: 'Begreper',
+        undertittel: 'Fagbegreper og kodeord i IT1 og IT2, forklart med egne ord.',
+        sok: 'Søk i begrepene',
+        sokHjelp: 'Søket ser i begrepet, den engelske termen og forklaringen.',
+        treff: (antall: number) => (antall === 1 ? '1 treff' : `${antall} treff`),
+        ingenTreff: 'Ingen begreper passer med søket.',
+        bokstaver: 'Bokstaver',
+        fagbegreper: 'Fagbegreper',
+        kodeord: 'Kodeord',
+        kilde: 'Kilde',
+        kilder: { laereboka: 'Læreboka', udir: 'Udir og læreplanen', dokumentasjon: 'Dokumentasjon', laereren: 'Læreren' } as Record<string, string>,
+        emne: 'Emne',
+        lesMer: 'Les mer',
+        visEksempel: 'Vis eksempel',
+        skjulEksempel: 'Skjul eksempel',
+        sprak: 'Språk',
     },
 
     // Ord som kan trykkes på (B101).

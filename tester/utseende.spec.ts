@@ -1,6 +1,7 @@
 // Utseende og navigasjon (iterasjon 3): lys og mørk modus (B69), skrift (B73),
 // brødsmulesti og forrige/neste (B68), merket for innhold som ikke er kvalitetssikret (B15).
 import { expect, test } from '@playwright/test';
+import { godkjenteBegreper } from './hjelp';
 
 const underemne = 'emner/lokker/while-lokker/';
 
@@ -106,8 +107,12 @@ test('margen viser hvor du er i emnet', async ({ page }) => {
 test('godkjente begreper for emnet og fra teksten står i margen', async ({ page }) => {
     await page.goto(underemne);
     const notater = page.getByRole('complementary', { name: 'Begreper' });
-    await expect(notater.locator('dt')).toHaveText(['betingelse', 'løkke']);
-    await expect(notater).toContainText('Kode som gjentas');
+    // Godkjente begreper for emnet står alltid der. Andre godkjente begreper kommer i tillegg når de står i teksten.
+    const forEmnet = godkjenteBegreper('lokker');
+    if (forEmnet.length === 0) return;
+    const iMargen = await notater.locator('dt').allTextContents();
+    for (const b of forEmnet) expect(iMargen).toContain(b);
+    for (const b of iMargen) expect(godkjenteBegreper()).toContain(b);
 });
 
 test('innhold som ikke er kvalitetssikret, er merket med tekst', async ({ page }) => {

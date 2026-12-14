@@ -5,7 +5,7 @@
 // med data-ord, så valget «Hver gang» kan gjøre dem til knapper, og «Av» kan gjøre alle til tekst (B104, scripts/ordforklaring.ts).
 import type { CollectionEntry } from 'astro:content';
 import type { Fag } from './innhold';
-import { fagAttributt, lenke } from './innhold';
+import { begrepNavn, fagAttributt, lenke } from './innhold';
 import { kodeHtml } from './kode';
 import { byttNavnIKode } from './ordbok';
 import { t } from '../i18n';
@@ -48,6 +48,44 @@ const tegnFor = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Ord inni disse elementene blir aldri knapper.
 const hoppOver = new Set(['a', 'button', 'code', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'summary', 'label', 'legend', 'script', 'style', 'template', 'figcaption']);
 
+/** Fagene som bruker språket, som verdi til data-fag, eller ingenting når alle fagene bruker det. */
+export function fagForSprak(sprak: Sprak, fag: Fag[]): string | undefined {
+    const navn = sprak === 'js' ? 'javascript' : 'python';
+    const ider = fag.filter((f) => (f.data.programmeringssprak as string[]).includes(navn)).map((f) => f.id);
+    return ider.length < fag.length ? fagAttributt(ider) : undefined;
+}
+
+/**
+ * Kodeeksempel i JavaScript og/eller Python med utskrift, uten linjenummer. Brukes i boksene og i begrepslisten.
+ * Hvert språk merkes med fag, så fagvelgeren virker (B23).
+ */
+export async function eksempelHtml(
+    eksempel: Partial<Record<Sprak, string>> | undefined,
+    utskrift: string | Partial<Record<Sprak, string>> | undefined,
+    fag: Fag[],
+    kilde: string,
+): Promise<string> {
+    const o = t.ordforklaring;
+    const deler: string[] = [];
+    for (const sprak of ['js', 'python'] as const) {
+        const kode = eksempel?.[sprak];
+        if (!kode) continue;
+        const f = fagForSprak(sprak, fag);
+        const dataFag = f ? ` data-fag="${f}"` : '';
+        const kodeblokk = byttNavnIKode(await kodeHtml(kode, sprak, kilde, { medLinjenummer: false }));
+        const ut = typeof utskrift === 'string' ? undefined : utskrift?.[sprak];
+        deler.push(
+            `<div class="ordboble-eksempel"${dataFag}><p class="ordboble-sprak">${sprak === 'js' ? 'JavaScript' : 'Python'}</p>${kodeblokk}${
+                ut ? `<p class="ordboble-sprak">${o.utskrift}</p><pre class="ordboble-utskrift">${escape(ut)}</pre>` : ''
+            }</div>`,
+        );
+    }
+    if (typeof utskrift === 'string') {
+        deler.push(`<p class="ordboble-sprak">${o.utskrift}</p><pre class="ordboble-utskrift">${escape(utskrift)}</pre>`);
+    }
+    return deler.join('');
+}
+
 /** Felles for en hel side: gir unike id-er til boksene. */
 export class Ordforklaringer {
     private teller = 0;
@@ -63,7 +101,7 @@ export class Ordforklaringer {
         private finnes: (sti: string) => boolean,
         private prefiks = 'ord',
     ) {
-        this.begreper = begreper.map((b) => ({
+        this.begreper = begreper.filter((b) => b.data.iTeksten).map((b) => ({
             begrep: b,
             monster: new RegExp(`(?<![\\p{L}\\p{N}])(${former(b.data.begrep).map(tegnFor).join('|')})(?![\\p{L}\\p{N}])`, 'iu'),
         }));
@@ -73,12 +111,6 @@ export class Ordforklaringer {
     nyDel() {
         const sett = new Map<string, string>();
         return { merk: (html: string) => this.merk(html, sett) };
-    }
-
-    private fagFor(sprak: Sprak): string | undefined {
-        const navn = sprak === 'js' ? 'javascript' : 'python';
-        const ider = this.fag.filter((f) => (f.data.programmeringssprak as string[]).includes(navn)).map((f) => f.id);
-        return ider.length < this.fag.length ? fagAttributt(ider) : undefined;
     }
 
     private async merk(html: string, sett: Map<string, string>): Promise<string> {
@@ -155,7 +187,7 @@ export class Ordforklaringer {
     private fraBegrep(b: Begrep): Forklaring {
         return {
             nokkel: `begreper/${b.id}`,
-            tittel: b.data.begrep,
+            tittel: begrepNavn(b),
             tekst: b.data.definisjon,
             eksempel: b.data.eksempel,
             utskrift: b.data.utskrift,
@@ -178,30 +210,14 @@ export class Ordforklaringer {
 
     private async boks(id: string, f: Forklaring): Promise<string> {
         const o = t.ordforklaring;
-        const deler: string[] = [];
-        for (const sprak of ['js', 'python'] as const) {
-            const kode = f.eksempel?.[sprak];
-            if (!kode) continue;
-            const fag = this.fagFor(sprak);
-            const dataFag = fag ? ` data-fag="${fag}"` : '';
-            const kodeblokk = byttNavnIKode(await kodeHtml(kode, sprak, `ordforklaring ${f.nokkel}`, { medLinjenummer: false }));
-            const ut = typeof f.utskrift === 'string' ? undefined : f.utskrift?.[sprak];
-            deler.push(
-                `<div class="ordboble-eksempel"${dataFag}><p class="ordboble-sprak">${sprak === 'js' ? 'JavaScript' : 'Python'}</p>${kodeblokk}${
-                    ut ? `<p class="ordboble-sprak">${o.utskrift}</p><pre class="ordboble-utskrift">${escape(ut)}</pre>` : ''
-                }</div>`,
-            );
-        }
-        if (typeof f.utskrift === 'string') {
-            deler.push(`<p class="ordboble-sprak">${o.utskrift}</p><pre class="ordboble-utskrift">${escape(f.utskrift)}</pre>`);
-        }
+        const deler = await eksempelHtml(f.eksempel, f.utskrift, this.fag, `ordforklaring ${f.nokkel}`);
         const merke = f.godkjent
             ? ''
             : `<p class="utkast utkast-liten"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg><span><strong>${t.kvalitet.ikkeKvalitetssikret}</strong></span></p>`;
         const lesMer = f.lesMer ? `<p class="ordboble-mer"><a href="${lenke(`emner/${f.lesMer}/`)}">${o.lesMer}</a></p>` : '';
         return `<div id="${id}" popover class="ordboble" role="dialog" aria-labelledby="${id}-tittel">
 <div class="ordboble-topp"><p class="ordboble-tittel" id="${id}-tittel">${escape(f.tittel)}</p><button type="button" class="ordboble-lukk" popovertarget="${id}" popovertargetaction="hide"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><span class="skjult-for-oyet">${o.lukk}</span></button></div>
-${merke}<p>${escape(f.tekst)}</p>${deler.join('')}${lesMer}
+${merke}<p>${escape(f.tekst)}</p>${deler}${lesMer}
 <span id="${id}-hint" hidden>${o.trykkForForklaring}</span></div>`;
     }
 }

@@ -16,3 +16,5 @@
 - {id: weeks, en: [weeks], nb: [uker]}
 - {id: limit, en: [limit], nb: [grense]}
 - {id: timesDoubled, en: [times, doubled], nb: [antall, doblinger]}
+- {id: row, en: [row], nb: [rad]}
+- {id: column, en: [column], nb: [kolonne]}

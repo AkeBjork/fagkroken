@@ -2,6 +2,7 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { rett } from '../src/lib/retting';
+import { godkjenteBegreper } from './hjelp';
 
 const forSide = 'emner/lokker/for-lokker/';
 const whileSide = 'emner/lokker/while-lokker/';
@@ -108,8 +109,13 @@ test('fagvelgeren skjuler spørsmål for faget som er valgt bort, og nummerering
 
 test('emnesiden har flippkort og en samlet quiz fra alle underemnene', async ({ page }) => {
     await page.goto(emneSide);
-    await expect(page.getByRole('heading', { name: 'Øv på begrepene' })).toBeVisible();
-    await expect(page.locator('.flippkort-forside')).not.toBeEmpty();
+    // Flippkortene vises bare når læreren har godkjent begreper i emnet (B91, B105).
+    if (godkjenteBegreper('lokker').length > 0) {
+        await expect(page.getByRole('heading', { name: 'Øv på begrepene' })).toBeVisible();
+        await expect(page.locator('.flippkort-forside')).not.toBeEmpty();
+    } else {
+        await expect(page.getByRole('heading', { name: 'Øv på begrepene' })).toHaveCount(0);
+    }
     await expect(page.getByRole('heading', { name: 'Test deg selv på hele emnet' })).toBeVisible();
     await expect(page.locator('[data-quiz] form.quiz')).toHaveCount(9);
 });
@@ -285,7 +291,7 @@ for (const tema of ['light', 'dark'] as const) {
         expect(medBoks.violations).toEqual([]);
 
         await page.goto(emneSide);
-        await page.locator('.flippkort-kort').click();
+        if (godkjenteBegreper('lokker').length > 0) await page.locator('.flippkort-kort').click();
         const emne = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
         expect(emne.violations).toEqual([]);
     });
