@@ -167,7 +167,8 @@ test('et begrep i teksten kan trykkes på og viser forklaring og eksempel (B101)
     const boks = page.locator('.ordboble:popover-open');
     await expect(boks).toBeVisible();
     await expect(boks).toContainText('Kode som gjentas');
-    await expect(boks).toContainText('Ikke kvalitetssikret');
+    // Merket «Ikke kvalitetssikret» vises bare når definisjonen eller eksemplet ikke er godkjent (B103).
+    await expect(boks.locator('.utkast')).toHaveCount(0);
     await page.keyboard.press('Escape');
     await expect(page.locator('.ordboble:popover-open')).toHaveCount(0);
     await expect(forste).toBeFocused();
