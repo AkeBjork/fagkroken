@@ -45,7 +45,7 @@ while number <= limit:
 print(f"Tallet ble doblet {timesDoubled} ganger og ble {number}.")
 ```
 
-Utskrift:
+### Utskrift
 
 ```text
 Tallet ble doblet 9 ganger og ble 1536.

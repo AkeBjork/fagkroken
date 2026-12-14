@@ -53,6 +53,13 @@ const margBegreper = begreper
     .filter((b) => godkjente.has(`begrep/${b.id}`))
     .filter((b) => b.data.emne === emne.id || new RegExp(`\\b${b.data.begrep.toLowerCase()}`, 'u').test(rentTekst));
 
+// Snarveier til delene på siden, under det aktive underemnet i margen.
+const deler = [
+    { id: 'innhold', tekst: t.side.forklaring },
+    ...(oppgaver.length > 0 ? [{ id: 'oppgaver-tittel', tekst: t.oppgaver.tittel }] : []),
+    ...(quiz.length > 0 ? [{ id: 'quiz-tittel', tekst: t.ovelse.quizTittel }] : []),
+];
+
 const harTekst = (underId: string) => tekster.some((t) => t.id === `${emne.id}/${underId}`);
 const adresse = (underId: string) => lenke(`emner/${emne.id}/${underId}/`);
 const brodsmuler = [
@@ -139,6 +146,15 @@ const neste = plass < klare.length - 1 ? klare[plass + 1] : undefined;
                                 <span class="ikke-klar">
                                     {u.tittel} <span class="ikke-klar-merke">{t.side.kommer}</span>
                                 </span>
+                            )}
+                            {u.id === under.id && deler.length > 1 && (
+                                <ul class="pa-siden" aria-label={t.side.paSiden}>
+                                    {deler.map((d) => (
+                                        <li>
+                                            <a href={`#${d.id}`}>{d.tekst}</a>
+                                        </li>
+                                    ))}
+                                </ul>
                             )}
                         </li>
                     );

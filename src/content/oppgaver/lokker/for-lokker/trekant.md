@@ -45,7 +45,7 @@ for number in range(1, rowCount + 1):
     print(line)
 ```
 
-Utskrift:
+### Utskrift
 
 ```text
 *
@@ -57,14 +57,11 @@ Utskrift:
 
 ## Løsning 2
 
-Her gjentas teksten i stedet for at den bygges opp. Dette er ikke gjennomgått i timene, men det er kort å skrive:
-
-- JavaScript: `"*".repeat(3)` gir `***`. Tallet i parentesen sier hvor mange ganger teksten foran punktumet skal gjentas.
-- Python: `"*" * 3` gir `***`. Tekst ganget med et tall gjentas så mange ganger.
-
-I løkka er tallet `number`, så rad 1 får én stjerne, rad 2 får to, og så videre.
+Her gjentas teksten i stedet for at den bygges opp. Dette er ikke gjennomgått i timene, men det er kort å skrive. I løkka er tallet `number`, så rad 1 får én stjerne, rad 2 får to, og så videre.
 
 ### JavaScript
+
+`"*".repeat(3)` gir `***`. Tallet i parentesen sier hvor mange ganger teksten foran punktumet skal gjentas.
 
 ```js
 // Trekant av stjerner
@@ -76,6 +73,8 @@ for (let number = 1; number <= rowCount; number++) {
 
 ### Python
 
+`"*" * 3` gir `***`. Tekst ganget med et tall gjentas så mange ganger.
+
 ```python
 # Trekant av stjerner
 rowCount = 5
@@ -83,7 +82,7 @@ for number in range(1, rowCount + 1):
     print("*" * number)
 ```
 
-Utskrift:
+### Utskrift
 
 ```text
 *

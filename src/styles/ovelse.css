@@ -299,8 +299,23 @@
     margin-top: var(--rom-8);
 }
 
+/* Tydelig skille mellom delene på underemnet: forklaring, øvingsoppgaver og «Test deg selv».
+   En kraftig strek over hele tekstkolonnen og god luft, så det er lett å se at en ny del starter. */
+.oppgaver,
+.quiz-boks {
+    padding-top: var(--rom-6);
+    border-top: 3px solid var(--strek-tydelig);
+}
+
+/* Overskriftene som snarveiene i margen hopper til, havner ikke helt i kanten. */
+#oppgaver-tittel,
+[data-quiz] > h2 {
+    scroll-margin-top: var(--rom-5);
+}
+
 .quiz-boks > h2:first-child,
-.ovelse-del > h2:first-child {
+.ovelse-del > h2:first-child,
+.oppgaver > h2:first-child {
     margin-top: 0;
 }
 
@@ -481,6 +496,12 @@
     margin-top: var(--rom-8);
 }
 
+/* Den første oppgaven trenger ikke egen strek rett under delestreken. */
+.oppgaver > .oppgave:first-of-type {
+    border-top: 0;
+    padding-top: 0;
+}
+
 .oppgave {
     margin-top: var(--rom-6);
     padding-top: var(--rom-5);
@@ -607,12 +628,13 @@
     border-radius: var(--hjorne-stor);
 }
 
-.oppgave-hint > p:first-of-type {
-    display: inline;
+.oppgave-hint > strong {
+    display: block;
 }
 
-.oppgave-hint > strong {
-    margin-right: var(--rom-1);
+.oppgave-hint > p:first-of-type,
+.oppgave-hint > .sprakdel:first-of-type > :first-child {
+    margin-top: var(--rom-1);
 }
 
 .oppgave-losning > .hjelpetekst {
@@ -778,4 +800,28 @@
 
 .ordboble-mer {
     margin-top: var(--rom-4);
+}
+
+/* ---------- Snarveier til delene på siden (i margen, under det aktive underemnet) ---------- */
+
+.i-margen .pa-siden {
+    margin: var(--rom-1) 0 var(--rom-2);
+    padding: 0;
+    list-style: none;
+}
+
+.i-margen .pa-siden a {
+    padding-block: var(--rom-1);
+    font-size: var(--str-liten);
+    color: var(--blekk-dempet);
+}
+
+.i-margen .pa-siden a:hover {
+    color: var(--penn);
+}
+
+/* Myk rulling til delen bare når eleven vil ha bevegelse (B63, B82). */
+:root[data-bevegelse='b'],
+:root[data-bevegelse='c'] {
+    scroll-behavior: smooth;
 }

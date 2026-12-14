@@ -39,7 +39,7 @@ for number in range(1, 11):
     print(f"{multiplier} x {number} = {multiplier * number}")
 ```
 
-Utskrift:
+### Utskrift
 
 ```text
 7 x 1 = 7

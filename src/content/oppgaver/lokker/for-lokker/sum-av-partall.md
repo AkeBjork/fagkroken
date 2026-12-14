@@ -14,7 +14,15 @@ c) Skriv ut svaret slik: `Summen er 110`
 
 ## Hint
 
-Løkka kan telle med 2 om gangen. I JavaScript skriver du `number += 2` i stedet for `number++`. I Python kan `range` ha et tredje tall: hvor mye den skal telle med.
+Løkka kan telle med 2 om gangen.
+
+### JavaScript
+
+Skriv `number += 2` i stedet for `number++`.
+
+### Python
+
+`range` kan ha et tredje tall: hvor mye den skal telle med.
 
 ## Løsning 1
 
@@ -43,7 +51,7 @@ for number in range(2, maxNumber + 1, 2):
 print(f"Summen er {totalAmount}")
 ```
 
-Utskrift:
+### Utskrift
 
 ```text
 Summen er 110
@@ -51,7 +59,7 @@ Summen er 110
 
 ## Løsning 2
 
-Løkka går fra 1 til 10, og hvert tall ganges med 2. Da blir det 2, 4, 6 … 20. I Python er `//` deling uten desimaler: `20 // 2` er `10`.
+Løkka går fra 1 til 10, og hvert tall ganges med 2. Da blir det 2, 4, 6 … 20.
 
 ### JavaScript
 
@@ -67,6 +75,8 @@ console.log(`Summen er ${totalAmount}`);
 
 ### Python
 
+`//` er deling uten desimaler: `20 // 2` er `10`.
+
 ```python
 # Summen av partallene fra 2 til 20
 maxNumber = 20
@@ -76,7 +86,7 @@ for number in range(1, maxNumber // 2 + 1):
 print(f"Summen er {totalAmount}")
 ```
 
-Utskrift:
+### Utskrift
 
 ```text
 Summen er 110

@@ -46,6 +46,8 @@ export const nb = {
         kommer: 'kommer',
         begreper: 'Begreper',
         alleUnderemner: (emne: string) => `Alle underemner i ${emne}`,
+        paSiden: 'På denne siden',
+        forklaring: 'Forklaring',
     },
 
     kodestil: {

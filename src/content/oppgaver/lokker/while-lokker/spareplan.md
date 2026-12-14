@@ -47,7 +47,7 @@ while balance < goal:
 print(f"Etter {weeks} uker har du {balance} kr.")
 ```
 
-Utskrift:
+### Utskrift
 
 ```text
 Etter 10 uker har du 2000 kr.

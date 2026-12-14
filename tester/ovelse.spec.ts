@@ -227,6 +227,29 @@ test('med «Hver gang» åpner også en senere forekomst den samme boksen', asyn
     await expect(page.locator('.ordboble:popover-open')).toHaveCount(1);
 });
 
+test('hint og løsningsforslag følger fagvelgeren, men utskriften vises for begge språk', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('fagkroken-skjulte-fag', '["it2"]'));
+    await page.goto(forSide);
+    const oppgave = page.locator('#oppgave-sum-av-partall');
+    await oppgave.getByText('Vis hint').click();
+    await expect(oppgave.locator('.oppgave-hint')).toContainText('number += 2');
+    await expect(oppgave.locator('.oppgave-hint')).not.toContainText('tredje tall', { useInnerText: true });
+    await oppgave.getByText('Vis løsningsforslag').click();
+    const losning = oppgave.locator('.oppgave-losning');
+    await expect(losning.getByText('deling uten desimaler')).toBeHidden();
+    await expect(losning.getByRole('heading', { name: 'Utskrift' }).first()).toBeVisible();
+    await expect(losning.locator('pre[data-language="text"]').first()).toBeVisible();
+});
+
+test('margen har snarveier til delene på siden under det aktive underemnet', async ({ page }) => {
+    await page.goto(whileSide);
+    const snarveier = page.getByRole('list', { name: 'På denne siden' });
+    await expect(snarveier.getByRole('link')).toHaveText(['Forklaring', 'Øvingsoppgaver', 'Test deg selv']);
+    await snarveier.getByRole('link', { name: 'Test deg selv' }).click();
+    await expect(page).toHaveURL(/#quiz-tittel$/);
+    await expect(page.locator('#quiz-tittel')).toBeInViewport();
+});
+
 test('fanetittelen bruker vanlig bindestrek (B95)', async ({ page }) => {
     await page.goto(whileSide);
     await expect(page).toHaveTitle('while-løkker - Løkker - Fagkroken');

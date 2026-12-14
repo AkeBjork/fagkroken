@@ -35,7 +35,7 @@ while number > 0:
 print("Start!")
 ```
 
-Utskrift:
+### Utskrift
 
 ```text
 5
