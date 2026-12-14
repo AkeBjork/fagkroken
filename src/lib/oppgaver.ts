@@ -33,6 +33,7 @@ export function forberedOppgaver(
     oppgaver: CollectionEntry<'oppgaver'>[],
     emneFag: string[],
     fag: Fag[],
+    godkjente: Set<string>,
 ): ForberedtOppgave[] {
     return oppgaver.map((o) => {
         const [, underemne, slug] = o.id.split('/');
@@ -61,7 +62,7 @@ export function forberedOppgaver(
             tekst: flyttOverskrifter(tekstDel, 1),
             hint: hint ? flyttOverskrifter(hint, 1) : undefined,
             losninger: losningDeler.map((l) => flyttOverskrifter(l, flere ? 2 : 1)),
-            kvalitetssikret: o.data.kvalitetssikret,
+            kvalitetssikret: godkjente.has(`oppgave/${o.id}`),
             fag: fagForOppgave.length < emneFag.length ? fagAttributt(fagForOppgave) : undefined,
         };
     });

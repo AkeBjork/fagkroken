@@ -1,0 +1,90 @@
+{
+    "begrep/lokke": {
+        "innhold": "begrep: løkke\ndefinisjon: Kode som gjentas, enten et bestemt antall ganger (for-løkker) eller så lenge en betingelse er sann (while-løkke).\nkilde:\n  type: laereren",
+        "dato": "2026-12-14"
+    },
+    "begrep-eksempel/lokke": {
+        "innhold": "eksempel:\n  js: |\n    for (let number = 1; number <= 3; number++) {\n        console.log(number);\n    }\n  python: |\n    for number in range(1, 4):\n        print(number)\nutskrift: |-\n  1\n  2\n  3",
+        "dato": "2026-12-14"
+    },
+    "begrep/variabel": {
+        "innhold": "begrep: variabel\ndefinisjon: Et navn som peker på en verdi, slik at programmet kan lagre verdien og bruke den senere.\nkilde:\n  type: laereren",
+        "dato": "2026-12-14"
+    },
+    "begrep/betingelse": {
+        "innhold": "begrep: betingelse\ndefinisjon: Et uttrykk som er enten sant eller usant, og som avgjør hva programmet gjør videre.\nkilde:\n  type: dokumentasjon\n  tekst: Python-dokumentasjonen\n  lenke: https://docs.python.org/3/tutorial/controlflow.html",
+        "dato": "2026-12-14"
+    },
+    "begrep-eksempel/betingelse": {
+        "innhold": "eksempel:\n  js: |\n    let number = 7;\n    console.log(number > 5);\n  python: |\n    number = 7\n    print(number > 5)\nutskrift:\n  js: \"true\"\n  python: \"True\"",
+        "dato": "2026-12-14"
+    },
+    "kodeord/repeat": {
+        "innhold": "ord: repeat()\nforklaring: Gjentar en tekst. Tallet i parentesen sier hvor mange ganger teksten foran punktumet skal gjentas.\nsprak:\n  - js\nsok:\n  - .repeat(\neksempel:\n  js: |\n    console.log(\"ha\".repeat(3));\nutskrift: hahaha",
+        "dato": "2026-12-14"
+    },
+    "kodeord/tekst-ganger-tall": {
+        "innhold": "ord: tekst * tall\nforklaring: I Python kan en tekst ganges med et heltall. Da gjentas teksten så mange ganger.\nsprak:\n  - python\nsok:\n  - '\" * '\neksempel:\n  python: |\n    print(\"ha\" * 3)\nutskrift: hahaha",
+        "dato": "2026-12-14"
+    },
+    "kodeord/range": {
+        "innhold": "ord: range()\nforklaring: Lager tallene en for-løkke går gjennom. Den starter på det første tallet og stopper før det siste. Et tredje tall sier hvor mye den skal telle med.\nsprak:\n  - python\nsok:\n  - range\neksempel:\n  python: |\n    for number in range(2, 9, 3):\n        print(number)\nutskrift: |-\n  2\n  5\n  8",
+        "dato": "2026-12-14"
+    },
+    "kodeord/pluss-lik": {
+        "innhold": "ord: +=\nforklaring: Legger til en verdi i variabelen. «number += 2» betyr det samme som «number = number + 2». Tilsvarende finnes -=, *= og /=.\nsprak:\n  - js\n  - python\nsok:\n  - +=\neksempel:\n  js: |\n    let number = 5;\n    number += 2;\n    console.log(number);\n  python: |\n    number = 5\n    number += 2\n    print(number)\nutskrift: \"7\"",
+        "dato": "2026-12-14"
+    },
+    "kodeord/heltallsdivisjon": {
+        "innhold": "ord: //\nforklaring: Deler og fjerner desimalene. Svaret blir et heltall.\nsprak:\n  - python\nsok:\n  - //\neksempel:\n  python: |\n    print(20 // 2)\n    print(7 // 2)\nutskrift: |-\n  10\n  3",
+        "dato": "2026-12-14"
+    },
+    "ordbok/number": {
+        "innhold": "en: number\nnb: tall",
+        "dato": "2026-12-14"
+    },
+    "ordbok/totalAmount": {
+        "innhold": "en: total amount\nnb: totalt belop",
+        "dato": "2026-12-14"
+    },
+    "ordbok/multiplier": {
+        "innhold": "en: multiplier\nnb: faktor",
+        "dato": "2026-12-14"
+    },
+    "ordbok/maxNumber": {
+        "innhold": "en: max number\nnb: storste tall",
+        "dato": "2026-12-14"
+    },
+    "ordbok/line": {
+        "innhold": "en: line\nnb: linje",
+        "dato": "2026-12-14"
+    },
+    "ordbok/rowCount": {
+        "innhold": "en: row count\nnb: antall rader",
+        "dato": "2026-12-14"
+    },
+    "ordbok/balance": {
+        "innhold": "en: balance\nnb: saldo",
+        "dato": "2026-12-14"
+    },
+    "ordbok/weeklyAmount": {
+        "innhold": "en: weekly amount\nnb: ukentlig belop",
+        "dato": "2026-12-14"
+    },
+    "ordbok/goal": {
+        "innhold": "en: goal\nnb: mal",
+        "dato": "2026-12-14"
+    },
+    "ordbok/weeks": {
+        "innhold": "en: weeks\nnb: uker",
+        "dato": "2026-12-14"
+    },
+    "ordbok/limit": {
+        "innhold": "en: limit\nnb: grense",
+        "dato": "2026-12-14"
+    },
+    "ordbok/timesDoubled": {
+        "innhold": "en: times doubled\nnb: antall doblinger",
+        "dato": "2026-12-14"
+    }
+}

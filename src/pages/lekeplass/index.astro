@@ -8,8 +8,8 @@ import { kodeHtml } from '../../lib/kode';
 import { t } from '../../i18n';
 import '../../styles/lekeplass.css';
 
-const { begreper } = await hentInnhold();
-const kort = begreper.filter((b) => b.data.godkjent).map((b) => ({ begrep: b.data.begrep, definisjon: b.data.definisjon }));
+const { begreper, godkjente } = await hentInnhold();
+const kort = begreper.filter((b) => godkjente.has(`begrep/${b.id}`)).map((b) => ({ begrep: b.data.begrep, definisjon: b.data.definisjon }));
 
 const kilde = 'src/pages/lekeplass/index.astro';
 const kodeJs = await kodeHtml(

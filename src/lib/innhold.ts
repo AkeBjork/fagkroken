@@ -1,6 +1,7 @@
 // Henter innholdet og sjekker at samlingene henger sammen.
 // Finner sjekken en feil, stopper byggingen med en melding på norsk.
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { godkjenteNokler } from './godkjenning.mjs';
 
 export type Fag = CollectionEntry<'fag'>;
 export type Emne = CollectionEntry<'emner'>;
@@ -22,7 +23,10 @@ export async function hentInnhold() {
         sjekket = true;
     }
 
-    return { fag, emner, bokkobling, tekster, begreper, oppgaver, kodeord };
+    // Det læreren har godkjent, og som ikke er endret siden (B105). Nøkler som «tekst/lokker/for-lokker».
+    const godkjente: Set<string> = godkjenteNokler();
+
+    return { fag, emner, bokkobling, tekster, begreper, oppgaver, kodeord, godkjente };
 }
 
 function sjekkSammenheng(

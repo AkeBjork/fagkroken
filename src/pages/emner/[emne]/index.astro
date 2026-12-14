@@ -15,7 +15,7 @@ export const getStaticPaths = (async () => {
     return emner.map((emne) => ({ params: { emne: emne.id } }));
 }) satisfies GetStaticPaths;
 
-const { fag, emner, bokkobling, tekster, begreper, oppgaver: alleOppgaver } = await hentInnhold();
+const { fag, emner, bokkobling, tekster, begreper, oppgaver: alleOppgaver, godkjente } = await hentInnhold();
 const emne = emner.find((e) => e.id === Astro.params.emne)!;
 const kortnavn = (id: string) => fag.find((f) => f.id === id)?.data.kortnavn ?? id;
 const harTekst = (underId: string) => tekster.some((t) => t.id === `${emne.id}/${underId}`);
@@ -31,6 +31,10 @@ const quiz = (
         }),
     )
 ).flat();
+// Den samlede quizen merkes hvis en av quizene i emnet ikke er godkjent (B105).
+const alleQuizerGodkjent = tekster
+    .filter((x) => x.id.startsWith(`${emne.id}/`) && x.data.quiz.length > 0)
+    .every((x) => godkjente.has(`quiz/${x.id}`));
 
 // Liste over øvingsoppgavene i emnet, i samme rekkefølge som underemnene (B98).
 const oppgaver = emne.data.underemner.flatMap((u) =>
@@ -38,6 +42,7 @@ const oppgaver = emne.data.underemner.flatMap((u) =>
         alleOppgaver.filter((o) => o.id.startsWith(`${emne.id}/${u.id}/`)),
         emne.data.fag,
         fag,
+        godkjente,
     ).map((o) => ({ ...o, underTittel: u.tittel })),
 );
 
@@ -47,7 +52,7 @@ const emneTekst = tekster
     .map((x) => (x.body ?? '').toLowerCase())
     .join(' ');
 const kort = begreper
-    .filter((b) => b.data.godkjent)
+    .filter((b) => godkjente.has(`begrep/${b.id}`))
     .filter((b) => b.data.emne === emne.id || new RegExp(`\\b${b.data.begrep.toLowerCase()}`, 'u').test(emneTekst))
     .map((b) => ({ begrep: b.data.begrep, definisjon: b.data.definisjon }));
 
@@ -114,5 +119,5 @@ const fakta = `${t.emner.fag}: ${liste(emne.data.fag.map(kortnavn))}${emne.data.
         )
     }
 
-    {quiz.length > 0 && <Quiz id="emnequiz" tittel={t.ovelse.quizEmneTittel} intro={t.ovelse.quizEmneIntro} sporsmal={quiz} />}
+    {quiz.length > 0 && <Quiz id="emnequiz" tittel={t.ovelse.quizEmneTittel} intro={t.ovelse.quizEmneIntro} sporsmal={quiz} ikkeKvalitetssikret={!alleQuizerGodkjent} />}
 </Grunnside>

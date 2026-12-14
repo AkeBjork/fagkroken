@@ -14,7 +14,6 @@ const skjema = z.array(
         id: z.string().regex(/^[A-Za-z][A-Za-z0-9_]*$/),
         en: ord,
         nb: ord,
-        godkjent: z.boolean().default(false),
     }),
 );
 

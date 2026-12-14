@@ -1,18 +1,18 @@
 # Felles ordbok for navn i koden (B20–B22, B27–B29b).
 # id: navnet slik det skrives i koden (engelsk, camelCase). Klasser med stor forbokstav, konstanter med store bokstaver.
 # en og nb: ordene navnet består av, med små bokstaver og uten æøå.
-# godkjent: om læreren har godkjent de norske navnene (B29b, B14d). Settes i verktøyet (npm run godkjenn).
+# Læreren godkjenner de norske navnene i verktøyet (npm run godkjenn). Godkjenningene ligger i godkjenninger.json (B29b, B105).
 # Kodevelgeren lager de fire variantene av ordene.
 
-- {id: number, en: [number], nb: [tall], godkjent: true}
-- {id: totalAmount, en: [total, amount], nb: [totalt, belop], godkjent: true}
-- {id: multiplier, en: [multiplier], nb: [faktor], godkjent: true}
-- {id: maxNumber, en: [max, number], nb: [storste, tall], godkjent: true}
-- {id: line, en: [line], nb: [linje], godkjent: true}
-- {id: rowCount, en: [row, count], nb: [antall, rader], godkjent: true}
-- {id: balance, en: [balance], nb: [saldo], godkjent: true}
-- {id: weeklyAmount, en: [weekly, amount], nb: [ukentlig, belop], godkjent: true}
-- {id: goal, en: [goal], nb: [mal], godkjent: true}
-- {id: weeks, en: [weeks], nb: [uker], godkjent: true}
-- {id: limit, en: [limit], nb: [grense], godkjent: true}
-- {id: timesDoubled, en: [times, doubled], nb: [antall, doblinger], godkjent: true}
+- {id: number, en: [number], nb: [tall]}
+- {id: totalAmount, en: [total, amount], nb: [totalt, belop]}
+- {id: multiplier, en: [multiplier], nb: [faktor]}
+- {id: maxNumber, en: [max, number], nb: [storste, tall]}
+- {id: line, en: [line], nb: [linje]}
+- {id: rowCount, en: [row, count], nb: [antall, rader]}
+- {id: balance, en: [balance], nb: [saldo]}
+- {id: weeklyAmount, en: [weekly, amount], nb: [ukentlig, belop]}
+- {id: goal, en: [goal], nb: [mal]}
+- {id: weeks, en: [weeks], nb: [uker]}
+- {id: limit, en: [limit], nb: [grense]}
+- {id: timesDoubled, en: [times, doubled], nb: [antall, doblinger]}

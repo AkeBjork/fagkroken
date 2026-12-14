@@ -39,4 +39,5 @@ Les `README.md`, `01_beslutninger.md` og den aktive iterasjonen i `iterasjoner/`
 - Astro-dokumentasjon: bruk MCP-serveren `astro-docs` i stedet for å gjette.
 - Test visuelt med Playwright på mobil- og PC-størrelse.
 - `npm test` bygger siden og kjører alle testene (axe-core, kodevelger, fagvelger). Testene kjøres også på GitHub før publisering.
-- `npm run godkjenn` starter læreren sitt lokale verktøy for å godkjenne begreper og ordboka. Claude godkjenner aldri på vegne av læreren.
+- `npm run godkjenn` starter læreren sitt lokale verktøy for å godkjenne tekster, quiz, øvingsoppgaver, begreper, eksempler, kodeord og ordboka. Godkjenningene ligger i `src/data/godkjenninger.json` og faller bort hvis innholdet endres. Claude godkjenner aldri på vegne av læreren, og endrer aldri `godkjenninger.json` for hånd.
+- Når læreren skriver «alt godkjent», gjelder det som regel verktøyet. Se etter endringer i `src/data/godkjenninger.json` før opplasting, og spør hvis det er uklart.

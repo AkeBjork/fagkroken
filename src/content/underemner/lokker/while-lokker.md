@@ -1,5 +1,4 @@
 ---
-kvalitetssikret: false
 quiz:
     - type: utskrift
       kode:

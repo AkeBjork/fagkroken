@@ -48,8 +48,6 @@ const bokkobling = defineCollection({
 const underemner = defineCollection({
     loader: glob({ pattern: '**/*.md', base: './src/content/underemner' }),
     schema: z.object({
-        // Innhold som læreren ikke har kvalitetssikret, merkes på siden (B15).
-        kvalitetssikret: z.boolean().default(false),
         // Språkkode, klar for engelsk senere (B30).
         sprak: z.enum(['nb', 'en']).default('nb'),
         // Quiz nederst på underemnet og samlet på emnesiden (B86, B88).
@@ -68,7 +66,6 @@ const oppgaver = defineCollection({
         rekkefolge: z.number(),
         // Fagene oppgaven gjelder. Uten fag gjelder den alle fagene i emnet.
         fag: z.array(z.string()).min(1).optional(),
-        kvalitetssikret: z.boolean().default(false),
     }),
 });
 
@@ -86,11 +83,10 @@ const kodeord = defineCollection({
         forklaring: z.string(),
         eksempel: eksempel,
         utskrift: utskrift.optional(),
-        godkjent: z.boolean().default(false),
     }),
 });
 
-// Begrepslisten (B13, B13b, B14d). Godkjenningen ligger her, kommentarene bare lokalt.
+// Begrepslisten (B13, B13b). Godkjenningene ligger i src/data/godkjenninger.json (B105), kommentarene bare lokalt.
 const begreper = defineCollection({
     loader: file('src/data/begreper.yaml'),
     schema: z.object({
@@ -105,10 +101,8 @@ const begreper = defineCollection({
         emne: z.string(),
         // Lenke til en bredere forklaring, skrevet som emne/underemne.
         lesMer: z.string().regex(/^[a-z0-9-]+\/[a-z0-9-]+$/).optional(),
-        godkjent: z.boolean().default(false),
         eksempel: eksempel.optional(),
         utskrift: utskrift.optional(),
-        eksempelGodkjent: z.boolean().default(false),
     }),
 });
 

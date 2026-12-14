@@ -57,6 +57,8 @@ export class Ordforklaringer {
         begreper: Begrep[],
         private kodeord: Kodeord[],
         private fag: Fag[],
+        /** Det som er godkjent av læreren (B105). */
+        private godkjente: Set<string>,
         /** Om en side (emne/underemne) har tekst. «Les mer» vises bare når siden finnes. */
         private finnes: (sti: string) => boolean,
         private prefiks = 'ord',
@@ -158,7 +160,7 @@ export class Ordforklaringer {
             eksempel: b.data.eksempel,
             utskrift: b.data.utskrift,
             // Definisjonen og eventuelt eksemplet må begge være godkjent.
-            godkjent: b.data.godkjent && (!b.data.eksempel || b.data.eksempelGodkjent),
+            godkjent: this.godkjente.has(`begrep/${b.id}`) && (!b.data.eksempel || this.godkjente.has(`begrep-eksempel/${b.id}`)),
             lesMer: b.data.lesMer && this.finnes(b.data.lesMer) ? b.data.lesMer : undefined,
         };
     }
@@ -170,7 +172,7 @@ export class Ordforklaringer {
             tekst: k.data.forklaring,
             eksempel: k.data.eksempel,
             utskrift: k.data.utskrift,
-            godkjent: k.data.godkjent,
+            godkjent: this.godkjente.has(`kodeord/${k.id}`),
         };
     }
 

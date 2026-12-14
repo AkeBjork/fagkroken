@@ -43,7 +43,7 @@ Oppslag og eksamensforberedelse kommer i tillegg. Siden lykkes når elevene velg
 - Klasserom med PC og projektor, hjem på PC eller mobil.
 - Elevene skriver kode i VS Code. Siden lenker til W3Schools for oppslag.
 - Fagene og innholdet følger læreplanen. Læreboka omtales bare som «læreboka».
-- Læreren godkjenner begreper og ordbok i et lokalt verktøy (`npm run godkjenn`).
+- Læreren godkjenner alt innhold i et lokalt verktøy (`npm run godkjenn`). Endres noe etter godkjenning, er det ikke godkjent lenger.
 
 ## Capabilities and Constraints
 

@@ -31,8 +31,49 @@ h3 {
     margin-block: 1rem;
 }
 
-.kort[data-godkjent='true'] {
+.kort[data-status='godkjent'] {
     border-left: 0.5rem solid #15803d;
+}
+
+/* Endret etter godkjenning: tykk ramme og teksten «⚠ Endret», ikke bare farge. */
+.kort[data-status='endret'] {
+    border: 3px solid #b45309;
+}
+
+.oversikt {
+    font-weight: 600;
+}
+
+.lenker {
+    margin: 0.25rem 0;
+}
+
+summary {
+    cursor: pointer;
+    margin-top: 0.5rem;
+}
+
+.forskjell-tittel {
+    margin: 0.5rem 0 0.25rem;
+    font-weight: 600;
+}
+
+.forskjell pre span {
+    display: block;
+}
+
+.linje-ny {
+    background: #dcfce7;
+    color: #14532d;
+}
+
+.linje-borte {
+    background: #fee2e2;
+    color: #7f1d1d;
+}
+
+.linje-lik {
+    color: #4b5563;
 }
 
 .merke {
@@ -74,6 +115,3 @@ textarea {
     font-size: 0.9rem;
 }
 
-.godkjenning + .godkjenning {
-    margin-top: 0.75rem;
-}

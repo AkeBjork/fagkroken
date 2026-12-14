@@ -20,20 +20,23 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { tekst } = Astro.props;
-const { emner, fag, tekster, begreper, oppgaver: alleOppgaver, kodeord } = await hentInnhold();
+const { emner, fag, tekster, begreper, oppgaver: alleOppgaver, kodeord, godkjente } = await hentInnhold();
+const tekstGodkjent = godkjente.has(`tekst/${tekst.id}`);
+const quizGodkjent = godkjente.has(`quiz/${tekst.id}`);
 const emne = emner.find((e) => e.id === Astro.params.emne)!;
 const under = emne.data.underemner.find((u) => u.id === Astro.params.underemne)!;
 // Navn i koden og i `kode` i teksten følger kodevelgeren (B20, B24), og kode merkes med fag (B23).
 const raHtml = merkFag(byttNavnIHtml(tekst.rendered?.html ?? '', `${tekst.id}.md`), fag);
 
 // Ord som kan trykkes på (B101, B102): første gang i teksten og første gang i hver øvingsoppgave.
-const ordforklaringer = new Ordforklaringer(begreper, kodeord, fag, (sti) => tekster.some((x) => x.id === sti));
+const ordforklaringer = new Ordforklaringer(begreper, kodeord, fag, godkjente, (sti) => tekster.some((x) => x.id === sti));
 const html = await ordforklaringer.nyDel().merk(raHtml);
 // Øvingsoppgaver etter teksten (B98).
 const oppgaver = forberedOppgaver(
     alleOppgaver.filter((o) => o.id.startsWith(`${tekst.id}/`)),
     fagForUnderemne(emne, under),
     fag,
+    godkjente,
 );
 for (const oppgave of oppgaver) {
     const del = ordforklaringer.nyDel();
@@ -47,7 +50,7 @@ const quiz = await forberedQuiz(tekst.data.quiz, `${tekst.id}.md`, fag);
 // Begreper i høyre marg (B84): godkjente begreper for emnet, og godkjente begreper som står i teksten.
 const rentTekst = raHtml.replace(/<[^>]+>/g, ' ').toLowerCase();
 const margBegreper = begreper
-    .filter((b) => b.data.godkjent)
+    .filter((b) => godkjente.has(`begrep/${b.id}`))
     .filter((b) => b.data.emne === emne.id || new RegExp(`\\b${b.data.begrep.toLowerCase()}`, 'u').test(rentTekst));
 
 const harTekst = (underId: string) => tekster.some((t) => t.id === `${emne.id}/${underId}`);
@@ -69,14 +72,14 @@ const neste = plass < klare.length - 1 ? klare[plass + 1] : undefined;
     tittel={`${under.tittel} - ${emne.data.tittel}`}
     overskrift={under.tittel}
     brodsmuler={brodsmuler}
-    ikkeKvalitetssikret={!tekst.data.kvalitetssikret}
+    ikkeKvalitetssikret={!tekstGodkjent}
 >
     <p class="til-underemner"><a href="#marg-tittel">{t.side.alleUnderemner(emne.data.tittel)}</a></p>
     <Fragment set:html={html} />
 
-    {oppgaver.length > 0 && <Oppgaver oppgaver={oppgaver} sidenErKvalitetssikret={tekst.data.kvalitetssikret} />}
+    {oppgaver.length > 0 && <Oppgaver oppgaver={oppgaver} sidenErKvalitetssikret={tekstGodkjent} />}
 
-    {quiz.length > 0 && <Quiz id="quiz" tittel={t.ovelse.quizTittel} sporsmal={quiz} />}
+    {quiz.length > 0 && <Quiz id="quiz" tittel={t.ovelse.quizTittel} sporsmal={quiz} ikkeKvalitetssikret={tekstGodkjent && !quizGodkjent} />}
 
     {
         (forrige || neste) && (

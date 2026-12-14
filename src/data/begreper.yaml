@@ -1,9 +1,9 @@
 # Begrepslisten (B13, B13b). Definisjonene skrives alltid med egne ord.
 # kilde.type: laereboka, udir, dokumentasjon eller laereren. Lenke er valgfri.
 # lesMer: valgfri lenke til en bredere forklaring, skrevet som emne/underemne.
-# godkjent settes av læreren i verktøyet (npm run godkjenn). Kommentarer lagres bare lokalt (B14d).
+# Læreren godkjenner i verktøyet (npm run godkjenn). Godkjenningene ligger i godkjenninger.json (B105).
 # eksempel: valgfritt kort kodeeksempel (js og/eller python) som vises når begrepet trykkes på (B101).
-# Eksemplet godkjennes for seg (eksempelGodkjent), fordi definisjonen kan være godkjent fra før (B103).
+# Eksemplet godkjennes for seg, fordi definisjonen kan være godkjent fra før (B103).
 
 - id: lokke
   begrep: løkke
@@ -11,7 +11,6 @@
   kilde: {type: laereren}
   fag: [it1, it2]
   emne: lokker
-  godkjent: true
   eksempel:
     js: |
       for (let number = 1; number <= 3; number++) {
@@ -21,7 +20,6 @@
       for number in range(1, 4):
           print(number)
   utskrift: "1\n2\n3"
-  eksempelGodkjent: true
 
 - id: variabel
   begrep: variabel
@@ -30,7 +28,6 @@
   fag: [it1, it2]
   emne: variabler
   lesMer: variabler/minnet
-  godkjent: true
 
 - id: betingelse
   begrep: betingelse
@@ -38,7 +35,6 @@
   kilde: {type: dokumentasjon, tekst: Python-dokumentasjonen, lenke: 'https://docs.python.org/3/tutorial/controlflow.html'}
   fag: [it1, it2]
   emne: valg
-  godkjent: true
   eksempel:
     js: |
       let number = 7;
@@ -47,4 +43,3 @@
       number = 7
       print(number > 5)
   utskrift: {js: 'true', python: 'True'}
-  eksempelGodkjent: true
