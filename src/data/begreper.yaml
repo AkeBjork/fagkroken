@@ -144,3 +144,27 @@
           for column in range(1, 4):
               print(f"Rad {row}, kolonne {column}")
   utskrift: "Rad 1, kolonne 1\nRad 1, kolonne 2\nRad 1, kolonne 3\nRad 2, kolonne 1\nRad 2, kolonne 2\nRad 2, kolonne 3"
+
+- id: kodeblokk
+  begrep: kodeblokk
+  engelsk: code block
+  definisjon: Flere kodelinjer som hører sammen og kjøres sammen, for eksempel det som står inne i en løkke, en if-setning eller en funksjon.
+  iSprak:
+    js: I JavaScript står kodeblokken mellom { og }.
+    python: I Python er kodeblokken linjene som er rykket inn under en linje som slutter med kolon.
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: lokker
+  eksempel:
+    js: |
+      let number = 7;
+      if (number > 5) {
+          console.log("Stort tall");
+          console.log("Begge linjene er i kodeblokken");
+      }
+    python: |
+      number = 7
+      if number > 5:
+          print("Stort tall")
+          print("Begge linjene er i kodeblokken")
+  utskrift: "Stort tall\nBegge linjene er i kodeblokken"
