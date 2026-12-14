@@ -6,3 +6,13 @@
 
 - {id: number, en: [number], nb: [tall], godkjent: true}
 - {id: totalAmount, en: [total, amount], nb: [totalt, belop], godkjent: true}
+- {id: multiplier, en: [multiplier], nb: [faktor], godkjent: false}
+- {id: maxNumber, en: [max, number], nb: [storste, tall], godkjent: false}
+- {id: line, en: [line], nb: [linje], godkjent: false}
+- {id: rowCount, en: [row, count], nb: [antall, rader], godkjent: false}
+- {id: balance, en: [balance], nb: [saldo], godkjent: false}
+- {id: weeklyAmount, en: [weekly, amount], nb: [ukentlig, belop], godkjent: false}
+- {id: goal, en: [goal], nb: [mal], godkjent: false}
+- {id: weeks, en: [weeks], nb: [uker], godkjent: false}
+- {id: limit, en: [limit], nb: [grense], godkjent: false}
+- {id: timesDoubled, en: [times, doubled], nb: [antall, doblinger], godkjent: false}

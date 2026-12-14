@@ -1,0 +1,74 @@
+---
+// Øvingsoppgaver på underemnet (B85, B97-B99). Hint og løsningsforslag er skjult bak hver sin knapp.
+// Laget med <details>, så det virker uten JavaScript og med tastatur.
+import type { ForberedtOppgave } from '../lib/oppgaver';
+import NivaMerke from './NivaMerke.astro';
+import { t } from '../i18n';
+
+interface Props {
+    oppgaver: ForberedtOppgave[];
+    /** Om teksten på siden er kvalitetssikret. Da merkes oppgaver som ikke er det, hver for seg (B15). */
+    sidenErKvalitetssikret: boolean;
+}
+
+const { oppgaver, sidenErKvalitetssikret } = Astro.props;
+const o = t.oppgaver;
+---
+
+<section class="oppgaver" aria-labelledby="oppgaver-tittel">
+    <h2 id="oppgaver-tittel">{o.tittel}</h2>
+    <p>{o.intro}</p>
+    {
+        oppgaver.map((oppgave) => (
+            <article class="oppgave" id={oppgave.anker} data-fag={oppgave.fag} aria-labelledby={`${oppgave.anker}-tittel`}>
+                <header class="oppgave-topp">
+                    <h3 id={`${oppgave.anker}-tittel`}>{oppgave.tittel}</h3>
+                    <NivaMerke niva={oppgave.niva} />
+                </header>
+                {sidenErKvalitetssikret && !oppgave.kvalitetssikret && (
+                    <p class="utkast utkast-liten">
+                        <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 20h4L19 9l-4-4L4 16v4z" />
+                            <path d="M13.5 6.5l4 4" />
+                        </svg>
+                        <span>
+                            <strong>{t.kvalitet.ikkeKvalitetssikret}</strong>
+                        </span>
+                    </p>
+                )}
+                <div class="oppgave-tekst" set:html={oppgave.tekst} />
+                {oppgave.hint && (
+                    <details class="oppgave-mer">
+                        <summary>
+                            <span class="vis">{o.visHint}</span>
+                            <span class="skjul">{o.skjulHint}</span>
+                        </summary>
+                        <div class="oppgave-hint">
+                            <strong>{o.hint}</strong>
+                            <Fragment set:html={oppgave.hint} />
+                        </div>
+                    </details>
+                )}
+                <details class="oppgave-mer">
+                    <summary>
+                        <span class="vis">{o.visLosning}</span>
+                        <span class="skjul">{o.skjulLosning}</span>
+                    </summary>
+                    <div class="oppgave-losning">
+                        <p class="hjelpetekst">
+                            {oppgave.losninger.length > 1 ? o.flereForslag(oppgave.losninger.length) : o.bareEtForslag}
+                        </p>
+                        {oppgave.losninger.length > 1
+                            ? oppgave.losninger.map((l, i) => (
+                                  <section class="oppgave-losning-del">
+                                      <h4>{o.losning(i + 1)}</h4>
+                                      <Fragment set:html={l} />
+                                  </section>
+                              ))
+                            : <Fragment set:html={oppgave.losninger[0]} />}
+                    </div>
+                </details>
+            </article>
+        ))
+    }
+</section>

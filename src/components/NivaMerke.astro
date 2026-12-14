@@ -1,0 +1,20 @@
+---
+// Nivået på en øvingsoppgave (B97): tekst og én til tre ruter. Aldri bare farge.
+import type { Niva } from '../lib/oppgaver';
+import { t } from '../i18n';
+
+interface Props {
+    niva: Niva;
+}
+
+const { niva } = Astro.props;
+const antall = { grunnleggende: 1, middels: 2, utfordring: 3 }[niva];
+---
+
+<span class="niva">
+    <span class="niva-ruter" aria-hidden="true">
+        {[1, 2, 3].map((n) => <span class:list={['niva-rute', { fylt: n <= antall }]} />)}
+    </span>
+    <span class="skjult-for-oyet">{t.oppgaver.nivaLesbar(t.oppgaver.niva[niva])}</span>
+    <span aria-hidden="true">{t.oppgaver.niva[niva]}</span>
+</span>

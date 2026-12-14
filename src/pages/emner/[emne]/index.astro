@@ -4,6 +4,8 @@ import type { GetStaticPaths } from 'astro';
 import Grunnside from '../../../layouts/Grunnside.astro';
 import Flippkort from '../../../components/Flippkort.astro';
 import Quiz from '../../../components/Quiz.astro';
+import NivaMerke from '../../../components/NivaMerke.astro';
+import { forberedOppgaver } from '../../../lib/oppgaver';
 import { forberedQuiz } from '../../../lib/quiz';
 import { fagAttributt, fagForUnderemne, hentInnhold, lenke } from '../../../lib/innhold';
 import { liste, t } from '../../../i18n';
@@ -13,7 +15,7 @@ export const getStaticPaths = (async () => {
     return emner.map((emne) => ({ params: { emne: emne.id } }));
 }) satisfies GetStaticPaths;
 
-const { fag, emner, bokkobling, tekster, begreper } = await hentInnhold();
+const { fag, emner, bokkobling, tekster, begreper, oppgaver: alleOppgaver } = await hentInnhold();
 const emne = emner.find((e) => e.id === Astro.params.emne)!;
 const kortnavn = (id: string) => fag.find((f) => f.id === id)?.data.kortnavn ?? id;
 const harTekst = (underId: string) => tekster.some((t) => t.id === `${emne.id}/${underId}`);
@@ -29,6 +31,15 @@ const quiz = (
         }),
     )
 ).flat();
+
+// Liste over øvingsoppgavene i emnet, i samme rekkefølge som underemnene (B98).
+const oppgaver = emne.data.underemner.flatMap((u) =>
+    forberedOppgaver(
+        alleOppgaver.filter((o) => o.id.startsWith(`${emne.id}/${u.id}/`)),
+        emne.data.fag,
+        fag,
+    ).map((o) => ({ ...o, underTittel: u.tittel })),
+);
 
 // Flippkort (B91): godkjente begreper for emnet og godkjente begreper som står i tekstene i emnet.
 const emneTekst = tekster
@@ -73,6 +84,23 @@ const fakta = `${t.emner.fag}: ${liste(emne.data.fag.map(kortnavn))}${emne.data.
             <p class="fakta">
                 {t.emner.iLaereboka}: {kapitler.map((k) => `${kortnavn(k.data.fag)} ${k.data.kapittel}`).join(', ')}
             </p>
+        )
+    }
+
+    {
+        oppgaver.length > 0 && (
+            <section class="ovelse-del" aria-labelledby="oppgaver-tittel">
+                <h2 id="oppgaver-tittel">{t.oppgaver.iEmnet}</h2>
+                <ul class="linjert oppgaveliste">
+                    {oppgaver.map((o) => (
+                        <li data-fag={o.fag}>
+                            <a href={lenke(`emner/${emne.id}/${o.underemne}/#${o.anker}`)}>{o.tittel}</a>
+                            <span class="hjelpetekst-inline">{o.underTittel}</span>
+                            <NivaMerke niva={o.niva} />
+                        </li>
+                    ))}
+                </ul>
+            </section>
         )
     }
 

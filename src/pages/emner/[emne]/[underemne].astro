@@ -3,9 +3,11 @@
 import type { GetStaticPaths } from 'astro';
 import Grunnside from '../../../layouts/Grunnside.astro';
 import Quiz from '../../../components/Quiz.astro';
+import Oppgaver from '../../../components/Oppgaver.astro';
 import { fagAttributt, fagForUnderemne, hentInnhold, lenke, merkFag } from '../../../lib/innhold';
 import { byttNavnIHtml } from '../../../lib/ordbok';
 import { forberedQuiz } from '../../../lib/quiz';
+import { forberedOppgaver } from '../../../lib/oppgaver';
 import { t } from '../../../i18n';
 
 export const getStaticPaths = (async () => {
@@ -17,11 +19,17 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { tekst } = Astro.props;
-const { emner, fag, tekster, begreper } = await hentInnhold();
+const { emner, fag, tekster, begreper, oppgaver: alleOppgaver } = await hentInnhold();
 const emne = emner.find((e) => e.id === Astro.params.emne)!;
 const under = emne.data.underemner.find((u) => u.id === Astro.params.underemne)!;
 // Navn i koden og i `kode` i teksten følger kodevelgeren (B20, B24), og kode merkes med fag (B23).
 const html = merkFag(byttNavnIHtml(tekst.rendered?.html ?? '', `${tekst.id}.md`), fag);
+// Øvingsoppgaver etter teksten (B98).
+const oppgaver = forberedOppgaver(
+    alleOppgaver.filter((o) => o.id.startsWith(`${tekst.id}/`)),
+    fagForUnderemne(emne, under),
+    fag,
+);
 // Kort quiz nederst på underemnet (B88).
 const quiz = await forberedQuiz(tekst.data.quiz, `${tekst.id}.md`, fag);
 
@@ -54,6 +62,8 @@ const neste = plass < klare.length - 1 ? klare[plass + 1] : undefined;
 >
     <p class="til-underemner"><a href="#marg-tittel">{t.side.alleUnderemner(emne.data.tittel)}</a></p>
     <Fragment set:html={html} />
+
+    {oppgaver.length > 0 && <Oppgaver oppgaver={oppgaver} sidenErKvalitetssikret={tekst.data.kvalitetssikret} />}
 
     {quiz.length > 0 && <Quiz id="quiz" tittel={t.ovelse.quizTittel} sporsmal={quiz} />}
 

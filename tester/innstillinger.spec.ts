@@ -43,12 +43,12 @@ test('kopier tar med valgt variant uten linjenummer', async ({ page, context, br
 
 test('utskrift har ikke linjenummer eller kopieringsknapp', async ({ page }) => {
     await page.goto(whileSide);
-    const utskrift = page.locator('pre[data-language="text"]');
+    // Bare selve teksten: oppgavene og quizen har egne kodeblokker.
+    const iTeksten = page.locator(':not(.oppgaver *):not(.quiz-boks *)');
+    const utskrift = page.locator('pre[data-language="text"]').and(iTeksten);
     await expect(utskrift).toHaveCount(1);
     await expect(utskrift.locator('.linjenummer')).toHaveCount(0);
-    // To kodeblokker i teksten. Koden i quizen har egne knapper.
-    const iTeksten = page.getByRole('button', { name: 'Kopier' }).and(page.locator(':not(.quiz-boks *)'));
-    await expect(iTeksten).toHaveCount(2);
+    await expect(page.getByRole('button', { name: 'Kopier' }).and(iTeksten)).toHaveCount(2);
 });
 
 test('menyen åpnes, lukkes med Escape og gir fokus tilbake', async ({ page }) => {
@@ -69,9 +69,10 @@ test('fagvelgeren skjuler IT2, låser siste fag og husker valget', async ({ page
     await page.getByRole('checkbox', { name: /IT2/ }).uncheck();
 
     await expect(page.getByRole('checkbox', { name: /IT1/ })).toBeDisabled();
-    await expect(page.getByRole('heading', { name: 'Python' })).toBeHidden();
-    await expect(page.locator('.kodeblokk[data-fag="it2"]')).toBeHidden();
-    await expect(page.locator('.kodeblokk[data-fag="it1"]')).toBeVisible();
+    // Den første forekomsten er i selve teksten. Oppgavene har sine egne lenger ned.
+    await expect(page.getByRole('heading', { name: 'Python' }).first()).toBeHidden();
+    await expect(page.locator('.kodeblokk[data-fag="it2"]').first()).toBeHidden();
+    await expect(page.locator('.kodeblokk[data-fag="it1"]').first()).toBeVisible();
 
     await page.goto('emner/');
     await expect(page.getByRole('heading', { name: 'Bare IT2' })).toBeHidden();

@@ -122,6 +122,23 @@ export const nb = {
         taQuizenPaNytt: 'Ta quizen på nytt',
     },
 
+    // Øvingsoppgaver (B85, B97-B99).
+    oppgaver: {
+        tittel: 'Øvingsoppgaver',
+        intro: 'Prøv selv i VS Code først. Bruk hintet hvis du står fast, og se på løsningsforslaget etterpå.',
+        niva: { grunnleggende: 'Grunnleggende', middels: 'Middels', utfordring: 'Utfordring' } as Record<string, string>,
+        nivaLesbar: (niva: string) => `Nivå: ${niva}`,
+        visHint: 'Vis hint',
+        skjulHint: 'Skjul hint',
+        visLosning: 'Vis løsningsforslag',
+        skjulLosning: 'Skjul løsningsforslag',
+        hint: 'Hint:',
+        bareEtForslag: 'Dette er ett forslag. Andre løsninger kan også være riktige.',
+        flereForslag: (antall: number) => `Her er ${antall} måter å løse oppgaven på. Andre løsninger kan også være riktige.`,
+        losning: (nr: number) => `Løsning ${nr}`,
+        iEmnet: 'Øvingsoppgaver i emnet',
+    },
+
     kvalitet: {
         ikkeKvalitetssikret: 'Ikke kvalitetssikret.',
         forklaring: 'Denne teksten er laget med KI og er ikke gjennomgått av læreren ennå.',

@@ -114,6 +114,52 @@ test('emnesiden har flippkort og en samlet quiz fra alle underemnene', async ({ 
     await expect(page.locator('[data-quiz] form.quiz')).toHaveCount(9);
 });
 
+test('øvingsoppgavene står etter teksten og før quizen, med nivå som tekst (B97, B98)', async ({ page }) => {
+    await page.goto(forSide);
+    const oppgaver = page.locator('section.oppgaver');
+    await expect(oppgaver.getByRole('heading', { name: 'Øvingsoppgaver' })).toBeVisible();
+    await expect(oppgaver.locator('article.oppgave')).toHaveCount(3);
+    await expect(oppgaver.locator('article.oppgave').first()).toContainText('Grunnleggende');
+    await expect(page.locator('#oppgave-trekant')).toContainText('Utfordring');
+    // Rekkefølge: oppgavene kommer før quizen.
+    const rekkefolge = await page.evaluate(() => {
+        const o = document.querySelector('section.oppgaver')!;
+        const q = document.querySelector('[data-quiz]')!;
+        return o.compareDocumentPosition(q) & Node.DOCUMENT_POSITION_FOLLOWING;
+    });
+    expect(rekkefolge).toBeTruthy();
+});
+
+test('hint og løsningsforslag er skjult til eleven åpner dem (B99)', async ({ page }) => {
+    await page.goto(forSide);
+    const oppgave = page.locator('#oppgave-sum-av-partall');
+    await expect(oppgave.locator('.oppgave-hint')).toBeHidden();
+    await expect(oppgave.locator('.oppgave-losning')).toBeHidden();
+    await oppgave.getByText('Vis hint').click();
+    await expect(oppgave.locator('.oppgave-hint')).toBeVisible();
+    await expect(oppgave.getByText('Skjul hint')).toBeVisible();
+    await oppgave.getByText('Vis løsningsforslag').click();
+    await expect(oppgave.getByRole('heading', { name: 'Løsning 1' })).toBeVisible();
+    await expect(oppgave.getByRole('heading', { name: 'Løsning 2' })).toBeVisible();
+    await expect(oppgave.locator('.oppgave-losning')).toContainText('Andre løsninger kan også være riktige');
+});
+
+test('løsningsforslaget kan åpnes med tastaturet', async ({ page }) => {
+    await page.goto(whileSide);
+    const knapp = page.locator('#oppgave-nedtelling summary', { hasText: 'Vis løsningsforslag' });
+    await knapp.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#oppgave-nedtelling .oppgave-losning')).toBeVisible();
+});
+
+test('emnesiden lister oppgavene med lenke og nivå', async ({ page }) => {
+    await page.goto(emneSide);
+    const liste = page.locator('.oppgaveliste li');
+    await expect(liste).toHaveCount(6);
+    await page.getByRole('link', { name: 'Spareplan' }).click();
+    await expect(page).toHaveURL(/while-lokker\/#oppgave-spareplan$/);
+});
+
 test('fanetittelen bruker vanlig bindestrek (B95)', async ({ page }) => {
     await page.goto(whileSide);
     await expect(page).toHaveTitle('while-løkker - Løkker - Fagkroken');
@@ -129,6 +175,8 @@ for (const tema of ['light', 'dark'] as const) {
         await sporsmal.nth(1).getByLabel('Ditt svar').fill('feil');
         await sporsmal.nth(1).getByRole('button', { name: 'Sjekk svaret' }).click();
         await sporsmal.nth(1).getByRole('button', { name: 'Vis svaret' }).click();
+        // Åpner hint og løsningsforslag i alle oppgavene.
+        for (const del of await page.locator('details.oppgave-mer').all()) await del.evaluate((d) => ((d as HTMLDetailsElement).open = true));
         const resultat = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
         expect(resultat.violations).toEqual([]);
 

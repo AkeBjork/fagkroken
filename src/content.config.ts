@@ -57,6 +57,21 @@ const underemner = defineCollection({
     }),
 });
 
+// Øvingsoppgaver (B85, B97-B99): src/content/oppgaver/<emne>/<underemne>/<oppgave>.md
+// Teksten deles med overskriftene «## Hint» og «## Løsning» (eller «## Løsning 1», «## Løsning 2» …).
+const oppgaver = defineCollection({
+    loader: glob({ pattern: '**/*.md', base: './src/content/oppgaver' }),
+    schema: z.object({
+        tittel: z.string(),
+        niva: z.enum(['grunnleggende', 'middels', 'utfordring']),
+        // Rekkefølgen på underemnet. Lavest først.
+        rekkefolge: z.number(),
+        // Fagene oppgaven gjelder. Uten fag gjelder den alle fagene i emnet.
+        fag: z.array(z.string()).min(1).optional(),
+        kvalitetssikret: z.boolean().default(false),
+    }),
+});
+
 // Begrepslisten (B13, B13b, B14d). Godkjenningen ligger her, kommentarene bare lokalt.
 const begreper = defineCollection({
     loader: file('src/data/begreper.yaml'),
@@ -76,4 +91,4 @@ const begreper = defineCollection({
     }),
 });
 
-export const collections = { fag, emner, bokkobling, underemner, begreper };
+export const collections = { fag, emner, bokkobling, underemner, oppgaver, begreper };

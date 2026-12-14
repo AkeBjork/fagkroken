@@ -27,6 +27,11 @@ jobs:
               with:
                   node-version: 22
                   cache: npm
+            # Løsningsforslagene kjøres i testene (B100). Samme Python-versjon som elevene bruker.
+            - name: Sett opp Python
+              uses: actions/setup-python@v5
+              with:
+                  python-version: '3.13'
             - name: Installer
               run: npm ci
             - name: Installer nettleser for testene

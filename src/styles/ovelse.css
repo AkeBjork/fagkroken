@@ -474,3 +474,174 @@
 .quiz-handling .knapp[hidden] {
     display: none;
 }
+
+/* ---------- Øvingsoppgaver (B85, B97-B99) ---------- */
+
+.oppgaver {
+    margin-top: var(--rom-8);
+}
+
+.oppgave {
+    margin-top: var(--rom-6);
+    padding-top: var(--rom-5);
+    border-top: var(--strek-bredde) solid var(--rute);
+    max-width: 48rem;
+}
+
+.oppgave-topp {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--rom-2) var(--rom-4);
+}
+
+.oppgave-topp h3 {
+    margin: 0;
+}
+
+/* Nivå: tekst og ruter som fylles (1, 2 eller 3). Formen og teksten bærer informasjonen, ikke fargen. */
+.niva {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rom-2);
+    font-size: var(--str-liten);
+    font-weight: var(--tykkelse-halvfet);
+    color: var(--blekk-dempet);
+    white-space: nowrap;
+}
+
+.niva-ruter {
+    display: inline-flex;
+    gap: 3px;
+}
+
+.niva-rute {
+    width: 0.625rem;
+    height: 0.625rem;
+    border: var(--strek-tykk) solid var(--penn);
+    border-radius: var(--hjorne-rute);
+}
+
+.niva-rute.fylt {
+    background: var(--penn);
+}
+
+.utkast-liten {
+    margin-top: var(--rom-3);
+    padding: var(--rom-1) var(--rom-3);
+    font-size: var(--str-liten);
+}
+
+.oppgave-tekst > :first-child {
+    margin-top: var(--rom-3);
+}
+
+.oppgave-mer {
+    margin-top: var(--rom-4);
+}
+
+.oppgave-mer + .oppgave-mer {
+    margin-top: var(--rom-3);
+}
+
+/* Knappen er selve <summary>, så den virker med tastatur og uten JavaScript. */
+.oppgave-mer > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rom-2);
+    min-height: var(--trykkflate);
+    padding: 0 var(--rom-4);
+    font-size: var(--str-litt-liten);
+    font-weight: var(--tykkelse-halvfet);
+    color: var(--penn);
+    background: var(--ark);
+    border: var(--strek-tykk) solid var(--penn);
+    border-radius: var(--hjorne);
+    cursor: pointer;
+    list-style: none;
+    transition: background-color var(--tid-kort) var(--kurve-ut);
+}
+
+.oppgave-mer > summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Pil som peker ned når delen er lukket, og opp når den er åpen. */
+.oppgave-mer > summary::before {
+    content: '';
+    width: 0.5em;
+    height: 0.5em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-0.15em) rotate(45deg);
+}
+
+.oppgave-mer[open] > summary::before {
+    transform: translateY(0.1em) rotate(-135deg);
+}
+
+.oppgave-mer > summary:hover {
+    background: var(--penn-svak);
+}
+
+.oppgave-mer > summary:focus-visible {
+    outline: var(--fokus-bredde) solid var(--penn);
+    outline-offset: 2px;
+}
+
+.oppgave-mer .skjul,
+.oppgave-mer[open] .vis {
+    display: none;
+}
+
+.oppgave-mer[open] .skjul {
+    display: inline;
+}
+
+.oppgave-hint,
+.oppgave-losning {
+    margin-top: var(--rom-3);
+    padding: var(--rom-3) var(--rom-4);
+    background: var(--flate);
+    border-radius: var(--hjorne-stor);
+}
+
+.oppgave-hint > p:first-of-type {
+    display: inline;
+}
+
+.oppgave-hint > strong {
+    margin-right: var(--rom-1);
+}
+
+.oppgave-losning > .hjelpetekst {
+    margin-top: 0;
+}
+
+.oppgave-losning-del + .oppgave-losning-del {
+    margin-top: var(--rom-5);
+    padding-top: var(--rom-4);
+    border-top: var(--strek-bredde) solid var(--strek);
+}
+
+.oppgave-losning-del > h4 {
+    margin-top: var(--rom-4);
+}
+
+.oppgave-losning-del + .oppgave-losning-del > h4 {
+    margin-top: 0;
+}
+
+/* Liste over oppgavene på emnesiden. */
+.oppgaveliste li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--rom-1) var(--rom-3);
+}
+
+.hjelpetekst-inline {
+    font-size: var(--str-liten);
+    color: var(--blekk-dempet);
+}

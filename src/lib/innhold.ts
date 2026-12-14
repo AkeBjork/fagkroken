@@ -14,13 +14,14 @@ export async function hentInnhold() {
     const bokkobling = await getCollection('bokkobling');
     const tekster = await getCollection('underemner');
     const begreper = await getCollection('begreper');
+    const oppgaver = (await getCollection('oppgaver')).sort((a, b) => a.data.rekkefolge - b.data.rekkefolge);
 
     if (!sjekket) {
-        sjekkSammenheng(fag, emner, bokkobling, tekster, begreper);
+        sjekkSammenheng(fag, emner, bokkobling, tekster, begreper, oppgaver);
         sjekket = true;
     }
 
-    return { fag, emner, bokkobling, tekster, begreper };
+    return { fag, emner, bokkobling, tekster, begreper, oppgaver };
 }
 
 function sjekkSammenheng(
@@ -29,6 +30,7 @@ function sjekkSammenheng(
     bokkobling: CollectionEntry<'bokkobling'>[],
     tekster: CollectionEntry<'underemner'>[],
     begreper: CollectionEntry<'begreper'>[],
+    oppgaver: CollectionEntry<'oppgaver'>[],
 ) {
     const feil: string[] = [];
     const fagId = new Set(fag.map((f) => f.id));
@@ -86,6 +88,20 @@ function sjekkSammenheng(
         }
     }
 
+    for (const oppgave of oppgaver) {
+        const deler = oppgave.id.split('/');
+        const emne = emner.find((x) => x.id === deler[0]);
+        if (deler.length !== 3 || !emne || !emne.data.underemner.some((x) => x.id === deler[1])) {
+            feil.push(`Oppgaven «${oppgave.id}.md» må ligge i src/content/oppgaver/<emne>/<underemne>/, og underemnet må finnes.`);
+        } else if (!tekster.some((x) => x.id === `${deler[0]}/${deler[1]}`)) {
+            feil.push(`Oppgaven «${oppgave.id}.md» hører til et underemne som ikke har tekst ennå.`);
+        }
+        for (const f of oppgave.data.fag ?? []) {
+            if (!emne?.data.fag.includes(f)) feil.push(`Oppgaven «${oppgave.id}.md» har faget «${f}», men emnet har det ikke.`);
+        }
+        if (!/^## Løsning/m.test(oppgave.body ?? '')) feil.push(`Oppgaven «${oppgave.id}.md» mangler «## Løsning».`);
+    }
+
     if (feil.length > 0) {
         throw new Error(`Innholdet henger ikke sammen:\n- ${feil.join('\n- ')}`);
     }
@@ -137,7 +153,7 @@ export function merkFag(html: string, fag: Fag[]): string {
         const ider = fagForSprak(sprak);
         if (ider.length === 0) continue;
         html = html.replace(
-            new RegExp(`<(h[2-4])([^>]*)>${tekst}</h[2-4]>`, 'g'),
+            new RegExp(`<(h[2-5])([^>]*)>${tekst}</h[2-5]>`, 'g'),
             (_alt, tagg: string, attr: string) => `<${tagg}${attr} data-fag="${fagAttributt(ider)}">${tekst}</${tagg}>`,
         );
     }
