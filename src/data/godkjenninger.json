@@ -3,6 +3,10 @@
         "innhold": "eksempel:\n  js: |\n    let number = 7;\n    console.log(number > 5);\n  python: |\n    number = 7\n    print(number > 5)\nutskrift:\n  js: \"true\"\n  python: \"True\"",
         "dato": "2026-12-14"
     },
+    "begrep-eksempel/kodeblokk": {
+        "innhold": "eksempel:\n  js: |\n    let number = 7;\n    if (number > 5) {\n        console.log(\"Stort tall\");\n        console.log(\"Begge linjene er i kodeblokken\");\n    }\n  python: |\n    number = 7\n    if number > 5:\n        print(\"Stort tall\")\n        print(\"Begge linjene er i kodeblokken\")\nutskrift: |-\n  Stort tall\n  Begge linjene er i kodeblokken",
+        "dato": "2026-12-14"
+    },
     "begrep-eksempel/lokke": {
         "innhold": "eksempel:\n  js: |\n    for (let number = 1; number <= 3; number++) {\n        console.log(number);\n    }\n  python: |\n    for number in range(1, 4):\n        print(number)\nutskrift: |-\n  1\n  2\n  3",
         "dato": "2026-12-14"
@@ -27,12 +31,16 @@
         "innhold": "begrep: iterasjon\nengelsk: iteration\ndefinisjon: Én runde i en løkke. En løkke som gjentar koden fem ganger, har fem iterasjoner.\nkilde:\n  type: laereren",
         "dato": "2026-12-14"
     },
+    "begrep/kodeblokk": {
+        "innhold": "begrep: kodeblokk\nengelsk: code block\ndefinisjon: Flere kodelinjer som hører sammen og kjøres sammen, for eksempel det som står inne i en løkke, en if-setning eller en funksjon.\niSprak:\n  js: I JavaScript står kodeblokken mellom { og }.\n  python: I Python er kodeblokken linjene som er rykket inn under en linje som slutter med kolon.\nkilde:\n  type: laereren",
+        "dato": "2026-12-14"
+    },
     "begrep/lokke": {
         "innhold": "begrep: løkke\nengelsk: loop\ndefinisjon: Kode som gjentas, enten et bestemt antall ganger (for-løkker) eller så lenge en betingelse er sann (while-løkke).\nkilde:\n  type: laereren",
         "dato": "2026-12-14"
     },
     "begrep/lokkekropp": {
-        "innhold": "begrep: løkkekropp\nengelsk: loop body\ndefinisjon: Koden inne i løkka, den som gjentas i hver runde. Løkkekroppen er en kodeblokk, altså kode som hører sammen.\nkilde:\n  type: laereren",
+        "innhold": "begrep: løkkekropp\nengelsk: loop body\ndefinisjon: Koden inne i løkka, den som gjentas i hver runde. Løkkekroppen er en kodeblokk, altså kode som hører sammen.\niSprak:\n  js: I JavaScript står kodeblokken mellom { og }.\n  python: I Python er kodeblokken rykket inn under linja med for eller while.\nkilde:\n  type: laereren",
         "dato": "2026-12-14"
     },
     "begrep/lokkevariabel": {
