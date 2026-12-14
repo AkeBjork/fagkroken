@@ -7,12 +7,52 @@
         "innhold": "eksempel:\n  js: |\n    for (let number = 1; number <= 3; number++) {\n        console.log(number);\n    }\n  python: |\n    for number in range(1, 4):\n        print(number)\nutskrift: |-\n  1\n  2\n  3",
         "dato": "2026-12-14"
     },
+    "begrep-eksempel/lokkevariabel": {
+        "innhold": "eksempel:\n  js: |\n    for (let number = 1; number <= 3; number++) {\n        console.log(`Runde ${number}`);\n    }\n  python: |\n    for number in range(1, 4):\n        print(f\"Runde {number}\")\nutskrift: |-\n  Runde 1\n  Runde 2\n  Runde 3",
+        "dato": "2026-12-14"
+    },
+    "begrep-eksempel/nostet-lokke": {
+        "innhold": "eksempel:\n  js: |\n    for (let row = 1; row <= 2; row++) {\n        for (let column = 1; column <= 3; column++) {\n            console.log(`Rad ${row}, kolonne ${column}`);\n        }\n    }\n  python: |\n    for row in range(1, 3):\n        for column in range(1, 4):\n            print(f\"Rad {row}, kolonne {column}\")\nutskrift: |-\n  Rad 1, kolonne 1\n  Rad 1, kolonne 2\n  Rad 1, kolonne 3\n  Rad 2, kolonne 1\n  Rad 2, kolonne 2\n  Rad 2, kolonne 3",
+        "dato": "2026-12-14"
+    },
+    "begrep-eksempel/steg": {
+        "innhold": "eksempel:\n  js: |\n    for (let number = 0; number < 10; number += 3) {\n        console.log(number);\n    }\n  python: |\n    for number in range(0, 10, 3):\n        print(number)\nutskrift: |-\n  0\n  3\n  6\n  9",
+        "dato": "2026-12-14"
+    },
     "begrep/betingelse": {
-        "innhold": "begrep: betingelse\ndefinisjon: Et uttrykk som er enten sant eller usant, og som avgjør hva programmet gjør videre.\nkilde:\n  type: dokumentasjon\n  tekst: Python-dokumentasjonen\n  lenke: https://docs.python.org/3/tutorial/controlflow.html",
+        "innhold": "begrep: betingelse\nengelsk: condition\ndefinisjon: Et uttrykk som er enten sant eller usant, og som avgjør hva programmet gjør videre.\nkilde:\n  type: dokumentasjon\n  tekst: Python-dokumentasjonen\n  lenke: https://docs.python.org/3/tutorial/controlflow.html",
+        "dato": "2026-12-14"
+    },
+    "begrep/iterasjon": {
+        "innhold": "begrep: iterasjon\nengelsk: iteration\ndefinisjon: Én runde i en løkke. En løkke som gjentar koden fem ganger, har fem iterasjoner.\nkilde:\n  type: laereren",
         "dato": "2026-12-14"
     },
     "begrep/lokke": {
-        "innhold": "begrep: løkke\ndefinisjon: Kode som gjentas, enten et bestemt antall ganger (for-løkker) eller så lenge en betingelse er sann (while-løkke).\nkilde:\n  type: laereren",
+        "innhold": "begrep: løkke\nengelsk: loop\ndefinisjon: Kode som gjentas, enten et bestemt antall ganger (for-løkker) eller så lenge en betingelse er sann (while-løkke).\nkilde:\n  type: laereren",
+        "dato": "2026-12-14"
+    },
+    "begrep/lokkekropp": {
+        "innhold": "begrep: løkkekropp\nengelsk: loop body\ndefinisjon: Koden inne i løkka, den som gjentas i hver runde. I JavaScript står den mellom { og }, i Python er den rykket inn under linja med for eller while.\nkilde:\n  type: laereren",
+        "dato": "2026-12-14"
+    },
+    "begrep/lokkevariabel": {
+        "innhold": "begrep: løkkevariabel\ndefinisjon: Variabelen som får en ny verdi i hver runde av en for-løkke. Den brukes ofte til å telle rundene.\nkilde:\n  type: laereren",
+        "dato": "2026-12-14"
+    },
+    "begrep/nostet-lokke": {
+        "innhold": "begrep: nøstet løkke\nengelsk: nested loop\ndefinisjon: En løkke inne i en annen løkke. Den indre løkka kjører helt ferdig for hver runde i den ytre.\nkilde:\n  type: laereren",
+        "dato": "2026-12-14"
+    },
+    "begrep/steg": {
+        "innhold": "begrep: steg\nengelsk: step\ndefinisjon: Hvor mye løkkevariabelen endres med i hver runde. Er ikke noe annet bestemt, er steget 1.\nkilde:\n  type: laereren",
+        "dato": "2026-12-14"
+    },
+    "begrep/teller": {
+        "innhold": "begrep: teller\nengelsk: counter\ndefinisjon: En variabel som holder styr på hvor mange ganger noe har skjedd. Den starter ofte på 0 og økes med 1 hver gang.\nkilde:\n  type: laereren",
+        "dato": "2026-12-14"
+    },
+    "begrep/uendelig-lokke": {
+        "innhold": "begrep: uendelig løkke\nengelsk: infinite loop\ndefinisjon: En løkke der betingelsen aldri blir usann, så løkka stopper aldri, og programmet henger. Skjer ofte når variabelen i betingelsen ikke endres inne i løkka.\nkilde:\n  type: laereren",
         "dato": "2026-12-14"
     },
     "begrep/variabel": {
@@ -67,6 +107,10 @@
         "innhold": "en: balance\nnb: saldo",
         "dato": "2026-12-14"
     },
+    "ordbok/column": {
+        "innhold": "en: column\nnb: kolonne",
+        "dato": "2026-12-14"
+    },
     "ordbok/goal": {
         "innhold": "en: goal\nnb: mal",
         "dato": "2026-12-14"
@@ -89,6 +133,10 @@
     },
     "ordbok/number": {
         "innhold": "en: number\nnb: tall",
+        "dato": "2026-12-14"
+    },
+    "ordbok/row": {
+        "innhold": "en: row\nnb: rad",
         "dato": "2026-12-14"
     },
     "ordbok/rowCount": {
