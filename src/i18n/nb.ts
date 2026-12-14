@@ -123,7 +123,7 @@ export const nb = {
             mellomrom: 'Merk: sjekk mellomrommene. I utskrift teller hvert mellomrom.',
         },
         retting: 'Retting av svar du skriver selv',
-        rettingTilgivende: 'Tilgivende',
+        rettingTilgivende: 'Romslig',
         rettingTilgivendeHjelp: 'ser bort fra ekstra mellomrom, store og små bokstaver og anførselstegn',
         rettingNoyaktig: 'Nøyaktig som datamaskinen',
         rettingNoyaktigHjelp: 'alle tegn må være like, som på en prøve der alle tegn teller',

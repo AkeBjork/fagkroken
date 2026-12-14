@@ -56,6 +56,7 @@
     --tykkelse-tekst: 400;
     --tykkelse-halvfet: 600;
     --tykkelse-fet: 700;
+    --tykkelse-kode: 500; /* kodeskriftene er tynne, og 500 gir bedre kontrast (lærer 2026-12-14) */
     --lesebredde: 66ch;
 
     /* Avstander */

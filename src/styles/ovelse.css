@@ -397,6 +397,7 @@
     padding: var(--rom-2) var(--rom-3);
     font: inherit;
     font-family: var(--skrift-kode);
+    font-weight: var(--tykkelse-kode);
     font-size: var(--str-kode);
     font-variant-ligatures: none;
     color: var(--blekk);
@@ -792,6 +793,7 @@
 .ordboble-utskrift {
     padding: var(--rom-2) var(--rom-3);
     font-family: var(--skrift-kode);
+    font-weight: var(--tykkelse-kode);
     font-size: var(--str-kode-liten);
     background: var(--flate);
     border-radius: var(--hjorne);

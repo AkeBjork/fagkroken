@@ -115,3 +115,10 @@ textarea {
     font-size: 0.9rem;
 }
 
+
+/* Viser om kommentaren er lagret (autolagring). Står med tekst, ikke bare farge. */
+.kommentar-status {
+    margin-left: 0.5rem;
+    font-size: 0.9rem;
+    color: #535c6a;
+}

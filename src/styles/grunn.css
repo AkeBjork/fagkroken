@@ -109,10 +109,14 @@ strong {
 
 :not(pre) > code {
     font-family: var(--skrift-kode);
+    font-weight: var(--tykkelse-kode);
     font-size: 0.9em;
     background: var(--flate);
     border-radius: var(--hjorne);
     padding: 0.1em 0.35em;
+    /* Ingen ligaturer, som i kodeblokkene: <= skal se ut som <=, ikke ≤. */
+    font-variant-ligatures: none;
+    font-feature-settings: 'liga' 0, 'calt' 0;
 }
 
 .skjult-for-oyet {
@@ -748,4 +752,29 @@ main:focus {
         padding-top: 0;
         border-top: 0;
     }
+}
+
+/* Tabeller i teksten (for eksempel delene i en for-løkke). Tynne streker, ingen farger som bærer informasjon. */
+main table {
+    border-collapse: collapse;
+    margin-block: var(--rom-4) var(--rom-5);
+    font-size: var(--str-litt-liten);
+    line-height: var(--linjehoyde-middels);
+}
+
+main th,
+main td {
+    padding: var(--rom-2) var(--rom-3);
+    border-bottom: var(--strek-bredde) solid var(--strek);
+    text-align: left;
+    vertical-align: top;
+}
+
+main th {
+    font-weight: var(--tykkelse-halvfet);
+    border-bottom-color: var(--strek-tydelig);
+}
+
+main td:first-child {
+    white-space: nowrap;
 }

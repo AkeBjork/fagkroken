@@ -18,3 +18,6 @@
 - {id: timesDoubled, en: [times, doubled], nb: [antall, doblinger]}
 - {id: row, en: [row], nb: [rad]}
 - {id: column, en: [column], nb: [kolonne]}
+- {id: firstNumber, en: [first, number], nb: [forste, tall]}
+- {id: lastNumber, en: [last, number], nb: [siste, tall]}
+- {id: calculation, en: [calculation], nb: [regnestykke]}

@@ -20,8 +20,9 @@ test('kodevelgeren bytter navn i koden og i teksten, og husker valget', async ({
     await expect(page.locator('main p code').filter({ hasText: 'totalt_belop' })).toHaveCount(1);
     await expect(page.locator('.kodestil').nth(1)).toContainText('Norske navn · snake_case', { useInnerText: true });
 
+    // Valget huskes på neste side. Koden i quizen brukes, fordi forklaringen ikke har navn som byttes.
     await page.goto('emner/lokker/for-lokker/');
-    await expect(page.locator('pre').first()).toContainText('let tall = 1;', { useInnerText: true });
+    await expect(page.locator('.quiz-boks pre').first()).toContainText('let totalt_belop = 0;', { useInnerText: true });
 });
 
 test('kopier tar med valgt variant uten linjenummer', async ({ page, context, browserName }) => {

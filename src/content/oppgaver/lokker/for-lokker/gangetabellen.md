@@ -1,42 +1,76 @@
 ---
-tittel: Gangetabellen
-niva: grunnleggende
-rekkefolge: 1
+tittel: Gangetabellen fram og tilbake
+niva: middels
+rekkefolge: 2
 ---
 
-Lag et program som skriver ut 7-gangen, fra 7 x 1 til 7 x 10. Lagre tallet 7 i en variabel, og bruk en `for`-løkke.
+Lag et program som skriver ut gangetabellen for et tall.
 
-Utskriften skal se slik ut (de første linjene):
+a) Lagre tallet i variabelen `multiplier` og hvor langt tabellen skal gå i variabelen `limit`. Prøv med 7 og 5.
+
+b) Skriv ut tabellen fra 1 til `limit`.
+
+c) Skriv ut tabellen baklengs etterpå, fra `limit` ned til 1.
+
+Bytt verdiene i variablene og sjekk at programmet fortsatt virker.
+
+Utskriften skal se slik ut med 7 og 5:
 
 ```text
 7 x 1 = 7
 7 x 2 = 14
 7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35
+7 x 5 = 35
+7 x 4 = 28
+7 x 3 = 21
+7 x 2 = 14
+7 x 1 = 7
 ```
 
 ## Hint
 
-Løkka skal gå fra 1 til 10. Regn ut svaret inne i utskriften, for eksempel `multiplier * number`.
+Bruk variablene i løkka i stedet for tallene 7 og 5. Svaret regnes ut i utskriften: `multiplier * i`.
 
-## Løsning
+### JavaScript
+
+Den andre løkka starter på `limit` og bruker `i--`.
+
+### Python
+
+Den andre løkka kan bruke `range(limit, 0, -1)`.
+
+## Løsning 1
 
 ### JavaScript
 
 ```js
-// Skriver ut 7-gangen
+// Gangetabellen fram og tilbake
 let multiplier = 7;
-for (let number = 1; number <= 10; number++) {
-    console.log(`${multiplier} x ${number} = ${multiplier * number}`);
+let limit = 5;
+
+for (let i = 1; i <= limit; i++) {
+    console.log(`${multiplier} x ${i} = ${multiplier * i}`);
+}
+
+for (let i = limit; i >= 1; i--) {
+    console.log(`${multiplier} x ${i} = ${multiplier * i}`);
 }
 ```
 
 ### Python
 
 ```python
-# Skriver ut 7-gangen
+# Gangetabellen fram og tilbake
 multiplier = 7
-for number in range(1, 11):
-    print(f"{multiplier} x {number} = {multiplier * number}")
+limit = 5
+
+for i in range(1, limit + 1):
+    print(f"{multiplier} x {i} = {multiplier * i}")
+
+for i in range(limit, 0, -1):
+    print(f"{multiplier} x {i} = {multiplier * i}")
 ```
 
 ### Utskrift
@@ -47,11 +81,9 @@ for number in range(1, 11):
 7 x 3 = 21
 7 x 4 = 28
 7 x 5 = 35
-7 x 6 = 42
-7 x 7 = 49
-7 x 8 = 56
-7 x 9 = 63
-7 x 10 = 70
+7 x 5 = 35
+7 x 4 = 28
+7 x 3 = 21
+7 x 2 = 14
+7 x 1 = 7
 ```
-
-Med en variabel for 7 kan du lage en annen gangetabell ved å endre én linje.

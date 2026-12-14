@@ -6,6 +6,7 @@ pre.astro-code {
     padding: var(--rom-4) var(--rom-4) var(--rom-4) var(--rom-3);
     overflow-x: auto;
     font-family: var(--skrift-kode);
+    font-weight: var(--tykkelse-kode);
     font-size: var(--str-kode);
     line-height: var(--linjehoyde-kode);
     /* Ingen ligaturer: <= skal se ut som <=, ikke ≤, så eleven skriver riktige tegn. */

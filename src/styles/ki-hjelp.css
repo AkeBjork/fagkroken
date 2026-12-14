@@ -129,6 +129,7 @@
     width: 100%;
     padding: var(--rom-3);
     font-family: var(--skrift-kode);
+    font-weight: var(--tykkelse-kode);
     font-size: var(--str-kode);
     font-variant-ligatures: none;
     line-height: var(--linjehoyde-kode);

@@ -45,23 +45,108 @@ quiz:
       forklaring: '`range(5)` gir 0, 1, 2, 3 og 4. Tallet 5 er ikke med.'
 ---
 
-*Plassholdertekst for å teste strukturen. Den byttes ut i iterasjon 5.*
+En `for`-løkke gjentar kode et bestemt antall ganger. Den passer når du vet hvor mange ganger koden skal kjøre, for eksempel «skriv ut tallene fra 1 til 10». Én runde i løkka kalles en iterasjon.
 
-En `for`-løkke gjentar kode et bestemt antall ganger.
+## Slik ser en for-løkke ut
 
-## JavaScript
+### JavaScript
+
+Parentesen etter `for` har tre deler, skilt med semikolon.
 
 ```js
 // Skriver ut tallene fra 1 til 5
-for (let number = 1; number <= 5; number++) {
-    console.log(`Tall: ${number}`);
+for (let i = 1; i <= 5; i++) {
+    console.log(i);
 }
 ```
 
-## Python
+| Del | Betyr |
+|---|---|
+| `let i = 1` | Start: telleren begynner på 1. |
+| `i <= 5` | Test: løkka kjører så lenge dette er `true`. |
+| `i++` | Endring: telleren øker med 1 etter hver runde. |
+
+Skriv alltid `let` foran telleren. Uten `let` finnes variabelen også etter løkka, og det kan gi feil senere i programmet.
+
+### Python
+
+`range` lager tallene som løkka går gjennom.
 
 ```python
 # Skriver ut tallene fra 1 til 5
-for number in range(1, 6):
-    print(f"Tall: {number}")
+for i in range(1, 6):
+    print(i)
 ```
+
+`range(1, 6)` gir tallene 1, 2, 3, 4 og 5. Det første tallet er med, men løkka stopper før det siste. Med bare ett tall starter `range` på 0: `range(5)` gir 0, 1, 2, 3 og 4.
+
+### Utskrift
+
+```text
+1
+2
+3
+4
+5
+```
+
+## Telle med andre steg
+
+Løkka kan telle med for eksempel 2 om gangen, eller telle nedover.
+
+### JavaScript
+
+Endringen bestemmer steget. `i += 2` teller med 2, og `i--` teller nedover med 1.
+
+```js
+// Partallene fra 2 til 10
+for (let i = 2; i <= 10; i += 2) {
+    console.log(i);
+}
+
+// Nedtelling fra 3 til 1
+for (let i = 3; i >= 1; i--) {
+    console.log(i);
+}
+```
+
+### Python
+
+`range` kan ha tre tall: start, slutt og steg. Et negativt steg teller nedover. Sluttallet er fortsatt ikke med.
+
+```python
+# Partallene fra 2 til 10
+for i in range(2, 11, 2):
+    print(i)
+
+# Nedtelling fra 3 til 1
+for i in range(3, 0, -1):
+    print(i)
+```
+
+### Utskrift
+
+```text
+2
+4
+6
+8
+10
+3
+2
+1
+```
+
+## Vanlig feil: én runde for mye eller for lite
+
+### JavaScript
+
+`i < 5` og `i <= 5` gir ulikt antall runder. Starter telleren på 0, gir `i < 5` fem runder: 0, 1, 2, 3 og 4. Starter den på 1, trenger du `i <= 5` for å få fem runder.
+
+### Python
+
+Sluttallet i `range` er ikke med. Skal 10 være med, skriver du `range(1, 11)`.
+
+## Navnet på telleren
+
+`i` er et vanlig navn på telleren. Er det en løkke inni en annen løkke, heter den neste telleren ofte `j`. Korte navn er greit for en teller som bare brukes i løkka. Ellers skal navnet si hva variabelen inneholder.

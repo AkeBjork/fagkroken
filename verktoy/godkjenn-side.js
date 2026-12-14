@@ -34,6 +34,12 @@ function lag(tagg, tekst, klasse) {
     return el;
 }
 
+// Kommentarer som er skrevet, men ikke lagret ennå. Nettleseren advarer hvis siden lukkes da.
+const ulagrede = new Set();
+window.addEventListener('beforeunload', (hendelse) => {
+    if (ulagrede.size > 0) hendelse.preventDefault();
+});
+
 async function lagre(nokkel, endring) {
     const svar = await fetch('/lagre', {
         method: 'POST',
@@ -117,8 +123,33 @@ function kort(ting) {
     tekstfelt.value = ting.kommentar;
     const lagreKnapp = lag('button', 'Lagre kommentar');
     lagreKnapp.type = 'button';
-    lagreKnapp.addEventListener('click', () => lagre(ting.nokkel, { kommentar: tekstfelt.value }));
-    artikkel.append(etikett, tekstfelt, lagreKnapp);
+    const kommentarStatus = lag('span', '', 'kommentar-status');
+
+    // Autolagring: et sekund etter at læreren slutter å skrive, og når feltet forlates.
+    // Knappen blir stående, så det alltid går an å lagre med en gang.
+    let lagret = ting.kommentar;
+    let tidtaker;
+    const lagreKommentar = async () => {
+        clearTimeout(tidtaker);
+        const tekst = tekstfelt.value;
+        if (tekst === lagret) return;
+        if (await lagre(ting.nokkel, { kommentar: tekst })) {
+            lagret = tekst;
+            ulagrede.delete(ting.nokkel);
+            kommentarStatus.textContent = 'Kommentaren er lagret';
+        } else {
+            kommentarStatus.textContent = 'Kunne ikke lagre kommentaren';
+        }
+    };
+    tekstfelt.addEventListener('input', () => {
+        ulagrede.add(ting.nokkel);
+        kommentarStatus.textContent = 'Ikke lagret ennå';
+        clearTimeout(tidtaker);
+        tidtaker = setTimeout(lagreKommentar, 1000);
+    });
+    tekstfelt.addEventListener('blur', lagreKommentar);
+    lagreKnapp.addEventListener('click', lagreKommentar);
+    artikkel.append(etikett, tekstfelt, lagreKnapp, kommentarStatus);
     return artikkel;
 }
 

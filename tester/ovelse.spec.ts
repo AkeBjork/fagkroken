@@ -126,7 +126,7 @@ test('øvingsoppgavene står etter teksten og før quizen, med nivå som tekst (
     await expect(oppgaver.getByRole('heading', { name: 'Øvingsoppgaver' })).toBeVisible();
     await expect(oppgaver.locator('article.oppgave')).toHaveCount(3);
     await expect(oppgaver.locator('article.oppgave').first()).toContainText('Grunnleggende');
-    await expect(page.locator('#oppgave-trekant')).toContainText('Utfordring');
+    await expect(page.locator('#oppgave-summen-fra-start-til-slutt')).toContainText('Utfordring');
     // Rekkefølge: oppgavene kommer før quizen.
     const rekkefolge = await page.evaluate(() => {
         const o = document.querySelector('section.oppgaver')!;
@@ -138,7 +138,7 @@ test('øvingsoppgavene står etter teksten og før quizen, med nivå som tekst (
 
 test('hint og løsningsforslag er skjult til eleven åpner dem (B99)', async ({ page }) => {
     await page.goto(forSide);
-    const oppgave = page.locator('#oppgave-sum-av-partall');
+    const oppgave = page.locator('#oppgave-summen-fra-start-til-slutt');
     await expect(oppgave.locator('.oppgave-hint')).toBeHidden();
     await expect(oppgave.locator('.oppgave-losning')).toBeHidden();
     await oppgave.getByText('Vis hint').click();
@@ -182,12 +182,11 @@ test('et begrep i teksten kan trykkes på og viser forklaring og eksempel (B101)
 
 test('et kodeord i en oppgave kan trykkes på, og boksen lukkes med Lukk-knappen', async ({ page }) => {
     await page.goto(forSide);
-    const oppgave = page.locator('#oppgave-trekant');
-    await oppgave.getByText('Vis løsningsforslag').click();
-    await oppgave.getByRole('button', { name: /repeat\(3\)/ }).click();
+    const oppgave = page.locator('#oppgave-summen-fra-start-til-slutt');
+    await oppgave.getByText('Vis hint').click();
+    await oppgave.locator('.oppgave-hint').getByRole('button', { name: /\+=/ }).click();
     const boks = page.locator('.ordboble:popover-open');
-    await expect(boks).toContainText('Gjentar en tekst');
-    await expect(boks).toContainText('hahaha');
+    await expect(boks).toContainText('Legger til en verdi');
     await boks.getByRole('button', { name: 'Lukk' }).click();
     await expect(page.locator('.ordboble:popover-open')).toHaveCount(0);
 });
@@ -236,13 +235,14 @@ test('med «Hver gang» åpner også en senere forekomst den samme boksen', asyn
 test('hint og løsningsforslag følger fagvelgeren, men utskriften vises for begge språk', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('fagkroken-skjulte-fag', '["it2"]'));
     await page.goto(forSide);
-    const oppgave = page.locator('#oppgave-sum-av-partall');
+    const oppgave = page.locator('#oppgave-gangetabellen');
     await oppgave.getByText('Vis hint').click();
-    await expect(oppgave.locator('.oppgave-hint')).toContainText('number += 2');
-    await expect(oppgave.locator('.oppgave-hint')).not.toContainText('tredje tall', { useInnerText: true });
+    await expect(oppgave.locator('.oppgave-hint')).toContainText('i--');
+    await expect(oppgave.locator('.oppgave-hint')).not.toContainText('range(limit', { useInnerText: true });
     await oppgave.getByText('Vis løsningsforslag').click();
     const losning = oppgave.locator('.oppgave-losning');
-    await expect(losning.getByText('deling uten desimaler')).toBeHidden();
+    await expect(losning.locator('pre[data-language="python"]')).toBeHidden();
+    await expect(losning.locator('pre[data-language="js"]')).toBeVisible();
     await expect(losning.getByRole('heading', { name: 'Utskrift' }).first()).toBeVisible();
     await expect(losning.locator('pre[data-language="text"]').first()).toBeVisible();
 });

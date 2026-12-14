@@ -149,7 +149,8 @@ const deklarasjoner: Record<string, RegExp[]> = {
 deklarasjoner.javascript = deklarasjoner.js;
 deklarasjoner.py = deklarasjoner.python;
 
-const ignorer = new Set(['self', 'cls', '_']);
+// i, j og k er vanlige navn på tellere i løkker og er like på norsk og engelsk.
+const ignorer = new Set(['self', 'cls', '_', 'i', 'j', 'k']);
 
 export function manglendeNavn(kode: string, sprak: string, ordbok: Map<string, Varianter>): string[] {
     const monstre = deklarasjoner[sprak];
