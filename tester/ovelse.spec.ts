@@ -160,6 +160,38 @@ test('emnesiden lister oppgavene med lenke og nivå', async ({ page }) => {
     await expect(page).toHaveURL(/while-lokker\/#oppgave-spareplan$/);
 });
 
+test('et begrep i teksten kan trykkes på og viser forklaring og eksempel (B101)', async ({ page }) => {
+    await page.goto(forSide);
+    const forste = page.getByRole('button', { name: 'løkke', exact: true }).first();
+    await forste.click();
+    const boks = page.locator('.ordboble:popover-open');
+    await expect(boks).toBeVisible();
+    await expect(boks).toContainText('Kode som gjentas');
+    await expect(boks).toContainText('Ikke kvalitetssikret');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.ordboble:popover-open')).toHaveCount(0);
+    await expect(forste).toBeFocused();
+});
+
+test('et kodeord i en oppgave kan trykkes på, og boksen lukkes med Lukk-knappen', async ({ page }) => {
+    await page.goto(forSide);
+    const oppgave = page.locator('#oppgave-trekant');
+    await oppgave.getByText('Vis løsningsforslag').click();
+    await oppgave.getByRole('button', { name: /repeat\(3\)/ }).click();
+    const boks = page.locator('.ordboble:popover-open');
+    await expect(boks).toContainText('Gjentar en tekst');
+    await expect(boks).toContainText('hahaha');
+    await boks.getByRole('button', { name: 'Lukk' }).click();
+    await expect(page.locator('.ordboble:popover-open')).toHaveCount(0);
+});
+
+test('et ord blir knapp bare første gang i hver del (B102)', async ({ page }) => {
+    await page.goto(whileSide);
+    // I selve teksten (før oppgavene) er «løkke» knapp bare én gang.
+    const iTeksten = page.locator('.ordforklaring:not(.oppgaver *)', { hasText: /^løkk/i });
+    await expect(iTeksten).toHaveCount(1);
+});
+
 test('fanetittelen bruker vanlig bindestrek (B95)', async ({ page }) => {
     await page.goto(whileSide);
     await expect(page).toHaveTitle('while-løkker - Løkker - Fagkroken');
@@ -179,6 +211,11 @@ for (const tema of ['light', 'dark'] as const) {
         for (const del of await page.locator('details.oppgave-mer').all()) await del.evaluate((d) => ((d as HTMLDetailsElement).open = true));
         const resultat = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
         expect(resultat.violations).toEqual([]);
+
+        // Med en åpen boks for et begrep.
+        await page.getByRole('button', { name: 'løkke', exact: true }).first().click();
+        const medBoks = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+        expect(medBoks.violations).toEqual([]);
 
         await page.goto(emneSide);
         await page.locator('.flippkort-kort').click();

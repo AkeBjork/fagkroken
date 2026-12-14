@@ -72,6 +72,24 @@ const oppgaver = defineCollection({
     }),
 });
 
+// Kort eksempel som vises når et ord trykkes på (B101). Utskriften kan være lik eller ulik i språkene.
+const eksempel = z.object({ js: z.string().optional(), python: z.string().optional() });
+const utskrift = z.union([z.string(), z.object({ js: z.string().optional(), python: z.string().optional() })]);
+
+// Kodeord som kan trykkes på (B101-B103): src/data/kodeord.yaml
+const kodeord = defineCollection({
+    loader: file('src/data/kodeord.yaml'),
+    schema: z.object({
+        ord: z.string(),
+        sok: z.array(z.string().min(1)).min(1),
+        sprak: z.array(z.enum(['js', 'python'])).min(1),
+        forklaring: z.string(),
+        eksempel: eksempel,
+        utskrift: utskrift.optional(),
+        godkjent: z.boolean().default(false),
+    }),
+});
+
 // Begrepslisten (B13, B13b, B14d). Godkjenningen ligger her, kommentarene bare lokalt.
 const begreper = defineCollection({
     loader: file('src/data/begreper.yaml'),
@@ -88,7 +106,10 @@ const begreper = defineCollection({
         // Lenke til en bredere forklaring, skrevet som emne/underemne.
         lesMer: z.string().regex(/^[a-z0-9-]+\/[a-z0-9-]+$/).optional(),
         godkjent: z.boolean().default(false),
+        eksempel: eksempel.optional(),
+        utskrift: utskrift.optional(),
+        eksempelGodkjent: z.boolean().default(false),
     }),
 });
 
-export const collections = { fag, emner, bokkobling, underemner, oppgaver, begreper };
+export const collections = { fag, emner, bokkobling, underemner, oppgaver, begreper, kodeord };

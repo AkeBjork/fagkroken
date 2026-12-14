@@ -1,0 +1,67 @@
+# Kodeord som kan trykkes på og gir en kort forklaring med eksempel (B101, B102).
+# sok: tekst som finnes i `kode` i teksten når ordet brukes, for eksempel «.repeat(».
+# sprak: js, python eller begge. Eksemplene kjøres i testene, og utskriften må stemme (som B100).
+# godkjent settes av læreren i verktøyet (npm run godkjenn). Ikke godkjent vises med merket «Ikke kvalitetssikret» (B103).
+
+- id: repeat
+  ord: repeat()
+  sok: ['.repeat(']
+  sprak: [js]
+  forklaring: Gjentar en tekst. Tallet i parentesen sier hvor mange ganger teksten foran punktumet skal gjentas.
+  eksempel:
+    js: |
+      console.log("ha".repeat(3));
+  utskrift: hahaha
+  godkjent: false
+
+- id: tekst-ganger-tall
+  ord: tekst * tall
+  sok: ['" * ']
+  sprak: [python]
+  forklaring: I Python kan en tekst ganges med et heltall. Da gjentas teksten så mange ganger.
+  eksempel:
+    python: |
+      print("ha" * 3)
+  utskrift: hahaha
+  godkjent: false
+
+- id: range
+  ord: range()
+  sok: ['range']
+  sprak: [python]
+  forklaring: Lager tallene en for-løkke går gjennom. Den starter på det første tallet og stopper før det siste. Et tredje tall sier hvor mye den skal telle med.
+  eksempel:
+    python: |
+      for number in range(2, 9, 3):
+          print(number)
+  utskrift: "2\n5\n8"
+  godkjent: false
+
+- id: pluss-lik
+  ord: +=
+  sok: ['+=']
+  sprak: [js, python]
+  forklaring: Legger til en verdi i variabelen. «number += 2» betyr det samme som «number = number + 2». Tilsvarende finnes -=, *= og /=.
+  eksempel:
+    js: |
+      let number = 5;
+      number += 2;
+      console.log(number);
+    python: |
+      number = 5
+      number += 2
+      print(number)
+  utskrift: '7'
+  godkjent: false
+
+- id: heltallsdivisjon
+  ord: //
+  sok: ['//']
+  sprak: [python]
+  forklaring: Deler og fjerner desimalene. Svaret blir et heltall.
+  eksempel:
+    python: |
+      print(20 // 2)
+      print(7 // 2)
+  utskrift: "10\n3"
+  godkjent: false

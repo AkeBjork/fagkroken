@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
+import { parse } from 'yaml';
 
 const rot = join(process.cwd(), 'src', 'content', 'oppgaver');
 
@@ -45,6 +46,23 @@ function kjoringer(md: string): Kjoring[] {
 }
 
 const python = process.platform === 'win32' ? 'python' : 'python3';
+
+/** Kjører kode i Node eller Python og gir utskriften. */
+function kjor(sprak: 'js' | 'python', kode: string): string {
+    const mappe = mkdtempSync(join(tmpdir(), 'fagkroken-'));
+    try {
+        const kodefil = join(mappe, `kode.${sprak === 'js' ? 'js' : 'py'}`);
+        writeFileSync(kodefil, kode);
+        return execFileSync(sprak === 'js' ? 'node' : python, sprak === 'js' ? [kodefil] : ['-I', kodefil], {
+            encoding: 'utf-8',
+            timeout: 10_000,
+            // Uten farger: Playwright setter FORCE_COLOR, og da farger Node tallene i utskriften.
+            env: { ...process.env, PYTHONIOENCODING: 'utf-8', FORCE_COLOR: '0', NO_COLOR: '1' },
+        });
+    } finally {
+        rmSync(mappe, { recursive: true, force: true });
+    }
+}
 const rydd = (t: string) => t.replace(/\r\n/g, '\n').replace(/\s+$/, '');
 
 for (const fil of alleFiler(rot)) {
@@ -54,23 +72,35 @@ for (const fil of alleFiler(rot)) {
         test.skip(test.info().project.name !== 'pc', 'Kjøres bare én gang');
         const liste = kjoringer(readFileSync(fil, 'utf-8'));
         expect(liste.length, 'Fant ingen kode under «## Løsning»').toBeGreaterThan(0);
-        const mappe = mkdtempSync(join(tmpdir(), 'fagkroken-'));
-        try {
-            liste.forEach((k, i) => {
-                const kodefil = join(mappe, `losning${i}.${k.sprak === 'js' ? 'js' : 'py'}`);
-                writeFileSync(kodefil, k.kode);
-                const resultat = execFileSync(k.sprak === 'js' ? 'node' : python, k.sprak === 'js' ? [kodefil] : ['-I', kodefil], {
-                    encoding: 'utf-8',
-                    timeout: 10_000,
-                    // Uten farger: Playwright setter FORCE_COLOR, og da farger Node tallene i utskriften.
-                    env: { ...process.env, PYTHONIOENCODING: 'utf-8', FORCE_COLOR: '0', NO_COLOR: '1' },
-                });
-                if (k.utskrift !== undefined) {
-                    expect(rydd(resultat), `Løsning ${i + 1} (${k.sprak})`).toBe(rydd(k.utskrift));
-                }
-            });
-        } finally {
-            rmSync(mappe, { recursive: true, force: true });
-        }
+        liste.forEach((k, i) => {
+            const resultat = kjor(k.sprak, k.kode);
+            if (k.utskrift !== undefined) {
+                expect(rydd(resultat), `Løsning ${i + 1} (${k.sprak})`).toBe(rydd(k.utskrift));
+            }
+        });
     });
+}
+
+// Eksemplene i boksene som åpnes når et ord trykkes på (B101), kjøres på samme måte.
+type Utskrift = string | { js?: string; python?: string };
+interface MedEksempel {
+    id: string;
+    eksempel?: { js?: string; python?: string };
+    utskrift?: Utskrift;
+}
+
+for (const fil of ['kodeord.yaml', 'begreper.yaml']) {
+    const liste: MedEksempel[] = parse(readFileSync(join(process.cwd(), 'src', 'data', fil), 'utf-8'));
+    for (const o of liste.filter((x) => x.eksempel)) {
+        test(`eksemplet på «${o.id}» i ${fil} kjører og gir utskriften som står der`, () => {
+            test.skip(test.info().project.name !== 'pc', 'Kjøres bare én gang');
+            for (const sprak of ['js', 'python'] as const) {
+                const kode = o.eksempel?.[sprak];
+                if (!kode) continue;
+                const forventet = typeof o.utskrift === 'string' ? o.utskrift : o.utskrift?.[sprak];
+                const resultat = kjor(sprak, kode);
+                if (forventet !== undefined) expect(rydd(resultat), `${o.id} (${sprak})`).toBe(rydd(forventet));
+            }
+        });
+    }
 }

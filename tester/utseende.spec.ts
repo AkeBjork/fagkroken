@@ -112,7 +112,7 @@ test('godkjente begreper for emnet og fra teksten står i margen', async ({ page
 
 test('innhold som ikke er kvalitetssikret, er merket med tekst', async ({ page }) => {
     await page.goto(underemne);
-    await expect(page.locator('.utkast')).toContainText('Ikke kvalitetssikret');
+    await expect(page.locator('.utkast').first()).toContainText('Ikke kvalitetssikret');
 });
 
 test('hopp til innholdet er første lenke og flytter fokus', async ({ page, browserName }) => {

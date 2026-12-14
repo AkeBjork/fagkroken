@@ -14,6 +14,7 @@ export async function hentInnhold() {
     const bokkobling = await getCollection('bokkobling');
     const tekster = await getCollection('underemner');
     const begreper = await getCollection('begreper');
+    const kodeord = await getCollection('kodeord');
     const oppgaver = (await getCollection('oppgaver')).sort((a, b) => a.data.rekkefolge - b.data.rekkefolge);
 
     if (!sjekket) {
@@ -21,7 +22,7 @@ export async function hentInnhold() {
         sjekket = true;
     }
 
-    return { fag, emner, bokkobling, tekster, begreper, oppgaver };
+    return { fag, emner, bokkobling, tekster, begreper, oppgaver, kodeord };
 }
 
 function sjekkSammenheng(

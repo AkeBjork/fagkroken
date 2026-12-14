@@ -139,6 +139,14 @@ export const nb = {
         iEmnet: 'Øvingsoppgaver i emnet',
     },
 
+    // Ord som kan trykkes på (B101).
+    ordforklaring: {
+        lukk: 'Lukk',
+        utskrift: 'Utskrift:',
+        lesMer: 'Les mer om begrepet',
+        trykkForForklaring: 'Trykk for å se forklaring og eksempel.',
+    },
+
     kvalitet: {
         ikkeKvalitetssikret: 'Ikke kvalitetssikret.',
         forklaring: 'Denne teksten er laget med KI og er ikke gjennomgått av læreren ennå.',

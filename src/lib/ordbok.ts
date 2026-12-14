@@ -177,3 +177,10 @@ export function tekstVarianter(tekst: string): Varianter {
     }
     return ut;
 }
+
+/** Bytter navn i kode som ikke har linjenummer (for eksempel eksemplene i ordforklaringene). */
+export function byttNavnIKode(html: string): string {
+    const ordbok = lesOrdbok();
+    const monster = navnemonster(ordbok);
+    return monster ? byttITekstbiter(html, ordbok, monster) : html;
+}

@@ -22,32 +22,45 @@ async function lagre(samling, id, endring) {
     return resultat.ok;
 }
 
-function kort(samling, oppforing, felter) {
-    const artikkel = lag('article', undefined, 'kort');
-    artikkel.dataset.godkjent = String(!!oppforing.godkjent);
-
+// Godkjent-merke og knapper for ett felt. Et kort er «ferdig» når alle feltene er godkjent.
+function godkjenning(artikkel, samling, oppforing, felt, overskrift) {
+    const del = lag('div', undefined, 'godkjenning');
     const merke = lag('p', '', 'merke');
-    const settMerke = (g) => {
-        artikkel.dataset.godkjent = String(g);
-        merke.textContent = g ? '✓ Godkjent' : '○ Ikke godkjent';
+    const sett = (g) => {
+        del.dataset.godkjent = String(g);
+        merke.textContent = `${overskrift ? `${overskrift}: ` : ''}${g ? '✓ Godkjent' : '○ Ikke godkjent'}`;
+        artikkel.dataset.godkjent = String([...artikkel.querySelectorAll('.godkjenning')].every((d) => d.dataset.godkjent === 'true'));
         oppdaterFilter();
     };
-    settMerke(!!oppforing.godkjent);
+    const knapper = lag('div', undefined, 'knapper');
+    const ja = lag('button', overskrift ? `${overskrift} godkjent` : 'Godkjent');
+    const nei = lag('button', overskrift ? `${overskrift} ikke godkjent` : 'Ikke godkjent');
+    ja.type = nei.type = 'button';
+    ja.addEventListener('click', async () => (await lagre(samling, oppforing.id, { felt, godkjent: true })) && sett(true));
+    nei.addEventListener('click', async () => (await lagre(samling, oppforing.id, { felt, godkjent: false })) && sett(false));
+    knapper.append(ja, nei);
+    del.append(merke, knapper);
+    return { del, start: () => sett(!!oppforing[felt]) };
+}
 
-    artikkel.append(lag('h3', felter.tittel), merke);
+function kort(samling, oppforing, felter) {
+    const artikkel = lag('article', undefined, 'kort');
+    artikkel.append(lag('h3', felter.tittel));
+
     const dl = lag('dl');
     for (const [navn, verdi] of felter.rader) {
-        dl.append(lag('dt', navn), lag('dd', verdi));
+        const dd = lag('dd');
+        // Kode vises som forhåndsformatert tekst, fortsatt bare med textContent.
+        if (verdi && typeof verdi === 'object') dd.append(lag('pre', verdi.kode));
+        else dd.textContent = verdi;
+        dl.append(lag('dt', navn), dd);
     }
     artikkel.append(dl);
 
-    const knapper = lag('div', undefined, 'knapper');
-    const ja = lag('button', 'Godkjent');
-    const nei = lag('button', 'Ikke godkjent');
-    ja.type = nei.type = 'button';
-    ja.addEventListener('click', async () => (await lagre(samling, oppforing.id, { godkjent: true })) && settMerke(true));
-    nei.addEventListener('click', async () => (await lagre(samling, oppforing.id, { godkjent: false })) && settMerke(false));
-    knapper.append(ja, nei);
+    const deler = [godkjenning(artikkel, samling, oppforing, 'godkjent', felter.ekstraGodkjenning ? felter.hovedNavn : '')];
+    if (felter.ekstraGodkjenning) deler.push(godkjenning(artikkel, samling, oppforing, 'eksempelGodkjent', 'Eksemplet'));
+    deler.forEach((d) => artikkel.append(d.del));
+    deler.forEach((d) => d.start());
 
     const feltId = `kommentar-${samling}-${oppforing.id}`;
     const etikett = lag('label', 'Kommentar (bare lokalt)');
@@ -60,7 +73,7 @@ function kort(samling, oppforing, felter) {
     lagreKnapp.type = 'button';
     lagreKnapp.addEventListener('click', () => lagre(samling, oppforing.id, { kommentar: tekstfelt.value }));
 
-    artikkel.append(knapper, etikett, tekstfelt, lagreKnapp);
+    artikkel.append(etikett, tekstfelt, lagreKnapp);
     return artikkel;
 }
 
@@ -71,7 +84,13 @@ function oppdaterFilter() {
 }
 
 async function start() {
-    const { begreper, ordbok } = await (await fetch('/data')).json();
+    const { begreper, ordbok, kodeord } = await (await fetch('/data')).json();
+    const utskriftTekst = (u) => (u === undefined ? undefined : typeof u === 'string' ? u : Object.entries(u).map(([s, t]) => `${s}: ${t}`).join('\n'));
+    const eksempelRader = (x) => [
+        ...(x.eksempel?.js ? [['Eksempel i JavaScript', { kode: x.eksempel.js }]] : []),
+        ...(x.eksempel?.python ? [['Eksempel i Python', { kode: x.eksempel.python }]] : []),
+        ...(x.utskrift !== undefined ? [['Utskrift', { kode: utskriftTekst(x.utskrift) }]] : []),
+    ];
 
     const begrepListe = document.getElementById('begreper');
     for (const b of begreper) {
@@ -83,7 +102,10 @@ async function start() {
                     ['Definisjon', b.definisjon],
                     ['Kilde', kilde],
                     ['Fag og emne', `${b.fag.join(', ').toUpperCase()} · ${b.emne}`],
+                    ...eksempelRader(b),
                 ],
+                ekstraGodkjenning: !!b.eksempel,
+                hovedNavn: 'Definisjonen',
             }),
         );
     }
@@ -97,6 +119,20 @@ async function start() {
                     ['Engelske ord', o.en.join(' ')],
                     ['Norske ord', o.nb.join(' ')],
                     ['Blir på norsk', `${o.norsk.camel} · ${o.norsk.snake}`],
+                ],
+            }),
+        );
+    }
+    const kodeordListe = document.getElementById('kodeord');
+    for (const k of kodeord) {
+        kodeordListe.append(
+            kort('kodeord', k, {
+                tittel: k.ord,
+                rader: [
+                    ['Forklaring', k.forklaring],
+                    ['Språk', k.sprak.map((s) => (s === 'js' ? 'JavaScript' : 'Python')).join(', ')],
+                    ['Finnes i teksten når koden inneholder', k.sok.join('   ')],
+                    ...eksempelRader(k),
                 ],
             }),
         );

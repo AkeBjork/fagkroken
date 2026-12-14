@@ -645,3 +645,137 @@
     font-size: var(--str-liten);
     color: var(--blekk-dempet);
 }
+
+/* ---------- Ord som kan trykkes på (B101) ----------
+   Ordet ser ut som tekst med prikket understrek, så det skiller seg fra lenker (heltrukken strek). */
+
+.ordforklaring {
+    display: inline;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: var(--hjorne);
+    cursor: pointer;
+    text-decoration: underline dotted;
+    text-decoration-color: var(--penn);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    transition: background-color var(--tid-kort) var(--kurve-ut);
+}
+
+.ordforklaring:hover,
+.ordforklaring:focus-visible {
+    background: var(--penn-svak);
+}
+
+.ordforklaring:focus-visible {
+    outline: var(--fokus-bredde) solid var(--penn);
+    outline-offset: 2px;
+}
+
+/* Boksen legger seg midt på skjermen, over resten av siden. */
+.ordboble {
+    width: min(30rem, calc(100vw - 2 * var(--rom-4)));
+    max-height: calc(100dvh - 2 * var(--rom-6));
+    margin: auto;
+    padding: var(--rom-4) var(--rom-5) var(--rom-5);
+    overflow: auto;
+    color: var(--blekk);
+    background: var(--ark);
+    border: var(--strek-bredde) solid var(--strek);
+    border-radius: var(--hjorne-stor);
+    box-shadow: var(--skygge-lapp);
+    font-size: var(--str-litt-liten);
+    line-height: var(--linjehoyde-middels);
+}
+
+.ordboble::backdrop {
+    background: rgb(0 0 0 / 0.25);
+}
+
+.ordboble-topp {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--rom-3);
+    padding-bottom: var(--rom-2);
+    border-bottom: 2px solid var(--marg);
+}
+
+.ordboble-tittel {
+    margin: 0;
+    font-size: var(--str-h3);
+    font-weight: var(--tykkelse-fet);
+    color: var(--penn);
+}
+
+.ordboble-lukk {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: var(--trykkflate);
+    height: var(--trykkflate);
+    padding: 0;
+    color: var(--blekk);
+    background: none;
+    border: var(--strek-tykk) solid var(--strek-tydelig);
+    border-radius: var(--hjorne);
+    cursor: pointer;
+}
+
+.ordboble-lukk:hover {
+    background: var(--flate);
+}
+
+.ordboble-lukk:focus-visible {
+    outline: var(--fokus-bredde) solid var(--penn);
+    outline-offset: 2px;
+}
+
+.ordboble > p {
+    margin: var(--rom-3) 0 0;
+}
+
+.ordboble .utkast-liten {
+    margin-top: var(--rom-3);
+}
+
+.ordboble-eksempel {
+    margin-top: var(--rom-3);
+}
+
+.ordboble-sprak {
+    margin: var(--rom-3) 0 var(--rom-1);
+    font-size: var(--str-liten);
+    font-weight: var(--tykkelse-halvfet);
+    color: var(--blekk-dempet);
+}
+
+.ordboble pre {
+    margin: 0;
+}
+
+/* Korte eksempler brytes heller enn å rulle sidelengs, så de kan leses uten tastatur eller sveiping. */
+.ordboble pre,
+.ordboble pre code {
+    overflow: visible;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ordboble-utskrift {
+    padding: var(--rom-2) var(--rom-3);
+    font-family: var(--skrift-kode);
+    font-size: var(--str-kode-liten);
+    background: var(--flate);
+    border-radius: var(--hjorne);
+    white-space: pre-wrap;
+}
+
+.ordboble-mer {
+    margin-top: var(--rom-4);
+}
