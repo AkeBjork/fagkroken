@@ -701,3 +701,51 @@ main:focus {
         margin-top: var(--rom-4);
     }
 }
+
+/* Begreper i høyre marg, som notater med blå penn. På mobil står de under teksten. */
+.notater {
+    margin-top: var(--rom-7);
+    padding-top: var(--rom-5);
+    border-top: var(--strek-bredde) solid var(--strek);
+    font-size: var(--str-litt-liten);
+    line-height: var(--linjehoyde-middels);
+}
+
+.notater h2 {
+    margin: 0 0 var(--rom-3);
+    font-size: var(--str-litt-liten);
+    color: var(--blekk-dempet);
+}
+
+.notater dl {
+    margin: 0;
+    display: grid;
+    gap: var(--rom-4);
+}
+
+.notater dt {
+    font-weight: var(--tykkelse-fet);
+    color: var(--penn);
+}
+
+.notater dd {
+    margin: var(--rom-1) 0 0;
+    color: var(--blekk-dempet);
+}
+
+@media (min-width: 64rem) {
+    .sideinnhold.med-notater {
+        grid-template-columns: var(--marg-bredde) minmax(0, 1fr) 14rem;
+    }
+
+    .med-notater > .notater {
+        grid-column: 3;
+        grid-row: 1;
+        align-self: start;
+        position: sticky;
+        top: var(--rom-5);
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+    }
+}

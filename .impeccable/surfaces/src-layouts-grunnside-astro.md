@@ -24,3 +24,10 @@ FIRST VIEWPORT: Toppfelt med ruter (cirka en fjerdedel av høyden på PC): Fagkr
 FORM: Rutearket, Impeccables eget forslag (pick), ikke terningens tildelte. seed:523ba7fc7b1c656f
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
+
+## Tilpasninger etter sluttgjennomgangen (2026-12-14)
+
+- Høyre marg med begreper er bygget etter at læreren så en prøve og sa «behold begrepene i høyre marg».
+- Underemnene står under teksten på mobil, med en snarvei øverst. Læreren har sagt at mobil mest brukes til quiz og flippkort.
+- Kodelappene har myk skygge i stedet for en forskjøvet skygge (kvalitetskravene). Kodefargene er light-plus og dark-plus, standardtemaet i VS Code.
+- Toppfeltet er cirka 28 prosent av høyden på PC fordi merket «Ikke kvalitetssikret» må vises (B15).

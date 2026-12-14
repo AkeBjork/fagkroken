@@ -103,6 +103,13 @@ test('margen viser hvor du er i emnet', async ({ page }) => {
     await expect(marg.locator('[aria-current="page"]')).toHaveText('while-løkker');
 });
 
+test('godkjente begreper for emnet og fra teksten står i margen', async ({ page }) => {
+    await page.goto(underemne);
+    const notater = page.getByRole('complementary', { name: 'Begreper' });
+    await expect(notater.locator('dt')).toHaveText(['betingelse', 'løkke']);
+    await expect(notater).toContainText('Kode som gjentas');
+});
+
 test('innhold som ikke er kvalitetssikret, er merket med tekst', async ({ page }) => {
     await page.goto(underemne);
     await expect(page.locator('.utkast')).toContainText('Ikke kvalitetssikret');

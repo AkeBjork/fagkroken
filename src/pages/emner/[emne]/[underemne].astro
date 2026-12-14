@@ -15,11 +15,17 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { tekst } = Astro.props;
-const { emner, fag, tekster } = await hentInnhold();
+const { emner, fag, tekster, begreper } = await hentInnhold();
 const emne = emner.find((e) => e.id === Astro.params.emne)!;
 const under = emne.data.underemner.find((u) => u.id === Astro.params.underemne)!;
 // Navn i koden og i `kode` i teksten følger kodevelgeren (B20, B24), og kode merkes med fag (B23).
 const html = merkFag(byttNavnIHtml(tekst.rendered?.html ?? '', `${tekst.id}.md`), fag);
+
+// Begreper i høyre marg (B84): godkjente begreper for emnet, og godkjente begreper som står i teksten.
+const rentTekst = html.replace(/<[^>]+>/g, ' ').toLowerCase();
+const margBegreper = begreper
+    .filter((b) => b.data.godkjent)
+    .filter((b) => b.data.emne === emne.id || new RegExp(`\\b${b.data.begrep.toLowerCase()}`, 'u').test(rentTekst));
 
 const harTekst = (underId: string) => tekster.some((t) => t.id === `${emne.id}/${underId}`);
 const adresse = (underId: string) => lenke(`emner/${emne.id}/${underId}/`);
@@ -67,6 +73,22 @@ const neste = plass < klare.length - 1 ? klare[plass + 1] : undefined;
                     </a>
                 )}
             </nav>
+        )
+    }
+
+    {
+        margBegreper.length > 0 && (
+            <aside class="notater" slot="notater" aria-labelledby="notater-tittel">
+                <h2 id="notater-tittel">{t.side.begreper}</h2>
+                <dl>
+                    {margBegreper.map((b) => (
+                        <div>
+                            <dt>{b.data.begrep}</dt>
+                            <dd>{b.data.definisjon}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </aside>
         )
     }
 

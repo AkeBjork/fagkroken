@@ -269,6 +269,10 @@ Kort med radioknapp. På PC står den i margen. Under 64rem står den som fast l
 ### Bevegelse
 Nivået settes som `data-bevegelse` på `<html>`: `a` (rolig, ingen bevegelse), `b` (middels, standard fra `src/lib/standardvalg.ts`) og `c` (livlig, med sprett). Ber maskinen om mindre bevegelse, brukes `a` til eleven velger selv. Alt som betyr noe, vises også i nivå A.
 
+### Begreper i margen
+
+På underemnesidene står godkjente begreper i høyre marg (`.notater`): begreper for emnet, og godkjente begreper som står i teksten. Begrepet står i `--penn` med fet skrift, og forklaringen står i `--blekk-dempet` under. Det er ingen strek på siden. På PC følger lista med når siden rulles. På mobil står den under teksten, foran lista over underemner.
+
 ## Do's and Don'ts
 
 ### Do:
