@@ -186,6 +186,7 @@ export const nb = {
         kunneIkkeKopiere: 'Kunne ikke kopiere. Merk teksten og kopier den selv.',
         trengerJs: 'Promptbyggeren trenger JavaScript. Slå det på i nettleseren for å bruke den.',
         lenkeUnderemne: 'Få hjelp av KI med dette underemnet',
+        forvent: 'Dette kan du forvente',
         engelskeNavn: 'engelske navn',
         norskeNavn: 'norske navn',
         sprak: { javascript: 'JavaScript (med HTML og CSS)', python: 'Python' } as Record<string, string>,

@@ -1,3 +1,4 @@
+# kode: false for teoriemner uten kode. Da får prompten i KI-hjelp verken programmeringsspråk eller klasseregler (B117).
 # Alle emner og underemner (B10, B10b, B12b–B12d). Grunnlag: plan/09_emner.md.
 # id er adressen (/emner/<id>/<underemne>). Uten æøå, og endres ikke når den er i bruk.
 # fag: hvilke fag emnet hører til. Et underemne kan begrense seg til færre fag.
@@ -81,6 +82,7 @@
 
 - id: datamaskiner-og-nettverk
   tittel: Datamaskiner og nettverk
+  kode: false
   fag: [it1]
   type: standard
   underemner:
@@ -90,6 +92,7 @@
 
 - id: representasjon
   tittel: Tall og representasjon
+  kode: false
   fag: [it1]
   type: standard
   underemner:
@@ -190,6 +193,7 @@
 
 - id: uml
   tittel: UML og klassediagram
+  kode: false
   fag: [it2]
   type: standard
   underemner:
@@ -198,6 +202,7 @@
 
 - id: systemutvikling
   tittel: Systemutvikling
+  kode: false
   fag: [it2]
   type: standard
   underemner:
@@ -239,6 +244,7 @@
 
 - id: kunstig-intelligens
   tittel: Kunstig intelligens
+  kode: false
   fag: [it2]
   type: standard
   underemner:
@@ -255,18 +261,21 @@
 
 - id: pip
   tittel: Installere med pip
+  kode: false
   fag: [it2]
   type: fordypning
   underemner: []
 
 - id: vscode-innstillinger
   tittel: Innstillinger i VS Code
+  kode: false
   fag: [it2]
   type: fordypning
   underemner: []
 
 - id: github
   tittel: GitHub
+  kode: false
   fag: [it2]
   type: fordypning
   underemner: []
@@ -291,6 +300,7 @@
 
 - id: drofting
   tittel: Drøfting
+  kode: false
   fag: [it1]
   type: fordypning
   underemner: []

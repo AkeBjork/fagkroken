@@ -67,6 +67,30 @@ test('prompten kan kopieres', async ({ page, context, browserName }) => {
     expect(kopiert.replace(/\r\n/g, '\n')).toBe(await prompt(page).inputValue());
 });
 
+test('teoriemner uten kode får verken programmeringsspråk eller klasseregler (B117)', async ({ page }) => {
+    await page.goto('ki-hjelp/');
+    await page.getByLabel('Emne', { exact: true }).selectOption({ label: 'Datamaskiner og nettverk' });
+    await expect(prompt(page)).toHaveValue(/Emnet er teori, uten programmering/);
+    await expect(prompt(page)).not.toHaveValue(/Programmeringsspråket/);
+    await expect(prompt(page)).not.toHaveValue(/Klasseregler/);
+    await page.getByLabel('Emne', { exact: true }).selectOption({ label: 'Løkker' });
+    await expect(prompt(page)).toHaveValue(/Klasseregler for koden/);
+});
+
+test('prompten ber om vennlig tone og små oppgaver når eleven øver til prøve', async ({ page }) => {
+    await page.goto('ki-hjelp/');
+    await page.getByRole('radio', { name: /Øve til prøve/ }).check();
+    await expect(prompt(page)).toHaveValue(/Ikke trekk for småfeil/);
+    await expect(prompt(page)).toHaveValue(/høyst to deloppgaver/);
+});
+
+test('siden sier hva eleven kan forvente av KI', async ({ page }) => {
+    await page.goto('ki-hjelp/');
+    const forvent = page.getByRole('region', { name: 'Dette kan du forvente' });
+    await expect(forvent).toContainText('KI-en kan ta feil');
+    await expect(forvent).toContainText('kommer på en prøve');
+});
+
 test('siden minner om personvern og eksamen', async ({ page }) => {
     await page.goto('ki-hjelp/');
     await expect(page.locator('.ki-info')).toContainText('personopplysninger');

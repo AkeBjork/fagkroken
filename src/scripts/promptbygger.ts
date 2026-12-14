@@ -5,13 +5,13 @@ import { HENDELSE, hentKodestil, hentSkjulteFag } from './innstillinger';
 
 interface Data {
     tekster: {
-        felles: { start: string; emne: string; heleFaget: string; kodestil: string; slutt: string[] };
+        felles: { start: string; startTeori: string; emne: string; heleFaget: string; kodestil: string; slutt: string[] };
         nivaer: { id: string; navn: string; prompt: string }[];
         hjelpetyper: { id: string; navn: string; prompt: string[]; slutt?: string; elev?: string }[];
         klasseregler: Record<string, string[]>;
     };
     fag: { id: string; navn: string; kortnavn: string; sprak: string }[];
-    emner: { id: string; tittel: string; fag: string[]; underemner: { id: string; tittel: string; fag: string[] }[] }[];
+    emner: { id: string; tittel: string; fag: string[]; kode: boolean; underemner: { id: string; tittel: string; fag: string[] }[] }[];
     ord: { heleFaget: string; heleEmnet: string; engelskeNavn: string; norskeNavn: string };
 }
 
@@ -62,20 +62,28 @@ if (skjema) {
         const { sprak, skrivemate } = hentKodestil();
         const f = d.tekster.felles;
 
+        // Teoriemner uten kode får verken programmeringsspråk eller klasseregler (B117).
+        const medKode = !emne || emne.kode;
+        const kodedel = medKode
+            ? [
+                  'Klasseregler for koden:',
+                  ...(d.tekster.klasseregler[fag.id] ?? []).map((r) => `- ${r}`),
+                  `- ${fyll(f.kodestil, {
+                      navn: sprak === 'nb' ? d.ord.norskeNavn : d.ord.engelskeNavn,
+                      skrivemate: skrivemate === 'snake' ? 'snake_case' : 'camelCase',
+                  })}`,
+                  '',
+              ]
+            : [];
+
         const linjer = [
-            fyll(f.start, { fag: fag.navn, sprak: fag.sprak }),
+            fyll(medKode ? f.start : f.startTeori, { fag: fag.navn, sprak: fag.sprak }),
             emne ? fyll(f.emne, { emne: under ? `${emne.tittel}, ${under.tittel}` : emne.tittel }) : f.heleFaget,
             niva.prompt,
             '',
             ...hjelp.prompt,
             '',
-            'Klasseregler for koden:',
-            ...(d.tekster.klasseregler[fag.id] ?? []).map((r) => `- ${r}`),
-            `- ${fyll(f.kodestil, {
-                navn: sprak === 'nb' ? d.ord.norskeNavn : d.ord.engelskeNavn,
-                skrivemate: skrivemate === 'snake' ? 'snake_case' : 'camelCase',
-            })}`,
-            '',
+            ...kodedel,
             ...f.slutt,
             ...(hjelp.slutt ? ['', hjelp.slutt] : []),
         ];

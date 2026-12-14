@@ -13,6 +13,7 @@ const valg = z.object({
 const skjema = z.object({
     felles: z.object({
         start: z.string(),
+        startTeori: z.string(),
         emne: z.string(),
         heleFaget: z.string(),
         kodestil: z.string(),
@@ -21,7 +22,7 @@ const skjema = z.object({
     nivaer: z.array(valg.extend({ prompt: z.string() })).length(3),
     hjelpetyper: z.array(valg.extend({ prompt: z.array(z.string()).min(1), slutt: z.string().optional(), elev: z.string().optional() })).min(1),
     klasseregler: z.record(z.string(), z.array(z.string()).min(1)),
-    side: z.object({ hvor: z.string(), personvern: z.string(), eksamen: z.string() }),
+    side: z.object({ hvor: z.string(), personvern: z.string(), eksamen: z.string(), forvent: z.array(z.string()).min(1) }),
 });
 
 export type Promptbygger = z.infer<typeof skjema>;

@@ -16,6 +16,25 @@
     padding-left: var(--rom-5);
 }
 
+.ki-forvent {
+    max-width: var(--lesebredde);
+    margin-top: var(--rom-6);
+}
+
+.ki-forvent h2 {
+    margin-top: 0;
+    font-size: var(--str-h3);
+}
+
+.ki-forvent ul {
+    margin: var(--rom-2) 0 0;
+    padding-left: var(--rom-5);
+}
+
+.ki-forvent li + li {
+    margin-top: var(--rom-2);
+}
+
 .ki-trenger-js {
     font-weight: var(--tykkelse-halvfet);
 }

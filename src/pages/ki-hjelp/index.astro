@@ -24,6 +24,7 @@ const data = {
         id: e.id,
         tittel: e.data.tittel,
         fag: e.data.fag,
+        kode: e.data.kode,
         underemner: e.data.underemner.map((u) => ({ id: u.id, tittel: u.tittel, fag: u.fag ?? e.data.fag })),
     })),
     ord: { heleFaget: k.heleFaget, heleEmnet: k.heleEmnet, engelskeNavn: k.engelskeNavn, norskeNavn: k.norskeNavn },
@@ -48,6 +49,13 @@ const brodsmuler = [{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: k.tit
             <li>{p.side.eksamen}</li>
         </ul>
     </div>
+
+    <section class="ki-forvent" aria-labelledby="ki-forvent-tittel">
+        <h2 id="ki-forvent-tittel">{k.forvent}</h2>
+        <ul>
+            {p.side.forvent.map((f) => <li>{f}</li>)}
+        </ul>
+    </section>
 
     <noscript><p class="ki-trenger-js">{k.trengerJs}</p></noscript>
 
