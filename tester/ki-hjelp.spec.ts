@@ -82,6 +82,7 @@ test('prompten ber om vennlig tone og små oppgaver når eleven øver til prøve
     await page.getByRole('radio', { name: /Øve til prøve/ }).check();
     await expect(prompt(page)).toHaveValue(/Ikke trekk for småfeil/);
     await expect(prompt(page)).toHaveValue(/høyst to deloppgaver/);
+    await expect(prompt(page)).toHaveValue(/gi meg en ny sjanse uten å trekke/);
 });
 
 test('siden sier hva eleven kan forvente av KI', async ({ page }) => {

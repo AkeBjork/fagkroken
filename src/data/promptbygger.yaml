@@ -53,7 +53,8 @@ hjelpetyper:
       hjelp: Du får oppgaver én om gangen, med tilbakemelding.
       prompt:
           - Jeg vil øve til prøve. Gi meg fem oppgaver, én om gangen, på nivået mitt.
-          - Hver oppgave er ett tydelig spørsmål, eller høyst to deloppgaver. Er et spørsmål uklart, ta det på deg.
+          - Hver oppgave er ett tydelig spørsmål, eller høyst to deloppgaver. Skriv spørsmålet slik at det bare kan forstås på én måte.
+          - Har jeg svart på noe annet enn du mente fordi spørsmålet var uklart, si det, og gi meg en ny sjanse uten å trekke.
           - Vent på svaret mitt før du retter og gir neste oppgave.
           - Si kort hva som var riktig, og hva jeg bør øve mer på.
           - Til slutt får jeg en kort oppsummering av hva jeg kan, og hva jeg bør øve mer på.
