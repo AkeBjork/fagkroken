@@ -84,7 +84,7 @@ const sporsmal = [
 const varianter = [
     { id: 'a', navn: 'A: Rolig', tekst: 'Farge, ikon og tekst. Ingen bevegelse.' },
     { id: 'b', navn: 'B: Middels', tekst: 'Kort bevegelse når du svarer og snur kort.' },
-    { id: 'c', navn: 'C: Livlig', tekst: 'Mer bevegelse, riktige på rad og lyd hvis du vil.' },
+    { id: 'c', navn: 'C: Livlig', tekst: 'Mer bevegelse og riktige på rad.' },
 ];
 
 const tekstProve =
@@ -107,10 +107,13 @@ const brodsmuler = [{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: 'Leke
     undertittel="Prøv tre måter siden kan svare deg på, og si fra hva du liker best."
     ikkeKvalitetssikret
 >
-    <div class="lekeplass" data-variant="a">
+    <div class="lekeplass">
         <section id="variant" aria-labelledby="variant-tittel">
             <h2 id="variant-tittel">Slik gjør du</h2>
-            <p>Velg en variant, og prøv quizen, flippkortene og kopieringen. Bytt variant når du vil.</p>
+            <p>
+                Velg en variant, og prøv quizen, flippkortene og kopieringen. Bytt variant når du vil. Valget gjelder hele
+                siden, og du kan endre det senere under «Bevegelse og respons» i menyen.
+            </p>
             <ul>
                 {
                     varianter.map((v) => (
@@ -121,7 +124,7 @@ const brodsmuler = [{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: 'Leke
                 }
             </ul>
             <p class="bevegelse-av hjelpetekst">
-                Maskinen din har slått av bevegelse. Da ser B og C nesten ut som A, og det er helt i orden.
+                Maskinen din har slått på «Reduser bevegelse». Derfor starter siden på A. Du kan likevel prøve B og C her.
             </p>
         </section>
 
@@ -233,9 +236,9 @@ const brodsmuler = [{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: 'Leke
         <fieldset class="variantvelger">
             <legend class="skjult-for-oyet">Velg variant</legend>
             {
-                varianter.map((v, i) => (
+                varianter.map((v) => (
                     <label class="variantkort">
-                        <input type="radio" name="variant" value={v.id} checked={i === 0} />
+                        <input type="radio" name="variant" value={v.id} />
                         <span class="variantkort-navn">{v.navn}</span>
                         <span class="variantkort-tekst">{v.tekst}</span>
                     </label>
@@ -243,8 +246,8 @@ const brodsmuler = [{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: 'Leke
             }
         </fieldset>
         <label class="lydvalg">
-            <input type="checkbox" name="lyd" disabled />
-            <span>Lyd (bare C)</span>
+            <input type="checkbox" name="lyd" />
+            <span>Lyd ved riktig og feil svar</span>
         </label>
     </aside>
 

@@ -19,7 +19,7 @@ test('lys eller mørk følger maskinen, og valget i menyen huskes', async ({ pag
     expect(await bakgrunn()).toBe('rgb(255, 255, 255)');
 
     await page.getByRole('button', { name: 'Meny' }).click();
-    await page.getByRole('radio', { name: 'Som på maskinen' }).check();
+    await page.getByRole('group', { name: 'Lys eller mørk' }).getByRole('radio', { name: 'Som på maskinen' }).check();
     await expect(page.locator('html')).not.toHaveAttribute('data-tema');
 });
 
@@ -43,6 +43,38 @@ test('skriften i koden kan byttes i menyen og huskes', async ({ page }) => {
     expect(await skrift()).toContain('Cascadia Mono');
     await page.reload();
     expect(await skrift()).toContain('Cascadia Mono');
+});
+
+test('bevegelse er middels som standard, og rolig når maskinen ber om mindre bevegelse', async ({ page }) => {
+    await page.goto(underemne);
+    await expect(page.locator('html')).toHaveAttribute('data-bevegelse', 'b');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-bevegelse', 'a');
+});
+
+test('eget valg av bevegelse gjelder foran maskinen og huskes', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(underemne);
+    await page.getByRole('button', { name: 'Meny' }).click();
+    await page.getByRole('radio', { name: 'Livlig' }).check();
+    await expect(page.locator('html')).toHaveAttribute('data-bevegelse', 'c');
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-bevegelse', 'c');
+    await page.getByRole('button', { name: 'Meny' }).click();
+    await page.getByRole('group', { name: 'Bevegelse og respons' }).getByRole('radio', { name: 'Som på maskinen' }).check();
+    await expect(page.locator('html')).toHaveAttribute('data-bevegelse', 'a');
+});
+
+test('lyd kan slås på i menyen og huskes', async ({ page }) => {
+    await page.goto(underemne);
+    await page.getByRole('button', { name: 'Meny' }).click();
+    const lyd = page.getByRole('checkbox', { name: 'Lyd ved riktig og feil svar' });
+    await expect(lyd).not.toBeChecked();
+    await lyd.check();
+    await page.reload();
+    await page.getByRole('button', { name: 'Meny' }).click();
+    await expect(page.getByRole('checkbox', { name: 'Lyd ved riktig og feil svar' })).toBeChecked();
 });
 
 test('brødsmulestien viser veien tilbake', async ({ page }) => {

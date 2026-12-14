@@ -21,6 +21,14 @@ export const nb = {
         skriftLexend: 'Lexend',
         skriftAtkinson: 'Atkinson Hyperlegible',
         kodeskrift: 'Skrift i koden',
+        bevegelse: 'Bevegelse og respons',
+        bevegelseSystem: 'Som på maskinen',
+        bevegelseA: 'Rolig (ingen bevegelse)',
+        bevegelseB: 'Middels',
+        bevegelseC: 'Livlig',
+        bevegelseHjelp: 'Som på maskinen: rolig hvis du har slått på «Reduser bevegelse», ellers middels.',
+        lyd: 'Lyd',
+        lydPa: 'Lyd ved riktig og feil svar',
     },
 
     side: {

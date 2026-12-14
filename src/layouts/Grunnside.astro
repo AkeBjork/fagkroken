@@ -3,11 +3,13 @@
 // Designretning «Rutearket» (B75). Ikke søkbar med vilje (B04c, B04d): noindex og ingen beskrivelse for søkemotorer.
 import { fagvelgerCss, hentInnhold, lenke } from '../lib/innhold';
 import { kodestiler } from '../lib/ordbok';
+import { standardBevegelse } from '../lib/standardvalg';
 import { sprakkode, t } from '../i18n';
 import '../styles/skrift.css';
 import '../styles/tokens.css';
 import '../styles/grunn.css';
 import '../styles/kode.css';
+import '../styles/respons.css';
 
 export interface Brodsmule {
     tekst: string;
@@ -33,7 +35,7 @@ const harMarg = Astro.slots.has('marg');
 
 const { fag } = await hentInnhold();
 const fagId = fag.map((f) => f.id);
-const oppstart = JSON.stringify({ fag: fagId, kodestiler });
+const oppstart = JSON.stringify({ fag: fagId, kodestiler, standardBevegelse });
 ---
 
 <html lang={sprakkode}>
@@ -55,6 +57,12 @@ const oppstart = JSON.stringify({ fag: fagId, kodestiler });
                 var tema = localStorage.getItem('fagkroken-tema');
                 if (tema === 'lys' || tema === 'mork') rot.dataset.tema = tema;
                 if (localStorage.getItem('fagkroken-skrift') === 'lexend') rot.dataset.skrift = 'lexend';
+                // Bevegelse (B82): elevens eget valg, ellers rolig hvis maskinen ber om mindre bevegelse.
+                var bevegelse = localStorage.getItem('fagkroken-bevegelse');
+                if (bevegelse !== 'a' && bevegelse !== 'b' && bevegelse !== 'c') {
+                    bevegelse = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'a' : o.standardBevegelse;
+                }
+                rot.dataset.bevegelse = bevegelse;
                 var kodeskrift = localStorage.getItem('fagkroken-kodeskrift');
                 if (kodeskrift === 'cascadia' || kodeskrift === 'source') rot.dataset.kodeskrift = kodeskrift;
                 var skjulte = JSON.parse(localStorage.getItem('fagkroken-skjulte-fag') || '[]');
@@ -122,6 +130,18 @@ const oppstart = JSON.stringify({ fag: fagId, kodestiler });
                             <label><input type="radio" name="meny-kodeskrift" value="jetbrains" checked /> JetBrains Mono</label>
                             <label><input type="radio" name="meny-kodeskrift" value="cascadia" /> Cascadia Mono</label>
                             <label><input type="radio" name="meny-kodeskrift" value="source" /> Source Code Pro</label>
+                        </fieldset>
+                        <fieldset>
+                            <legend>{t.meny.bevegelse}</legend>
+                            <label><input type="radio" name="meny-bevegelse" value="system" checked /> {t.meny.bevegelseSystem}</label>
+                            <label><input type="radio" name="meny-bevegelse" value="a" /> {t.meny.bevegelseA}</label>
+                            <label><input type="radio" name="meny-bevegelse" value="b" /> {t.meny.bevegelseB}</label>
+                            <label><input type="radio" name="meny-bevegelse" value="c" /> {t.meny.bevegelseC}</label>
+                            <p class="hjelpetekst">{t.meny.bevegelseHjelp}</p>
+                        </fieldset>
+                        <fieldset>
+                            <legend>{t.meny.lyd}</legend>
+                            <label><input type="checkbox" name="meny-lyd" /> {t.meny.lydPa}</label>
                         </fieldset>
                     </section>
                 </div>

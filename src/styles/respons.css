@@ -1,0 +1,110 @@
+/* Respons og bevegelse for hele siden (B61, B63, B82).
+   Nivået settes som data-bevegelse på <html>: a (rolig), b (middels) eller c (livlig).
+   - Har eleven ikke valgt selv, brukes A hvis maskinen har «Reduser bevegelse» på, ellers standardnivået.
+   - Eleven kan alltid velge selv i menyen. Et eget valg gjelder foran maskinens innstilling.
+   - Uten JavaScript finnes ingen bevegelse (nivå A).
+   Rolig (A) bruker farge, ikon og tekst, ingen bevegelse. Alt som betyr noe, vises også uten bevegelse. */
+
+:root {
+    --sprett-skala: 1;
+    --rist-avstand: 0px;
+    --flipp-tid: 0ms;
+    --flipp-kurve: linear;
+    --tid-middels: 0ms;
+    --tid-lang: 0ms;
+}
+
+:root[data-bevegelse='b'] {
+    --sprett-skala: 1.03;
+    --rist-avstand: 4px;
+    --flipp-tid: 500ms;
+    --flipp-kurve: var(--kurve-ut);
+    --tid-middels: 300ms;
+    --tid-lang: 500ms;
+}
+
+:root[data-bevegelse='c'] {
+    --sprett-skala: 1.07;
+    --rist-avstand: 7px;
+    --flipp-tid: 650ms;
+    --flipp-kurve: var(--kurve-sprett);
+    --tid-middels: 320ms;
+    --tid-lang: 550ms;
+}
+
+/* Bevegelsene. Skriptene setter klassene bare i B og C. */
+:root[data-bevegelse='b'] .sprett,
+:root[data-bevegelse='c'] .sprett {
+    animation: sprett var(--tid-middels) var(--kurve-sprett);
+}
+
+:root[data-bevegelse='b'] .rist,
+:root[data-bevegelse='c'] .rist {
+    animation: rist 320ms var(--kurve-ut);
+}
+
+:root[data-bevegelse='b'] .kom-inn,
+:root[data-bevegelse='c'] .kom-inn {
+    animation: kom-inn var(--tid-middels) var(--kurve-ut);
+}
+
+@keyframes sprett {
+    50% {
+        transform: scale(var(--sprett-skala));
+    }
+}
+
+@keyframes rist {
+    20%,
+    60% {
+        transform: translateX(calc(-1 * var(--rist-avstand)));
+    }
+    40%,
+    80% {
+        transform: translateX(var(--rist-avstand));
+    }
+}
+
+@keyframes kom-inn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+
+/* Knapper som svarer på trykk */
+.knapp,
+.meny-knapp {
+    transition:
+        background-color var(--tid-kort) var(--kurve-ut),
+        transform var(--tid-kort) var(--kurve-ut);
+}
+
+:root[data-bevegelse='b'] :is(.knapp, .meny-knapp):active {
+    transform: translateY(1px);
+}
+
+:root[data-bevegelse='c'] :is(.knapp, .meny-knapp):active {
+    transform: scale(0.95);
+}
+
+/* Kopier-knappen: i A endres bare teksten («Kopiert ✓»). */
+:root[data-bevegelse='b'] .kopier-knapp.kopiert,
+:root[data-bevegelse='c'] .kopier-knapp.kopiert {
+    color: var(--riktig);
+}
+
+:root[data-bevegelse='c'] .kopier-knapp.kopiert {
+    background: var(--riktig-svak);
+    animation: sprett var(--tid-middels) var(--kurve-sprett);
+}
+
+/* Små ruter som spretter ut ved riktig svar (bare C) */
+.rute-partikkel {
+    position: fixed;
+    z-index: 50;
+    width: 8px;
+    height: 8px;
+    border-radius: 1px;
+    pointer-events: none;
+}

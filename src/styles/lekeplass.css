@@ -1,27 +1,5 @@
-/* Lekeplassen (B62b): tre varianter av tilbakemelding. Variant settes som data-variant på .lekeplass.
-   A: farge, ikon og tekst. B: kort bevegelse. C: mer bevegelse og sprett.
-   All bevegelse ligger inne i prefers-reduced-motion: no-preference (B63). */
-
-.lekeplass {
-    --sprett-skala: 1;
-    --flipp-tid: 0ms;
-    --flipp-kurve: linear;
-    --rist-avstand: 0px;
-}
-
-.lekeplass[data-variant='b'] {
-    --sprett-skala: 1.03;
-    --flipp-tid: var(--tid-lang);
-    --flipp-kurve: var(--kurve-ut);
-    --rist-avstand: 4px;
-}
-
-.lekeplass[data-variant='c'] {
-    --sprett-skala: 1.07;
-    --flipp-tid: 650ms;
-    --flipp-kurve: var(--kurve-sprett);
-    --rist-avstand: 7px;
-}
+/* Lekeplassen (B62b, B82): klassen prøver de tre nivåene av respons og skriftene.
+   Selve bevegelsen ligger i respons.css og gjelder hele siden. */
 
 .lekeplass > section + section {
     margin-top: var(--rom-8);
@@ -342,15 +320,6 @@
     color: var(--penn);
 }
 
-.rute-partikkel {
-    position: fixed;
-    z-index: 50;
-    width: 8px;
-    height: 8px;
-    border-radius: 1px;
-    pointer-events: none;
-}
-
 /* ---------- Flippkort ---------- */
 
 .flippkort {
@@ -458,7 +427,8 @@
     background: var(--penn);
 }
 
-.lekeplass:not([data-variant='a']) .flippkort-fremdrift span {
+:root[data-bevegelse='b'] .flippkort-fremdrift span,
+:root[data-bevegelse='c'] .flippkort-fremdrift span {
     transition: width var(--tid-lang) var(--kurve-ut);
 }
 
@@ -474,31 +444,6 @@
     font-size: var(--str-h3);
     font-weight: var(--tykkelse-fet);
     color: var(--penn);
-}
-
-/* ---------- Knapper og kopiering ---------- */
-
-.lekeplass[data-variant='b'] .kopier-knapp.kopiert,
-.lekeplass[data-variant='c'] .kopier-knapp.kopiert {
-    color: var(--riktig);
-}
-
-.lekeplass[data-variant='c'] .kopier-knapp.kopiert {
-    background: var(--riktig-svak);
-}
-
-.lekeplass .knapp {
-    transition:
-        background-color var(--tid-kort) var(--kurve-ut),
-        transform var(--tid-kort) var(--kurve-ut);
-}
-
-.lekeplass[data-variant='b'] .knapp:active {
-    transform: translateY(1px);
-}
-
-.lekeplass[data-variant='c'] .knapp:active {
-    transform: scale(0.95);
 }
 
 /* ---------- Skriftprøver ---------- */
@@ -570,48 +515,4 @@
 
 .kode-source pre {
     font-family: 'Source Code Pro', monospace;
-}
-
-/* ---------- Bevegelse (bare B og C, og bare når maskinen tillater det) ---------- */
-
-@media (prefers-reduced-motion: no-preference) {
-    .lekeplass:not([data-variant='a']) .sprett {
-        animation: sprett var(--tid-middels) var(--kurve-sprett);
-    }
-
-    .lekeplass:not([data-variant='a']) .rist {
-        animation: rist 320ms var(--kurve-ut);
-    }
-
-    .lekeplass:not([data-variant='a']) .kom-inn {
-        animation: kom-inn var(--tid-middels) var(--kurve-ut);
-    }
-
-    .lekeplass[data-variant='c'] .kopier-knapp.kopiert {
-        animation: sprett var(--tid-middels) var(--kurve-sprett);
-    }
-}
-
-@keyframes sprett {
-    50% {
-        transform: scale(var(--sprett-skala));
-    }
-}
-
-@keyframes rist {
-    20%,
-    60% {
-        transform: translateX(calc(-1 * var(--rist-avstand)));
-    }
-    40%,
-    80% {
-        transform: translateX(var(--rist-avstand));
-    }
-}
-
-@keyframes kom-inn {
-    from {
-        opacity: 0;
-        transform: translateY(6px);
-    }
 }

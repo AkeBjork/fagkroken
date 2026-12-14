@@ -3,6 +3,7 @@
 // Når noe endres, sendes hendelsen «innstillinger-endret», så meny og kodeblokker holder seg like.
 
 import { t } from '../i18n';
+import { standardBevegelse } from '../lib/standardvalg';
 
 export type Sprak = 'en' | 'nb';
 export type Skrivemate = 'camel' | 'snake';
@@ -112,6 +113,65 @@ export function settKodeskrift(skrift: Kodeskrift) {
         document.documentElement.dataset.kodeskrift = skrift;
         lagre(NOKKEL_KODESKRIFT, skrift);
     }
+    varsle();
+}
+
+// Bevegelse og respons (B82). «system» betyr at eleven ikke har valgt selv:
+// da gjelder rolig (a) hvis maskinen ber om mindre bevegelse, ellers standardnivået.
+export type Bevegelse = 'a' | 'b' | 'c';
+export type BevegelseValg = 'system' | Bevegelse;
+export const NOKKEL_BEVEGELSE = 'fagkroken-bevegelse';
+const mindreBevegelse = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function les(nokkel: string): string | null {
+    try {
+        return localStorage.getItem(nokkel);
+    } catch {
+        return null;
+    }
+}
+
+export function hentBevegelseValg(): BevegelseValg {
+    const v = les(NOKKEL_BEVEGELSE);
+    return v === 'a' || v === 'b' || v === 'c' ? v : 'system';
+}
+
+/** Nivået som gjelder nå. */
+export function hentBevegelse(): Bevegelse {
+    const v = document.documentElement.dataset.bevegelse;
+    return v === 'b' || v === 'c' ? v : 'a';
+}
+
+function brukBevegelse(valg: BevegelseValg) {
+    document.documentElement.dataset.bevegelse =
+        valg === 'system' ? (mindreBevegelse.matches ? 'a' : standardBevegelse) : valg;
+}
+
+export function settBevegelse(valg: BevegelseValg) {
+    if (valg === 'system') fjern(NOKKEL_BEVEGELSE);
+    else lagre(NOKKEL_BEVEGELSE, valg);
+    brukBevegelse(valg);
+    varsle();
+}
+
+// Endrer eleven innstillingen på maskinen mens siden er åpen, følger siden etter.
+mindreBevegelse.addEventListener('change', () => {
+    if (hentBevegelseValg() === 'system') {
+        brukBevegelse('system');
+        varsle();
+    }
+});
+
+// Lyd ved riktig og feil svar. Av til eleven slår den på.
+export const NOKKEL_LYD = 'fagkroken-lyd';
+
+export function hentLyd(): boolean {
+    return les(NOKKEL_LYD) === 'pa';
+}
+
+export function settLyd(pa: boolean) {
+    if (pa) lagre(NOKKEL_LYD, 'pa');
+    else fjern(NOKKEL_LYD);
     varsle();
 }
 

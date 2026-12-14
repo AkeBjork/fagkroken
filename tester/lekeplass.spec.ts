@@ -42,13 +42,15 @@ test('flippkortet snus og går videre til neste kort', async ({ page }) => {
     await expect(kort.locator('.flippkort-ferdig')).toContainText('Du kunne 1 av 3');
 });
 
-test('lyd kan bare slås på i variant C', async ({ page }) => {
-    const lyd = page.getByRole('checkbox', { name: /Lyd/ });
-    await expect(lyd).toBeDisabled();
-    await page.getByRole('radio', { name: /C: Livlig/ }).check();
-    await expect(lyd).toBeEnabled();
+test('variantvalget på lekeplassen gjelder hele siden, og lyden er av til eleven slår den på', async ({ page }) => {
+    const lyd = page.getByRole('checkbox', { name: 'Lyd ved riktig og feil svar' }).first();
     await expect(lyd).not.toBeChecked();
-    await expect(page.locator('.lekeplass')).toHaveAttribute('data-variant', 'c');
+    await page.getByRole('radio', { name: /C: Livlig/ }).check();
+    await expect(page.locator('html')).toHaveAttribute('data-bevegelse', 'c');
+    await page.goto('emner/lokker/while-lokker/');
+    await expect(page.locator('html')).toHaveAttribute('data-bevegelse', 'c');
+    await page.getByRole('button', { name: 'Meny' }).click();
+    await expect(page.getByRole('radio', { name: 'Livlig' })).toBeChecked();
 });
 
 for (const tema of ['light', 'dark'] as const) {

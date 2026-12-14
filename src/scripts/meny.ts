@@ -1,16 +1,21 @@
 // Menyen øverst: åpne og lukke, og innstillingene for fag og kodestil.
 import {
     HENDELSE,
+    hentBevegelseValg,
     hentKodeskrift,
+    hentLyd,
     hentKodestil,
     hentSkjulteFag,
     hentSkrift,
     hentTema,
+    settBevegelse,
     settKodeskrift,
+    settLyd,
     settKodestil,
     settSkjulteFag,
     settSkrift,
     settTema,
+    type BevegelseValg,
     type Kodeskrift,
     type Skrift,
     type Skrivemate,
@@ -91,6 +96,10 @@ temaValg.forEach((r) => r.addEventListener('change', () => settTema(r.value as T
 skriftValg.forEach((r) => r.addEventListener('change', () => settSkrift(r.value as Skrift)));
 const kodeskriftValg = [...document.querySelectorAll<HTMLInputElement>('input[name="meny-kodeskrift"]')];
 kodeskriftValg.forEach((r) => r.addEventListener('change', () => settKodeskrift(r.value as Kodeskrift)));
+const bevegelseValg = [...document.querySelectorAll<HTMLInputElement>('input[name="meny-bevegelse"]')];
+bevegelseValg.forEach((r) => r.addEventListener('change', () => settBevegelse(r.value as BevegelseValg)));
+const lydBoks = document.querySelector<HTMLInputElement>('input[name="meny-lyd"]');
+lydBoks?.addEventListener('change', () => settLyd(lydBoks.checked));
 
 function oppdaterUtseende() {
     const tema = hentTema();
@@ -99,6 +108,9 @@ function oppdaterUtseende() {
     skriftValg.forEach((r) => (r.checked = r.value === skrift));
     const kodeskrift = hentKodeskrift();
     kodeskriftValg.forEach((r) => (r.checked = r.value === kodeskrift));
+    const bevegelse = hentBevegelseValg();
+    bevegelseValg.forEach((r) => (r.checked = r.value === bevegelse));
+    if (lydBoks) lydBoks.checked = hentLyd();
 }
 
 function oppdater() {

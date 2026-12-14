@@ -1,42 +1,36 @@
-// Lekeplassen: tre varianter av tilbakemelding (B62b). Variant A er rolig, B middels og C livlig.
-// Bevegelse slås av når maskinen ber om det (B63). Lyd bare i C, og bare når eleven slår den på (B62c).
-// Siden lagrer ingenting om eleven.
+// Lekeplassen: tre nivåer av respons (B62b, B82). A er rolig, B middels og C livlig.
+// Nivået og lyden er de samme innstillingene som i menyen. Lyd bare når eleven slår den på.
+// Siden lagrer ingenting om eleven, bare innstillingene i nettleseren.
 import { t } from '../i18n';
+import { HENDELSE, hentBevegelse, hentLyd, settBevegelse, settLyd, type Bevegelse } from './innstillinger';
 
-type Variant = 'a' | 'b' | 'c';
+// Nivået gjelder hele siden (B82). Variantvelgeren her er den samme innstillingen som i menyen.
+const variant = (): Bevegelse => hentBevegelse();
+const medBevegelse = () => variant() !== 'a';
 
-const lekeplass = document.querySelector<HTMLElement>('.lekeplass');
-const mindreBevegelse = window.matchMedia('(prefers-reduced-motion: reduce)');
+const variantValg = [...document.querySelectorAll<HTMLInputElement>('input[name="variant"]')];
 const lydBoks = document.querySelector<HTMLInputElement>('input[name="lyd"]');
 
-function variant(): Variant {
-    return (lekeplass?.dataset.variant as Variant) ?? 'a';
-}
-
-function medBevegelse(): boolean {
-    return variant() !== 'a' && !mindreBevegelse.matches;
-}
-
-// ---------- Variantvelgeren ----------
-
-document.querySelectorAll<HTMLInputElement>('input[name="variant"]').forEach((valg) => {
+variantValg.forEach((valg) =>
     valg.addEventListener('change', () => {
-        if (!lekeplass) return;
-        lekeplass.dataset.variant = valg.value;
-        if (lydBoks) {
-            lydBoks.disabled = valg.value !== 'c';
-            if (lydBoks.disabled) lydBoks.checked = false;
-        }
+        settBevegelse(valg.value as Bevegelse);
         nullstillRekke();
-    });
-});
+    }),
+);
+lydBoks?.addEventListener('change', () => settLyd(lydBoks.checked));
+
+function visValg() {
+    const naa = variant();
+    variantValg.forEach((v) => (v.checked = v.value === naa));
+    if (lydBoks) lydBoks.checked = hentLyd();
+}
 
 // ---------- Lyd (bare C): korte toner laget i nettleseren, ingen lydfiler ----------
 
 let lydkontekst: AudioContext | undefined;
 
 function spillTone(frekvenser: number[], type: OscillatorType, varighet: number) {
-    if (variant() !== 'c' || !lydBoks?.checked) return;
+    if (!hentLyd()) return;
     lydkontekst ??= new AudioContext();
     const start = lydkontekst.currentTime;
     frekvenser.forEach((frekvens, i) => {
@@ -60,7 +54,7 @@ const lydFeil = () => spillTone([196], 'triangle', 0.2);
 // ---------- Små ruter som spretter ut ved riktig svar (bare C) ----------
 
 function ruteregn(fra: HTMLElement) {
-    if (variant() !== 'c' || mindreBevegelse.matches) return;
+    if (variant() !== 'c') return;
     const boks = fra.getBoundingClientRect();
     const farger = ['var(--penn)', 'var(--riktig)', 'var(--marg)'];
     for (let i = 0; i < 12; i++) {
@@ -257,3 +251,6 @@ document.querySelector('.prov-knapp')?.addEventListener('click', (e) => {
     const knapp = e.currentTarget as HTMLElement;
     spill(knapp, 'sprett');
 });
+
+visValg();
+document.addEventListener(HENDELSE, visValg);
