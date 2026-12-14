@@ -6,7 +6,8 @@ import { t } from '../i18n';
 interface Props {
     /** Unikt prefiks for id-er på siden. */
     id: string;
-    kort: { begrep: string; definisjon: string }[];
+    /** tillegg: språkdelene i definisjonen, med fagene de hører til (B108). */
+    kort: { begrep: string; definisjon: string; tillegg?: { fag?: string; tekst: string }[] }[];
 }
 
 const { id, kort } = Astro.props;

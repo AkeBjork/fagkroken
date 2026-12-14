@@ -2,7 +2,7 @@
 // Begrepslisten (B13, B13b, B109-B112): fagbegreper alfabetisk med bokstavlenker og søk, og kodeordene som egen del.
 // Ved hvert begrep: kilde, eksempel bak en knapp og lenke til emnet. Det som ikke er godkjent, er merket (B103, B105).
 import Grunnside from '../../layouts/Grunnside.astro';
-import { begrepNavn, fagAttributt, hentInnhold, lenke } from '../../lib/innhold';
+import { begrepNavn, definisjonHtml, fagAttributt, hentInnhold, lenke } from '../../lib/innhold';
 import { eksempelHtml, fagForSprak } from '../../lib/ordforklaring';
 import { t } from '../../i18n';
 import '../../styles/begreper.css';
@@ -29,14 +29,14 @@ const fagbegreper = await Promise.all(
                 id: x.id,
                 navn: begrepNavn(x),
                 bokstav: x.data.begrep.charAt(0).toLocaleUpperCase('nb'),
-                definisjon: x.data.definisjon,
+                definisjon: definisjonHtml(x, fag),
                 kilde: x.data.kilde,
                 emne: x.data.emne,
                 lesMer,
                 godkjent,
                 eksempel: x.data.eksempel ? await eksempelHtml(x.data.eksempel, x.data.utskrift, fag, `begreper.yaml ${x.id}`) : '',
                 fag: x.data.fag.length < alleFag.length ? fagAttributt(x.data.fag) : undefined,
-                sok: [x.data.begrep, x.data.engelsk ?? '', x.data.definisjon].join(' ').toLowerCase(),
+                sok: [x.data.begrep, x.data.engelsk ?? '', x.data.definisjon, x.data.iSprak?.js ?? '', x.data.iSprak?.python ?? ''].join(' ').toLowerCase(),
             };
         }),
 );
@@ -114,7 +114,7 @@ const brodsmuler = [{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: b.tit
                                             </span>
                                         </p>
                                     )}
-                                    <p class="begrep-definisjon">{x.definisjon}</p>
+                                    <p class="begrep-definisjon" set:html={x.definisjon} />
                                     <p class="begrep-fakta">
                                         <span>
                                             {b.kilde}:{' '}

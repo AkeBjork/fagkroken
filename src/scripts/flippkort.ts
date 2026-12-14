@@ -4,7 +4,9 @@ import { t } from '../i18n';
 import { lydRiktig, medBevegelse, ruteregn, spill } from './effekter';
 
 document.querySelectorAll<HTMLElement>('.flippkort').forEach((flipp) => {
-    const kort: { begrep: string; definisjon: string }[] = JSON.parse(flipp.dataset.kort ?? '[]');
+    const kort: { begrep: string; definisjon: string; tillegg?: { fag?: string; tekst: string }[] }[] = JSON.parse(
+        flipp.dataset.kort ?? '[]',
+    );
     const teller = flipp.querySelector<HTMLElement>('.flippkort-teller')!;
     const knapp = flipp.querySelector<HTMLButtonElement>('.flippkort-kort')!;
     const forside = flipp.querySelector<HTMLElement>('.flippkort-forside')!;
@@ -24,7 +26,18 @@ document.querySelectorAll<HTMLElement>('.flippkort').forEach((flipp) => {
         snudd = false;
         flipp.classList.remove('er-snudd');
         forside.textContent = k.begrep;
-        bakside.textContent = k.definisjon;
+        // Teksten i ett element, så baksiden (en flexboks) ikke legger bitene ved siden av hverandre.
+        const tekst = document.createElement('span');
+        tekst.textContent = k.definisjon;
+        // Språkdelene får data-fag, så fagvelgeren skjuler den som ikke er valgt (B108).
+        for (const t of k.tillegg ?? []) {
+            const del = document.createElement('span');
+            del.className = 'sprak-tillegg';
+            if (t.fag) del.dataset.fag = t.fag;
+            del.textContent = ` ${t.tekst}`;
+            tekst.append(del);
+        }
+        bakside.replaceChildren(tekst);
         forside.removeAttribute('aria-hidden');
         bakside.setAttribute('aria-hidden', 'true');
         teller.textContent = t.ovelse.kort(nr + 1, kort.length);
@@ -41,7 +54,7 @@ document.querySelectorAll<HTMLElement>('.flippkort').forEach((flipp) => {
         // Bare siden som vises, leses av skjermleser.
         (snudd ? forside : bakside).setAttribute('aria-hidden', 'true');
         (snudd ? bakside : forside).removeAttribute('aria-hidden');
-        status.textContent = snudd ? kort[nr].definisjon : kort[nr].begrep;
+        status.textContent = snudd ? bakside.innerText : kort[nr].begrep;
         svar.hidden = !snudd;
     });
 

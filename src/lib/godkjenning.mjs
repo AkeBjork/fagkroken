@@ -83,7 +83,13 @@ export function alleTing(rot = process.cwd()) {
             nokkel: `begrep/${b.id}`,
             type: 'begrep',
             tittel: b.begrep,
-            innhold: somYaml({ begrep: b.begrep, ...(b.engelsk ? { engelsk: b.engelsk } : {}), definisjon: b.definisjon, kilde: b.kilde }),
+            innhold: somYaml({
+                begrep: b.begrep,
+                ...(b.engelsk ? { engelsk: b.engelsk } : {}),
+                definisjon: b.definisjon,
+                ...(b.iSprak ? { iSprak: b.iSprak } : {}),
+                kilde: b.kilde,
+            }),
         });
         if (b.eksempel) {
             ting.push({

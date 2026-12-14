@@ -96,6 +96,8 @@ const begreper = defineCollection({
         // false for ord som også er vanlige ord («teller», «steg»): da blir de ikke knapper i teksten (B101).
         iTeksten: z.boolean().default(true),
         definisjon: z.string(),
+        // Tillegg til definisjonen for hvert språk. Vises bare for faget som er valgt (B108).
+        iSprak: z.object({ js: z.string().optional(), python: z.string().optional() }).optional(),
         kilde: z.object({
             type: z.enum(['laereboka', 'udir', 'dokumentasjon', 'laereren']),
             tekst: z.string().optional(),

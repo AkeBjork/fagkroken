@@ -3,13 +3,13 @@
 // Ikke i menyen. Læreren deler lenken i Teams sammen med et Forms-skjema. Siden lagrer ingenting om eleven.
 import Grunnside from '../../layouts/Grunnside.astro';
 import Flippkort from '../../components/Flippkort.astro';
-import { begrepNavn, hentInnhold, lenke } from '../../lib/innhold';
+import { begrepNavn, hentInnhold, lenke, sprakTillegg } from '../../lib/innhold';
 import { kodeHtml } from '../../lib/kode';
 import { t } from '../../i18n';
 import '../../styles/lekeplass.css';
 
-const { begreper, godkjente } = await hentInnhold();
-const kort = begreper.filter((b) => godkjente.has(`begrep/${b.id}`)).map((b) => ({ begrep: begrepNavn(b), definisjon: b.data.definisjon }));
+const { begreper, godkjente, fag } = await hentInnhold();
+const kort = begreper.filter((b) => godkjente.has(`begrep/${b.id}`)).map((b) => ({ begrep: begrepNavn(b), definisjon: b.data.definisjon, tillegg: sprakTillegg(b, fag) }));
 
 const kilde = 'src/pages/lekeplass/index.astro';
 const kodeJs = await kodeHtml(

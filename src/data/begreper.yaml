@@ -2,6 +2,7 @@
 # kilde.type: laereboka, udir, dokumentasjon eller laereren. Lenke er valgfri.
 # lesMer: valgfri lenke til en bredere forklaring, skrevet som emne/underemne.
 # iTeksten: false for begreper som også er vanlige ord, så de ikke blir knapper i teksten (for eksempel «teller»).
+# iSprak: tillegg til definisjonen for hvert språk (js, python). Vises bare for faget som er valgt (B108).
 # engelsk: valgfri engelsk term, når den er vanligere i norske IT-yrker enn den norske (B112). Vises i parentes.
 # Læreren godkjenner i verktøyet (npm run godkjenn). Godkjenningene ligger i godkjenninger.json (B105).
 # eksempel: valgfritt kort kodeeksempel (js og/eller python) som vises når begrepet trykkes på (B101).
@@ -60,7 +61,10 @@
 - id: lokkekropp
   begrep: løkkekropp
   engelsk: loop body
-  definisjon: Koden inne i løkka, den som gjentas i hver runde. I JavaScript står den mellom { og }, i Python er den rykket inn under linja med for eller while.
+  definisjon: Koden inne i løkka, den som gjentas i hver runde. Løkkekroppen er en kodeblokk, altså kode som hører sammen.
+  iSprak:
+    js: I JavaScript står kodeblokken mellom { og }.
+    python: I Python er kodeblokken rykket inn under linja med for eller while.
   kilde: {type: laereren}
   fag: [it1, it2]
   emne: lokker
@@ -105,7 +109,7 @@
   begrep: teller
   engelsk: counter
   iTeksten: false
-  definisjon: En variabel som holder styr på hvor mange ganger noe har skjedd. Den starter ofte på 0 og økes med 1 hver gang.
+  definisjon: En variabel som holder styr på hvor mange ganger noe har skjedd. Den starter ofte på 0 og økes med 1 hver gang, men kan settes til egne verdier.
   kilde: {type: laereren}
   fag: [it1, it2]
   emne: lokker

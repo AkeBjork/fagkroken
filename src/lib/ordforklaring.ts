@@ -5,7 +5,7 @@
 // med data-ord, så valget «Hver gang» kan gjøre dem til knapper, og «Av» kan gjøre alle til tekst (B104, scripts/ordforklaring.ts).
 import type { CollectionEntry } from 'astro:content';
 import type { Fag } from './innhold';
-import { begrepNavn, fagAttributt, lenke } from './innhold';
+import { begrepNavn, definisjonHtml, fagAttributt, lenke } from './innhold';
 import { kodeHtml } from './kode';
 import { byttNavnIKode } from './ordbok';
 import { t } from '../i18n';
@@ -17,6 +17,7 @@ type Sprak = 'js' | 'python';
 interface Forklaring {
     nokkel: string;
     tittel: string;
+    /** Forklaringen som HTML (allerede trygg). */
     tekst: string;
     eksempel?: Partial<Record<Sprak, string>>;
     utskrift?: string | Partial<Record<Sprak, string>>;
@@ -188,7 +189,7 @@ export class Ordforklaringer {
         return {
             nokkel: `begreper/${b.id}`,
             tittel: begrepNavn(b),
-            tekst: b.data.definisjon,
+            tekst: definisjonHtml(b, this.fag),
             eksempel: b.data.eksempel,
             utskrift: b.data.utskrift,
             // Definisjonen og eventuelt eksemplet må begge være godkjent.
@@ -201,7 +202,7 @@ export class Ordforklaringer {
         return {
             nokkel: `kodeord/${k.id}`,
             tittel: k.data.ord,
-            tekst: k.data.forklaring,
+            tekst: escape(k.data.forklaring),
             eksempel: k.data.eksempel,
             utskrift: k.data.utskrift,
             godkjent: this.godkjente.has(`kodeord/${k.id}`),
@@ -217,7 +218,7 @@ export class Ordforklaringer {
         const lesMer = f.lesMer ? `<p class="ordboble-mer"><a href="${lenke(`emner/${f.lesMer}/`)}">${o.lesMer}</a></p>` : '';
         return `<div id="${id}" popover class="ordboble" role="dialog" aria-labelledby="${id}-tittel">
 <div class="ordboble-topp"><p class="ordboble-tittel" id="${id}-tittel">${escape(f.tittel)}</p><button type="button" class="ordboble-lukk" popovertarget="${id}" popovertargetaction="hide"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><span class="skjult-for-oyet">${o.lukk}</span></button></div>
-${merke}<p>${escape(f.tekst)}</p>${deler}${lesMer}
+${merke}<p>${f.tekst}</p>${deler}${lesMer}
 <span id="${id}-hint" hidden>${o.trykkForForklaring}</span></div>`;
     }
 }

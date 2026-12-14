@@ -77,6 +77,8 @@ console.log(`Summen er ${totalAmount}`);
 
 `//` er deling uten desimaler: `20 // 2` er `10`.
 
+Desimalene kuttes bort, de rundes ikke av: `3 // 2` er `1`, ikke `1.5` eller `2`.
+
 ```python
 # Summen av partallene fra 2 til 20
 maxNumber = 20

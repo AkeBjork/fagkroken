@@ -198,6 +198,30 @@ export function begrepNavn(b: CollectionEntry<'begreper'>): string {
     return b.data.engelsk ? `${b.data.begrep} (${b.data.engelsk})` : b.data.begrep;
 }
 
+const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** Fagene som bruker et språk, som verdi til data-fag («it1»), eller undefined når alle fagene bruker det. */
+export function fagForKode(sprak: 'js' | 'python', fag: Fag[]): string | undefined {
+    const navn = sprak === 'js' ? 'javascript' : 'python';
+    const ider = fag.filter((f) => (f.data.programmeringssprak as string[]).includes(navn)).map((f) => f.id);
+    return ider.length < fag.length ? fagAttributt(ider) : undefined;
+}
+
+/** Tilleggene for hvert språk i et begrep, med fagene de hører til (B108). */
+export function sprakTillegg(b: CollectionEntry<'begreper'>, fag: Fag[]): { fag?: string; tekst: string }[] {
+    return (['js', 'python'] as const)
+        .filter((s) => b.data.iSprak?.[s])
+        .map((s) => ({ fag: fagForKode(s, fag), tekst: b.data.iSprak![s]! }));
+}
+
+/** Definisjonen som HTML, med språkdelene merket for fagvelgeren. */
+export function definisjonHtml(b: CollectionEntry<'begreper'>, fag: Fag[]): string {
+    const tillegg = sprakTillegg(b, fag)
+        .map((x) => ` <span class="sprak-tillegg"${x.fag ? ` data-fag="${x.fag}"` : ''}>${escapeHtml(x.tekst)}</span>`)
+        .join('');
+    return escapeHtml(b.data.definisjon) + tillegg;
+}
+
 /** Lenke med riktig base (/fagkroken). */
 export function lenke(sti: string): string {
     const base = import.meta.env.BASE_URL.replace(/\/$/, '');

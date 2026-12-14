@@ -6,7 +6,7 @@ import Flippkort from '../../../components/Flippkort.astro';
 import Quiz from '../../../components/Quiz.astro';
 import NivaMerke from '../../../components/NivaMerke.astro';
 import { forberedOppgaver } from '../../../lib/oppgaver';
-import { begrepNavn } from '../../../lib/innhold';
+import { begrepNavn, sprakTillegg } from '../../../lib/innhold';
 import { forberedQuiz } from '../../../lib/quiz';
 import { fagAttributt, fagForUnderemne, hentInnhold, lenke } from '../../../lib/innhold';
 import { liste, t } from '../../../i18n';
@@ -55,7 +55,7 @@ const emneTekst = tekster
 const kort = begreper
     .filter((b) => godkjente.has(`begrep/${b.id}`))
     .filter((b) => b.data.emne === emne.id || (b.data.iTeksten && new RegExp(`\\b${b.data.begrep.toLowerCase()}`, 'u').test(emneTekst)))
-    .map((b) => ({ begrep: begrepNavn(b), definisjon: b.data.definisjon }));
+    .map((b) => ({ begrep: begrepNavn(b), definisjon: b.data.definisjon, tillegg: sprakTillegg(b, fag) }));
 
 const fakta = `${t.emner.fag}: ${liste(emne.data.fag.map(kortnavn))}${emne.data.type === 'fordypning' ? ` · ${t.emner.fordypning}` : ''}`;
 ---

@@ -37,7 +37,7 @@ quiz:
       tekst: Hvilket nøkkelord starter en løkke som gjentas så lenge en betingelse er sann?
       svar: ['while']
       hint: Nøkkelordet er engelsk og betyr «så lenge».
-      forklaring: '`while` gjentar koden så lenge betingelsen er sann, både i JavaScript og Python.'
+      forklaring: '`while` gjentar koden så lenge betingelsen er sann.'
 ---
 
 *Plassholdertekst for å teste strukturen. Den byttes ut i iterasjon 5.*

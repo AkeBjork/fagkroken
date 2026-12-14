@@ -23,6 +23,9 @@ const status = document.getElementById('status');
 const filter = document.getElementById('bare-uferdige');
 const oversikt = document.getElementById('oversikt');
 
+// Kildetypene lagres uten æøå (laereren), men vises slik de skrives (læreren). Bare visningen endres.
+const lesbar = (tekst) => tekst.replace(/\blaereren\b/g, 'læreren').replace(/\blaereboka\b/g, 'læreboka');
+
 function lag(tagg, tekst, klasse) {
     const el = document.createElement(tagg);
     if (tekst !== undefined) el.textContent = tekst;
@@ -48,7 +51,7 @@ function visForskjell(forskjell) {
     const pre = lag('pre');
     for (const { type, linje } of forskjell) {
         const tegn = type === 'ny' ? '+ ' : type === 'borte' ? '− ' : '  ';
-        pre.append(lag('span', tegn + linje + '\n', `linje-${type}`));
+        pre.append(lag('span', tegn + lesbar(linje) + '\n', `linje-${type}`));
     }
     boks.append(pre);
     return boks;
@@ -85,7 +88,7 @@ function kort(ting) {
     if (ting.forskjell) artikkel.append(visForskjell(ting.forskjell));
 
     const innhold = lag('details');
-    innhold.append(lag('summary', 'Vis hele innholdet'), lag('pre', ting.innhold));
+    innhold.append(lag('summary', 'Vis hele innholdet'), lag('pre', lesbar(ting.innhold)));
     // Korte ting (begreper, kodeord, navn) vises åpne.
     if (ting.innhold.length < 600) innhold.open = true;
     artikkel.append(innhold);

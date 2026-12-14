@@ -76,3 +76,11 @@ for (const tema of ['light', 'dark'] as const) {
         expect(resultat.violations).toEqual([]);
     });
 }
+
+test('språkdelen av en definisjon følger fagvelgeren (B108)', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('fagkroken-skjulte-fag', '["it2"]'));
+    await page.goto('begreper/');
+    const kropp = page.locator('#begrep-lokkekropp .begrep-definisjon');
+    await expect(kropp).toContainText('mellom { og }', { useInnerText: true });
+    await expect(kropp).not.toContainText('rykket inn', { useInnerText: true });
+});
