@@ -47,15 +47,12 @@ for (const oppgave of oppgaver) {
 const antallSporsmal = tekst.data.quiz?.length ?? 0;
 const quiz = steg === 'test' ? await forberedQuiz(tekst.data.quiz, `${tekst.id}.md`, fag) : [];
 
-// Begreper i margen, bare på forklaringen (B84, B134): godkjente begreper som står i teksten.
-// De står i en lukket boks, så eleven åpner dem ved behov. Hvert begrep kan også trykkes på i teksten.
+// Begrepene i underemnet (B84, B134): godkjente begreper som står i forklaringen.
+// De står i en lukket boks under stegene på alle tre stegene, så eleven åpner dem ved behov (lærer 2026-12-15).
 const rentTekst = raHtml.replace(/<[^>]+>/g, ' ').toLowerCase();
-const margBegreper =
-    steg === 'forklaring'
-        ? begreper
-              .filter((b) => godkjente.has(`begrep/${b.id}`))
-              .filter((b) => new RegExp(`(?<![\\p{L}])${b.data.begrep.toLowerCase()}`, 'u').test(rentTekst))
-        : [];
+const margBegreper = begreper
+    .filter((b) => godkjente.has(`begrep/${b.id}`))
+    .filter((b) => new RegExp(`(?<![\\p{L}])${b.data.begrep.toLowerCase()}`, 'u').test(rentTekst));
 
 // Snarvei til promptbyggeren med fag og emne valgt (B113). Faget tas bare med når underemnet gjelder ett fag.
 const kiLenke = lenke(
@@ -123,6 +120,29 @@ const neste =
         )
     }
 
+    <!-- Begrepene står i en lukket boks rett under stegene, også på PC (B134, B135). -->
+    {
+        margBegreper.length > 0 && (
+            <section class="notater" aria-labelledby="notater-tittel">
+                <details>
+                    <summary>
+                        <h2 id="notater-tittel">
+                            {t.side.begreper} <span class="antall">({margBegreper.length})</span>
+                        </h2>
+                    </summary>
+                    <dl>
+                        {margBegreper.map((b) => (
+                            <div>
+                                <dt>{begrepNavn(b)}</dt>
+                                <dd set:html={definisjonHtml(b, fag)} />
+                            </div>
+                        ))}
+                    </dl>
+                </details>
+            </section>
+        )
+    }
+
     {steg === 'forklaring' && <Fragment set:html={html} />}
 
     {
@@ -164,27 +184,6 @@ const neste =
         )
     }
 
-    {
-        margBegreper.length > 0 && (
-            <aside class="notater" slot="notater" aria-labelledby="notater-tittel">
-                <details>
-                    <summary>
-                        <h2 id="notater-tittel">
-                            {t.side.begreper} <span class="antall">({margBegreper.length})</span>
-                        </h2>
-                    </summary>
-                    <dl>
-                        {margBegreper.map((b) => (
-                            <div>
-                                <dt>{begrepNavn(b)}</dt>
-                                <dd set:html={definisjonHtml(b, fag)} />
-                            </div>
-                        ))}
-                    </dl>
-                </details>
-            </aside>
-        )
-    }
 
     <!-- Margen viser bare stien dit du er (B139): alle emner, emnet, underemnet og stegene, rykket inn under hverandre. -->
     <nav class="i-margen med-sti" slot="marg" aria-label={t.side.duErHer}>

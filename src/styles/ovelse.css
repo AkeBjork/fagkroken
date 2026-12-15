@@ -650,7 +650,8 @@
 }
 
 .oppgave-hint > p:first-of-type,
-.oppgave-hint > .sprakdel:first-of-type > :first-child {
+.oppgave-hint > .sprakdel:first-of-type > :first-child,
+.oppgave-hint > .sprakpar:first-of-type > .sprakdel > :first-child {
     margin-top: var(--rom-1);
 }
 

@@ -74,7 +74,7 @@
     --marg-bredde: 0rem; /* venstre marg (underemner). 0 på mobil */
     --side-luft: var(--rom-4); /* luft mot kanten av skjermen */
     --marg-mellomrom: var(--rom-5); /* fra marglinja til teksten */
-    --sidebredde: 80rem;
+    --sidebredde: 90rem;
 
     /* Former */
     --hjorne: 4px;
@@ -123,7 +123,7 @@
 
 @media (min-width: 64rem) {
     :root {
-        --marg-bredde: 13rem;
+        --marg-bredde: 12rem;
         --marg-mellomrom: var(--rom-7);
     }
 }

@@ -172,25 +172,46 @@ export function merkFag(html: string, fag: Fag[]): string {
  * Varsler når felles tekst nevner ett av språkene («I Python …»), fordi den da bør deles.
  */
 export function delEtterSprak(html: string, kilde: string): string {
-    let ut = '';
-    let apen = false;
+    // Delene samles først, så språkdeler som står rett etter hverandre kan settes i et par (B135).
+    const deler: { html: string; sprak: boolean }[] = [];
+    let apen: { html: string; sprak: boolean } | null = null;
     const felles: string[] = [];
     for (const bit of html.split(/(<h[2-6][^>]*>[\s\S]*?<\/h[2-6]>)/)) {
         const m = bit.match(/^<h[2-6][^>]*\sdata-fag="([^"]+)"/);
         if (/^<h[2-6]/.test(bit)) {
-            if (apen) ut += '</div>';
-            apen = !!m;
-            if (m) ut += `<div class="sprakdel" data-fag="${m[1]}">`;
-        } else if (!apen) {
+            apen = m ? { html: `<div class="sprakdel" data-fag="${m[1]}">${bit}`, sprak: true } : null;
+            deler.push(apen ?? { html: bit, sprak: false });
+        } else if (apen) {
+            apen.html += bit;
+        } else {
             felles.push(bit.replace(/<pre[\s\S]*?<\/pre>/g, '').replace(/<[^>]+>/g, ' '));
+            deler.push({ html: bit, sprak: false });
         }
-        ut += bit;
     }
     const blandet = felles.join(' ').match(/\b[Ii] (JavaScript|Python)\b[^.]*\./g);
     if (blandet) {
         console.warn(`[språk] ${kilde}: felles tekst som nevner ett språk, bør stå under «### JavaScript» eller «### Python»:\n  ${blandet.join('\n  ')}`);
     }
-    return apen ? `${ut}</div>` : ut;
+
+    // To eller flere språkdeler på rad (bare mellomrom imellom) pakkes i .sprakpar.
+    // På brede skjermer står de da side om side når begge fag vises (B135).
+    let ut = '';
+    for (let i = 0; i < deler.length; i++) {
+        if (!deler[i].sprak) {
+            ut += deler[i].html;
+            continue;
+        }
+        const par = [deler[i].html + '</div>'];
+        let j = i + 1;
+        while (j < deler.length) {
+            if (deler[j].sprak) par.push(deler[j].html + '</div>');
+            else if (deler[j].html.trim() !== '') break;
+            j++;
+        }
+        ut += par.length > 1 ? `<div class="sprakpar">${par.join('')}</div>` : par[0];
+        i = j - 1;
+    }
+    return ut;
 }
 
 /** Begrepet med engelsk term i parentes når den finnes (B112): «løkke (loop)». */

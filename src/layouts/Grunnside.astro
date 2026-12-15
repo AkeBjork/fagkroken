@@ -33,7 +33,6 @@ interface Props {
 const { tittel, overskrift = tittel, brodsmuler = [], undertittel, ikkeKvalitetssikret = false } = Astro.props;
 const sidetittel = tittel === t.sideNavn ? tittel : `${tittel} - ${t.sideNavn}`;
 const harMarg = Astro.slots.has('marg');
-const harNotater = Astro.slots.has('notater');
 
 const { fag } = await hentInnhold();
 const fagId = fag.map((f) => f.id);
@@ -198,7 +197,7 @@ const oppstart = JSON.stringify({ fag: fagId, kodestiler, standardBevegelse, sta
                 </div>
             </div>
         </header>
-        <div class:list={['rad', 'sideinnhold', { 'med-notater': harNotater }]}>
+        <div class:list={['rad', 'sideinnhold']}>
             <main id="innhold" tabindex="-1">
                 <section class="velkomst" aria-labelledby="velkomst-tittel">
                     <h2 id="velkomst-tittel">{t.velkomst.tittel}</h2>
@@ -225,7 +224,6 @@ const oppstart = JSON.stringify({ fag: fagId, kodestiler, standardBevegelse, sta
                 </section>
                 <slot />
             </main>
-            {harNotater && <slot name="notater" />}
             {harMarg && <slot name="marg" />}
         </div>
         <footer class="bunn">

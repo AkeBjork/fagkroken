@@ -697,11 +697,11 @@ main:focus {
     }
 }
 
-/* Begreper i høyre marg, som notater med blå penn. På mobil står de under teksten. */
+/* Begrepene står rett under stegene, med tynne streker over og under (B134, B135). */
 .notater {
-    margin-top: var(--rom-7);
-    padding-top: var(--rom-5);
-    border-top: var(--strek-bredde) solid var(--strek);
+    margin: 0 0 var(--rom-6);
+    padding-block: var(--rom-1);
+    border-block: var(--strek-bredde) solid var(--strek);
     font-size: var(--str-litt-liten);
     line-height: var(--linjehoyde-middels);
 }
@@ -757,7 +757,7 @@ main:focus {
 }
 
 .notater details[open] > dl {
-    margin-top: var(--rom-3);
+    margin-block: var(--rom-3) var(--rom-4);
 }
 
 .notater dl {
@@ -776,20 +776,10 @@ main:focus {
     color: var(--blekk-dempet);
 }
 
-@media (min-width: 64rem) {
-    .sideinnhold.med-notater {
-        grid-template-columns: var(--marg-bredde) minmax(0, 1fr) 14rem;
-    }
-
-    .med-notater > .notater {
-        grid-column: 3;
-        grid-row: 1;
-        align-self: start;
-        position: sticky;
-        top: var(--rom-5);
-        margin-top: 0;
-        padding-top: 0;
-        border-top: 0;
+@media (min-width: 48rem) {
+    .notater dl {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--rom-6);
     }
 }
 
@@ -1007,4 +997,21 @@ main td code {
 .velkomst .velkomst-status {
     margin: 0;
     font-weight: var(--tykkelse-halvfet);
+}
+
+/* ---------- JavaScript og Python side om side (B135) ---------- */
+
+/* På brede skjermer står språkdelene i hver sin spalte. Skjuler fagvelgeren den ene,
+   tar den andre hele bredden, fordi skjulte elementer ikke tar plass i flex. */
+@media (min-width: 64rem) {
+    .sprakpar {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--rom-7);
+    }
+
+    .sprakpar > .sprakdel {
+        flex: 1 1 0;
+        min-width: 0;
+    }
 }

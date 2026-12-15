@@ -107,9 +107,9 @@ test('margen viser bare stien dit du er: emnene, emnet, underemnet og stegene (B
     await expect(marg.locator('[aria-current="page"]')).toHaveText('Forklaring');
 });
 
-test('begrepene i margen står i en lukket boks, og bare godkjente begreper fra teksten er med (B134)', async ({ page }) => {
+test('begrepene står i en lukket boks under stegene, og bare godkjente begreper fra teksten er med (B134)', async ({ page }) => {
     await page.goto(underemne);
-    const notater = page.getByRole('complementary', { name: /Begreper/ });
+    const notater = page.getByRole('region', { name: /Begreper/ });
     if ((await notater.count()) === 0) return; // Ingen godkjente begreper i teksten ennå.
     const liste = notater.locator('dl');
     await expect(liste).toBeHidden();
@@ -134,4 +134,32 @@ test('hopp til innholdet er første lenke og flytter fokus', async ({ page, brow
     await expect(hopp).toBeFocused();
     await hopp.press('Enter');
     await expect(page.locator('main')).toBeFocused();
+});
+
+test('JavaScript og Python står side om side på PC når begge fag vises, uten at koden kuttes (B135)', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('emner/lokker/for-lokker/');
+    const [js, py] = await page.locator('main .sprakpar').first().locator(':scope > .sprakdel').all();
+    const [a, b] = [await js.boundingBox(), await py.boundingBox()];
+    expect(Math.abs(a!.y - b!.y)).toBeLessThan(2);
+    expect(b!.x).toBeGreaterThan(a!.x + a!.width);
+    const kuttet = await page.locator('main .sprakpar pre').evaluateAll((pre) => pre.filter((e) => e.scrollWidth > e.clientWidth + 1).length);
+    expect(kuttet).toBe(0);
+});
+
+test('på mobil står JavaScript og Python under hverandre (B135)', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('emner/lokker/for-lokker/');
+    const [js, py] = await page.locator('main .sprakpar').first().locator(':scope > .sprakdel').all();
+    expect((await py.boundingBox())!.y).toBeGreaterThan((await js.boundingBox())!.y + 50);
+});
+
+test('begrepsboksen står under stegene på alle tre stegene', async ({ page }) => {
+    for (const sti of ['emner/lokker/for-lokker/', 'emner/lokker/for-lokker/oppgaver/', 'emner/lokker/for-lokker/test/']) {
+        await page.goto(sti);
+        const boks = page.getByRole('region', { name: /Begreper/ });
+        await expect(boks).toHaveCount(1);
+        // Boksen står etter stegraden.
+        expect(await boks.evaluate((e) => e.previousElementSibling?.classList.contains('stegrad'))).toBe(true);
+    }
 });
