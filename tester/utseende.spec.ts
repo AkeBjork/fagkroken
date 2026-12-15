@@ -99,21 +99,24 @@ test('forrige og neste går mellom underemnene fra første og siste steg (B133)'
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('while-løkker');
 });
 
-test('margen viser hvor du er i emnet', async ({ page }) => {
+test('margen viser bare stien dit du er: emnene, emnet, underemnet og stegene (B139)', async ({ page }) => {
     await page.goto(underemne);
-    const marg = page.getByRole('navigation', { name: 'Underemner i Løkker' });
+    const marg = page.getByRole('navigation', { name: 'Du er her' });
+    await expect(marg.getByRole('link')).toHaveText(['Emner', 'Løkker', 'while-løkker', 'Forklaring', 'Øvingsoppgaver', 'Test deg selv']);
     await expect(marg.locator('[aria-current="true"]')).toHaveText('while-løkker');
     await expect(marg.locator('[aria-current="page"]')).toHaveText('Forklaring');
 });
 
-test('godkjente begreper for emnet og fra teksten står i margen', async ({ page }) => {
+test('begrepene i margen står i en lukket boks, og bare godkjente begreper fra teksten er med (B134)', async ({ page }) => {
     await page.goto(underemne);
-    const notater = page.getByRole('complementary', { name: 'Begreper' });
-    // Godkjente begreper for emnet står alltid der. Andre godkjente begreper kommer i tillegg når de står i teksten.
-    const forEmnet = godkjenteBegreper('lokker');
-    if (forEmnet.length === 0) return;
+    const notater = page.getByRole('complementary', { name: /Begreper/ });
+    if ((await notater.count()) === 0) return; // Ingen godkjente begreper i teksten ennå.
+    const liste = notater.locator('dl');
+    await expect(liste).toBeHidden();
+    await notater.locator('summary').click();
+    await expect(liste).toBeVisible();
     const iMargen = await notater.locator('dt').allTextContents();
-    for (const b of forEmnet) expect(iMargen).toContain(b);
+    await expect(notater.locator('summary')).toContainText(`(${iMargen.length})`);
     for (const b of iMargen) expect(godkjenteBegreper()).toContain(b);
 });
 

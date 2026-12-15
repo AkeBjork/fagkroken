@@ -64,6 +64,19 @@ function visForskjell(forskjell) {
     return boks;
 }
 
+/**
+ * Ordboka lagrer ordene i navnet («nb: forste tall»). Her vises navnene slik de står i koden,
+ * så det er tydelig at det er navn i koden (uten æøå) og ikke vanlig tekst. Bare visningen endres:
+ * godkjenningen gjelder fortsatt innholdet i ordboka.
+ */
+function navnIKoden(innhold) {
+    const linjer = Object.fromEntries(innhold.split('\n').map((l) => [l.slice(0, 2), l.slice(4).split(' ')]));
+    const camel = (ord) => ord.map((o, i) => (i === 0 ? o : o[0].toUpperCase() + o.slice(1))).join('');
+    const snake = (ord) => ord.join('_');
+    const vis = (ord) => `${camel(ord)}  ·  ${snake(ord)}`;
+    return `Norske navn i koden:   ${vis(linjer.nb ?? [])}\nEngelske navn i koden: ${vis(linjer.en ?? [])}\n\nNavn i koden skrives uten æøå (fast regel 4).`;
+}
+
 function kort(ting) {
     const artikkel = lag('article', undefined, 'kort');
     artikkel.dataset.status = ting.status;
@@ -95,7 +108,8 @@ function kort(ting) {
     if (ting.forskjell) artikkel.append(visForskjell(ting.forskjell));
 
     const innhold = lag('details');
-    innhold.append(lag('summary', 'Vis hele innholdet'), lag('pre', lesbar(ting.innhold)));
+    const visning = ting.type === 'ordbok' ? navnIKoden(ting.innhold) : lesbar(ting.innhold);
+    innhold.append(lag('summary', 'Vis hele innholdet'), lag('pre', visning));
     // Korte ting (begreper, kodeord, navn) vises åpne.
     if (ting.innhold.length < 600) innhold.open = true;
     artikkel.append(innhold);

@@ -688,16 +688,6 @@ main:focus {
 }
 
 /* Snarvei til underemnene. Bare på mobil, der underemnene står under teksten. */
-.til-underemner {
-    font-size: var(--str-litt-liten);
-}
-
-@media (min-width: 64rem) {
-    .til-underemner {
-        display: none;
-    }
-}
-
 /* På PC får merket «Ikke kvalitetssikret» plass på én linje, så toppfeltet blir lavere. */
 @media (min-width: 64rem) {
     .utkast {
@@ -716,10 +706,58 @@ main:focus {
     line-height: var(--linjehoyde-middels);
 }
 
+/* Begrepene står i en lukket boks (B134). Overskriften er knappen, med en pil som peker ned når boksen er lukket. */
+.notater summary {
+    display: flex;
+    align-items: center;
+    gap: var(--rom-2);
+    min-height: var(--trykkflate);
+    cursor: pointer;
+    list-style: none;
+    border-radius: var(--hjorne);
+}
+
+.notater summary::-webkit-details-marker {
+    display: none;
+}
+
+.notater summary::before {
+    content: '';
+    flex: none;
+    width: 0.5em;
+    height: 0.5em;
+    border-right: 2px solid var(--penn);
+    border-bottom: 2px solid var(--penn);
+    transform: translateY(-0.15em) rotate(45deg);
+}
+
+.notater details[open] > summary::before {
+    transform: translateY(0.1em) rotate(-135deg);
+}
+
+.notater summary:hover h2 {
+    color: var(--penn);
+    text-decoration: underline;
+}
+
+.notater summary:focus-visible {
+    outline: var(--fokus-bredde) solid var(--penn);
+    outline-offset: 2px;
+}
+
 .notater h2 {
-    margin: 0 0 var(--rom-3);
+    margin: 0;
     font-size: var(--str-litt-liten);
+    color: var(--blekk);
+}
+
+.notater .antall {
+    font-weight: var(--tykkelse-tekst);
     color: var(--blekk-dempet);
+}
+
+.notater details[open] > dl {
+    margin-top: var(--rom-3);
 }
 
 .notater dl {
@@ -854,4 +892,25 @@ main td code {
         line-height: var(--linjehoyde-kompakt);
         text-align: center;
     }
+}
+
+/* Stien i margen (lærer 2026-12-15): emnet, underemnet og stegene, rykket inn under hverandre med en tynn linje,
+   så det ser ut som et tre. Venstrejustert også på PC, ellers synes ikke innrykket. */
+.i-margen.med-sti,
+.i-margen .sti,
+.i-margen .sti ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+}
+
+.i-margen .sti ol {
+    margin-left: var(--rom-3);
+    padding-left: var(--rom-3);
+    border-left: var(--strek-bredde) solid var(--strek);
+}
+
+.i-margen .sti a {
+    margin-inline: 0;
 }

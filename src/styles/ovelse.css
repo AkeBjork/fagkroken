@@ -505,17 +505,25 @@
     border-top: 0;
 }
 
-/* Den første oppgaven trenger ikke egen strek rett under delestreken. */
+/* Litt mindre luft over den første oppgaven, rett under innledningen. */
 .oppgaver > .oppgave:first-of-type {
-    border-top: 0;
-    padding-top: 0;
+    margin-top: var(--rom-5);
 }
 
+/* Hver oppgave står i sin egen ramme med god luft imellom, så det er lett å se hvor en ny oppgave starter
+   (lærer 2026-12-15). Rammen ligger på arket og får ingen skygge (bare lapper som er limt inn, har skygge). */
 .oppgave {
     margin-top: var(--rom-6);
-    padding-top: var(--rom-5);
-    border-top: var(--strek-bredde) solid var(--rute);
+    padding: var(--rom-5);
+    border: var(--strek-bredde) solid var(--strek-tydelig);
+    border-radius: var(--hjorne-stor);
     max-width: 48rem;
+}
+
+@media (max-width: 40rem) {
+    .oppgave {
+        padding: var(--rom-4);
+    }
 }
 
 .oppgave-topp {

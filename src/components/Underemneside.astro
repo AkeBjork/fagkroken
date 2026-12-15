@@ -6,7 +6,7 @@ import type { CollectionEntry } from 'astro:content';
 import Grunnside from '../layouts/Grunnside.astro';
 import Quiz from './Quiz.astro';
 import Oppgaver from './Oppgaver.astro';
-import { begrepNavn, definisjonHtml, delEtterSprak, fagAttributt, fagForUnderemne, hentInnhold, lenke, merkFag } from '../lib/innhold';
+import { begrepNavn, definisjonHtml, delEtterSprak, fagForUnderemne, hentInnhold, lenke, merkFag } from '../lib/innhold';
 import { byttNavnIHtml } from '../lib/ordbok';
 import { forberedQuiz } from '../lib/quiz';
 import { forberedOppgaver } from '../lib/oppgaver';
@@ -47,13 +47,14 @@ for (const oppgave of oppgaver) {
 const antallSporsmal = tekst.data.quiz?.length ?? 0;
 const quiz = steg === 'test' ? await forberedQuiz(tekst.data.quiz, `${tekst.id}.md`, fag) : [];
 
-// Begreper i høyre marg (B84), bare på forklaringen: godkjente begreper for emnet, og godkjente begreper som står i teksten.
+// Begreper i margen, bare på forklaringen (B84, B134): godkjente begreper som står i teksten.
+// De står i en lukket boks, så eleven åpner dem ved behov. Hvert begrep kan også trykkes på i teksten.
 const rentTekst = raHtml.replace(/<[^>]+>/g, ' ').toLowerCase();
 const margBegreper =
     steg === 'forklaring'
         ? begreper
               .filter((b) => godkjente.has(`begrep/${b.id}`))
-              .filter((b) => b.data.emne === emne.id || (b.data.iTeksten && new RegExp(`\\b${b.data.begrep.toLowerCase()}`, 'u').test(rentTekst)))
+              .filter((b) => new RegExp(`(?<![\\p{L}])${b.data.begrep.toLowerCase()}`, 'u').test(rentTekst))
         : [];
 
 // Snarvei til promptbyggeren med fag og emne valgt (B113). Faget tas bare med når underemnet gjelder ett fag.
@@ -103,8 +104,6 @@ const neste =
     brodsmuler={brodsmuler}
     ikkeKvalitetssikret={steg === 'forklaring' && !tekstGodkjent}
 >
-    <p class="til-underemner"><a href="#marg-tittel">{t.side.alleUnderemner(emne.data.tittel)}</a></p>
-
     {
         alleSteg.length > 1 && (
             <nav class="stegrad" aria-label={t.steg.stegINavn}>
@@ -168,52 +167,52 @@ const neste =
     {
         margBegreper.length > 0 && (
             <aside class="notater" slot="notater" aria-labelledby="notater-tittel">
-                <h2 id="notater-tittel">{t.side.begreper}</h2>
-                <dl>
-                    {margBegreper.map((b) => (
-                        <div>
-                            <dt>{begrepNavn(b)}</dt>
-                            <dd set:html={definisjonHtml(b, fag)} />
-                        </div>
-                    ))}
-                </dl>
+                <details>
+                    <summary>
+                        <h2 id="notater-tittel">
+                            {t.side.begreper} <span class="antall">({margBegreper.length})</span>
+                        </h2>
+                    </summary>
+                    <dl>
+                        {margBegreper.map((b) => (
+                            <div>
+                                <dt>{begrepNavn(b)}</dt>
+                                <dd set:html={definisjonHtml(b, fag)} />
+                            </div>
+                        ))}
+                    </dl>
+                </details>
             </aside>
         )
     }
 
-    <nav class="i-margen" slot="marg" aria-labelledby="marg-tittel">
-        <h2 id="marg-tittel">{t.side.underemner(emne.data.tittel)}</h2>
-        <ol>
-            {
-                emne.data.underemner.map((u) => {
-                    const fagListe = fagForUnderemne(emne, u);
-                    const dataFag = fagListe.length < emne.data.fag.length ? fagAttributt(fagListe) : undefined;
-                    return (
-                        <li data-fag={dataFag}>
-                            {harTekst(u.id) ? (
-                                <a href={adresse(u.id)} aria-current={u.id === under.id ? 'true' : undefined}>
-                                    {u.tittel}
-                                </a>
-                            ) : (
-                                <span class="ikke-klar">
-                                    {u.tittel} <span class="ikke-klar-merke">{t.side.kommer}</span>
-                                </span>
-                            )}
-                            {u.id === under.id && alleSteg.length > 1 && (
-                                <ol class="pa-siden" aria-label={t.steg.stegINavn}>
-                                    {alleSteg.map((s) => (
-                                        <li>
-                                            <a href={s.href} aria-current={s.id === steg ? 'page' : undefined}>
-                                                {s.navn}
-                                            </a>
-                                        </li>
-                                    ))}
-                                </ol>
-                            )}
-                        </li>
-                    );
-                })
-            }
+    <!-- Margen viser bare stien dit du er (B139): alle emner, emnet, underemnet og stegene, rykket inn under hverandre. -->
+    <nav class="i-margen med-sti" slot="marg" aria-label={t.side.duErHer}>
+        <ol class="sti">
+            <li>
+                <a href={lenke('emner/')}>{t.emner.tittel}</a>
+                <ol>
+                    <li>
+                        <a href={lenke(`emner/${emne.id}/`)}>{emne.data.tittel}</a>
+                        <ol>
+                            <li>
+                                <a href={grunn} aria-current="true">{under.tittel}</a>
+                                {alleSteg.length > 1 && (
+                                    <ol class="pa-siden" aria-label={t.steg.stegINavn}>
+                                        {alleSteg.map((s) => (
+                                            <li>
+                                                <a href={s.href} aria-current={s.id === steg ? 'page' : undefined}>
+                                                    {s.navn}
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ol>
+                                )}
+                            </li>
+                        </ol>
+                    </li>
+                </ol>
+            </li>
         </ol>
     </nav>
 </Grunnside>

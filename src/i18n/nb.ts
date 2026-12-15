@@ -47,7 +47,7 @@ export const nb = {
         blaINavigasjon: 'Forrige og neste underemne',
         kommer: 'kommer',
         begreper: 'Begreper',
-        alleUnderemner: (emne: string) => `Alle underemner i ${emne}`,
+        duErHer: 'Du er her',
         paSiden: 'På denne siden',
         forklaring: 'Forklaring',
     },
