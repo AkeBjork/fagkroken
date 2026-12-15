@@ -57,7 +57,7 @@
     --tykkelse-halvfet: 600;
     --tykkelse-fet: 700;
     --tykkelse-kode: 500; /* kodeskriftene er tynne, og 500 gir bedre kontrast (lærer 2026-12-14) */
-    --lesebredde: 66ch;
+    --lesebredde: 54ch; /* ca. 75-80 tegn per linje med vanlig tekst. 66ch ga over 90 */
 
     /* Avstander */
     --rom-1: 0.25rem;

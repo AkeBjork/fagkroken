@@ -155,6 +155,9 @@ export const nb = {
         rettingNoyaktig: 'Nøyaktig som datamaskinen',
         rettingNoyaktigHjelp: 'alle tegn må være like, som på en prøve der alle tegn teller',
         rettes: { tilgivende: 'Rettes romslig', noyaktig: 'Rettes nøyaktig' },
+        ulikLinje: (linje: number) => `Linje ${linje} stemmer ikke.`,
+        ulikeAntallLinjer: (svar: number, fasit: number) =>
+            `Svaret ditt har ${svar} ${svar === 1 ? 'linje' : 'linjer'}, men utskriften har ${fasit}.`,
         endreRetting: 'Endre',
         resultat: (riktige: number, av: number) => `Du hadde ${riktige} av ${av} riktig på første forsøk.`,
         taQuizenPaNytt: 'Ta quizen på nytt',
@@ -216,6 +219,7 @@ export const nb = {
         kunneIkkeKopiere: 'Kunne ikke kopiere. Merk teksten og kopier den selv.',
         trengerJs: 'Promptbyggeren trenger JavaScript. Slå det på i nettleseren for å bruke den.',
         lenkeUnderemne: 'Få hjelp av KI med dette underemnet',
+        starDuFast: 'Står du fast også etter hintet?',
         forvent: 'Dette kan du forvente',
         engelskeNavn: 'engelske navn',
         norskeNavn: 'norske navn',

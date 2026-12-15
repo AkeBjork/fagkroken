@@ -9,15 +9,24 @@ interface Props {
     oppgaver: ForberedtOppgave[];
     /** Om teksten på siden er kvalitetssikret. Da merkes oppgaver som ikke er det, hver for seg (B15). */
     sidenErKvalitetssikret: boolean;
+    /** Lenke til promptbyggeren for underemnet (B113). Står rett under innledningen, knyttet til oppgavene (F10). */
+    kiLenke?: string;
 }
 
-const { oppgaver, sidenErKvalitetssikret } = Astro.props;
+const { oppgaver, sidenErKvalitetssikret, kiLenke } = Astro.props;
 const o = t.oppgaver;
 ---
 
 <section class="oppgaver" aria-labelledby="oppgaver-tittel">
     <h2 id="oppgaver-tittel">{o.tittel}</h2>
     <p>{o.intro}</p>
+    {
+        kiLenke && (
+            <p class="ki-lenke">
+                {t.kiHjelp.starDuFast} <a href={kiLenke}>{t.kiHjelp.lenkeUnderemne}</a>.
+            </p>
+        )
+    }
     {
         oppgaver.map((oppgave) => (
             <article class="oppgave" id={oppgave.anker} data-fag={oppgave.fag} aria-labelledby={`${oppgave.anker}-tittel`}>

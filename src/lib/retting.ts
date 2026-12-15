@@ -77,3 +77,33 @@ export function rett(svar: string, fasiter: string[], retting: 'tilgivende' | 'n
     }
     return { riktig: false, merknader: [], nesten: false };
 }
+
+export interface UlikLinje {
+    /** Den første linjen i svaret som ikke stemmer, regnet fra 1. */
+    linje: number;
+    antallISvaret: number;
+    antallIFasiten: number;
+}
+
+/**
+ * For svar over flere linjer (F13): den første linjen som ikke stemmer, så eleven vet hvor feilen er.
+ * Sammenligner linje for linje med samme regler som rettingen. Bruker fasiten som stemmer lengst.
+ * Gir ingenting når svaret eller fasiten bare har én linje.
+ */
+export function forsteUlikeLinje(svar: string, fasiter: string[], retting: 'tilgivende' | 'noyaktig'): UlikLinje | undefined {
+    const linjer = (tekst: string) => {
+        const ryddet = retting === 'noyaktig' ? rydd(tekst) : fjernEkstraMellomrom(rydd(tekst)).toLowerCase();
+        return ryddet.split('\n').map((l) => (retting === 'noyaktig' ? l : utenAnforselstegn(l)));
+    };
+    const s = linjer(svar);
+    let best: UlikLinje | undefined;
+    for (const fasit of fasiter) {
+        const f = linjer(fasit);
+        if (s.length < 2 && f.length < 2) continue;
+        let i = 0;
+        while (i < s.length && i < f.length && s[i] === f[i]) i++;
+        if (i === s.length && i === f.length) return undefined;
+        if (!best || i + 1 > best.linje) best = { linje: i + 1, antallISvaret: s.length, antallIFasiten: f.length };
+    }
+    return best;
+}

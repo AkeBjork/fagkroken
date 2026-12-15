@@ -82,6 +82,8 @@ ol {
 main p,
 main li {
     max-width: var(--lesebredde);
+    /* Unngår ett ord alene på siste linje. Nettlesere uten støtte bryter som vanlig. */
+    text-wrap: pretty;
 }
 
 a {

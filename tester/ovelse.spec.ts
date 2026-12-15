@@ -1,7 +1,7 @@
 // Quiz og flippkort på emnesidene og underemnene (B86, B88-B92).
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { rett } from '../src/lib/retting';
+import { forsteUlikeLinje, rett } from '../src/lib/retting';
 import { godkjenteBegreper } from './hjelp';
 
 const forSide = 'emner/lokker/for-lokker/';
@@ -32,6 +32,15 @@ test.describe('rettingen', () => {
         expect(rett('number += 1', ['number = number + 1'], 'noyaktig').riktig).toBe(true);
         expect(rett('number -= 3;', ['number = number - 3;'], 'tilgivende').riktig).toBe(true);
         expect(rett('number = total + 1', ['number += 1'], 'tilgivende').riktig).toBe(false);
+    });
+
+    test('svar over flere linjer: den første linjen som ikke stemmer (F13)', () => {
+        const fasit = ['Runde 1\nRunde 2\nRunde 3'];
+        expect(forsteUlikeLinje('Runde 1\nRunde 3\nRunde 3', fasit, 'tilgivende')).toEqual({ linje: 2, antallISvaret: 3, antallIFasiten: 3 });
+        expect(forsteUlikeLinje('runde 1\nRunde 2', fasit, 'tilgivende')).toEqual({ linje: 3, antallISvaret: 2, antallIFasiten: 3 });
+        expect(forsteUlikeLinje('runde 1\nRunde 2\nRunde 3', fasit, 'noyaktig')?.linje).toBe(1);
+        expect(forsteUlikeLinje('Runde 1\nRunde 2\nRunde 3', fasit, 'noyaktig')).toBeUndefined();
+        expect(forsteUlikeLinje('10', ['11'], 'tilgivende')).toBeUndefined();
     });
 
     test('to svar er feil, selv om det ene er riktig', () => {
@@ -85,6 +94,10 @@ test('nøyaktig retting huskes på andre sider og sier «Nesten» (B89)', async 
 test('utskrift over flere linjer rettes riktig', async ({ page }) => {
     await page.goto(forTest);
     const sporsmal = page.locator('form.quiz').nth(1);
+    // Feil på linje 2: svaret sier hvilken linje (F13).
+    await sporsmal.getByLabel('Ditt svar').fill('Runde 1\nRunde 3\nRunde 3');
+    await sporsmal.getByRole('button', { name: 'Sjekk svaret' }).click();
+    await expect(sporsmal.locator('.quiz-ulik-linje')).toHaveText('Linje 2 stemmer ikke.');
     await sporsmal.getByLabel('Ditt svar').fill('Runde 1\nRunde 2\nRunde 3');
     await sporsmal.getByRole('button', { name: 'Sjekk svaret' }).click();
     await expect(sporsmal.locator('.quiz-svar')).toContainText('Riktig!');

@@ -3,7 +3,7 @@
 // Når alle synlige spørsmål er ferdige, vises antall riktige på første forsøk. Fremdriften vises øverst (F9).
 // Svarene huskes i fanen (sessionStorage), så de ikke forsvinner ved ny innlasting. Ingenting sendes noe sted.
 import { t } from '../i18n';
-import { rett, type Merknad } from '../lib/retting';
+import { forsteUlikeLinje, rett, type Merknad } from '../lib/retting';
 import { ikonFeil, ikonRiktig, lydFeil, lydRiktig, ruteregn, spill } from './effekter';
 import { HENDELSE, hentRetting, settRetting, type Retting } from './innstillinger';
 
@@ -134,6 +134,8 @@ document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
         const felt = skjema.querySelector<HTMLInputElement | HTMLTextAreaElement>('.quiz-skriv input, .quiz-skriv textarea');
         const riktigIndeks = Number(skjema.dataset.riktig);
         const godtatte: Record<string, string[]> = skjema.dataset.svar ? JSON.parse(skjema.dataset.svar) : {};
+        // Hvilken linje som er feil, for svar over flere linjer (F13).
+        let ulikLinje = '';
 
         const nyTilstand = (): Tilstand => ({ forsok: 0, ferdig: false, riktigForste: false });
         tilstand.set(li, nyTilstand());
@@ -197,6 +199,16 @@ document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
                 const fasiter = retting === 'noyaktig' ? (godtatte[kodestil()] ?? []) : [...new Set(Object.values(godtatte).flat())];
                 const r = rett(tekst, fasiter, retting);
                 riktig = r.riktig;
+                const ulik = r.riktig ? undefined : forsteUlikeLinje(tekst, fasiter, retting);
+                if (ulik) {
+                    // Stemmer alle linjene eleven skrev, mangler det linjer: da sies bare antallet.
+                    const deler = [];
+                    if (ulik.linje <= ulik.antallISvaret) deler.push(o.ulikLinje(ulik.linje));
+                    if (ulik.antallISvaret !== ulik.antallIFasiten) deler.push(o.ulikeAntallLinjer(ulik.antallISvaret, ulik.antallIFasiten));
+                    ulikLinje = ` <span class="quiz-ulik-linje">${deler.join(' ')}</span>`;
+                } else {
+                    ulikLinje = '';
+                }
                 merknader = r.merknader;
                 nesten = r.nesten;
                 felt!.setAttribute('aria-invalid', String(!riktig));
@@ -214,7 +226,7 @@ document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
             } else {
                 if (etikett) spill(etikett, 'rist');
                 lydFeil();
-                visMelding(svarBoks, 'feil', o.feil, nesten ? o.nesten : hint);
+                visMelding(svarBoks, 'feil', o.feil, (nesten ? o.nesten : hint) + ulikLinje);
                 vis.hidden = false;
                 lagreAlle();
             }

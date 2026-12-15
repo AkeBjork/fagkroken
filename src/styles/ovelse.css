@@ -502,6 +502,12 @@
     border: var(--strek-tykk) solid var(--strek);
 }
 
+.quiz-ulik-linje {
+    display: block;
+    margin-top: var(--rom-2);
+    font-weight: var(--tykkelse-halvfet);
+}
+
 .quiz-merknad {
     display: block;
     margin-top: var(--rom-2);
@@ -930,7 +936,11 @@
     scroll-behavior: smooth;
 }
 
-/* Snarvei til promptbyggeren på underemnet (B113). */
-.ki-lenke {
-    margin-top: var(--rom-6);
+/* Snarvei til promptbyggeren (B113), rett under innledningen til oppgavene (F10). */
+.oppgaver > .ki-lenke {
+    margin-top: calc(-1 * var(--rom-2));
+}
+
+.ki-lenke a {
+    font-weight: var(--tykkelse-halvfet);
 }

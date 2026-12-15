@@ -148,10 +148,7 @@ const neste =
     {
         steg === 'oppgaver' && (
             <>
-                <Oppgaver oppgaver={oppgaver} sidenErKvalitetssikret={true} />
-                <p class="ki-lenke">
-                    <a href={kiLenke}>{t.kiHjelp.lenkeUnderemne}</a>
-                </p>
+                <Oppgaver oppgaver={oppgaver} sidenErKvalitetssikret={true} kiLenke={kiLenke} />
             </>
         )
     }
