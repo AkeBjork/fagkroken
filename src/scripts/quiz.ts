@@ -81,11 +81,29 @@ document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
     }
 
     // Strenghet (B89): samme valg i alle quizer, og det huskes i nettleseren.
+    // Valget står som en liten linje ved første synlige svarfelt (B136), og i menyen.
+    const rettingBoks = quiz.querySelector<HTMLDetailsElement>('.quiz-retting');
+    const rettingNavn = rettingBoks?.querySelector<HTMLElement>('.quiz-retting-navn');
     const rettingValg = [...quiz.querySelectorAll<HTMLInputElement>('.quiz-retting input')];
-    const visRetting = () => rettingValg.forEach((r) => (r.checked = r.value === hentRetting()));
+    const visRetting = () => {
+        const retting = hentRetting();
+        rettingValg.forEach((r) => (r.checked = r.value === retting));
+        if (rettingNavn) rettingNavn.textContent = o.rettes[retting];
+    };
     rettingValg.forEach((r) => r.addEventListener('change', () => settRetting(r.value as Retting)));
+    const flyttRetting = () => {
+        const forste = [...quiz.querySelectorAll<HTMLElement>('.quiz-liste > li')]
+            .filter(erSynlig)
+            .map((li) => li.querySelector<HTMLElement>('.quiz-skriv'))
+            .find((x) => x);
+        if (rettingBoks && forste && rettingBoks.parentElement !== forste) forste.append(rettingBoks);
+    };
     visRetting();
-    document.addEventListener(HENDELSE, visRetting);
+    flyttRetting();
+    document.addEventListener(HENDELSE, () => {
+        visRetting();
+        flyttRetting();
+    });
 
     function sjekkOmFerdig(stille = false) {
         visFremdrift();
@@ -112,7 +130,7 @@ document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
         const fasit = skjema.querySelector<HTMLElement>('.quiz-fasit');
         const hint = skjema.querySelector<HTMLTemplateElement>('.quiz-hint')!.innerHTML;
         const forklaring = skjema.querySelector<HTMLTemplateElement>('.quiz-forklaring')!.innerHTML;
-        const alternativer = [...skjema.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
+        const alternativer = [...skjema.querySelectorAll<HTMLInputElement>('.quiz-valg input[type="radio"]')];
         const felt = skjema.querySelector<HTMLInputElement | HTMLTextAreaElement>('.quiz-skriv input, .quiz-skriv textarea');
         const riktigIndeks = Number(skjema.dataset.riktig);
         const godtatte: Record<string, string[]> = skjema.dataset.svar ? JSON.parse(skjema.dataset.svar) : {};

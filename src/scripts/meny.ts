@@ -5,6 +5,7 @@ import {
     hentKodeskrift,
     hentLyd,
     hentOrdforklaring,
+    hentRetting,
     hentKodestil,
     hentSkjulteFag,
     hentSkrift,
@@ -13,12 +14,14 @@ import {
     settKodeskrift,
     settLyd,
     settOrdforklaring,
+    settRetting,
     settKodestil,
     settSkjulteFag,
     settSkrift,
     settTema,
     type BevegelseValg,
     type OrdforklaringValg,
+    type Retting,
     type Kodeskrift,
     type Skrift,
     type Skrivemate,
@@ -105,6 +108,8 @@ const lydBoks = document.querySelector<HTMLInputElement>('input[name="meny-lyd"]
 lydBoks?.addEventListener('change', () => settLyd(lydBoks.checked));
 const ordValg = [...document.querySelectorAll<HTMLInputElement>('input[name="meny-ordforklaring"]')];
 ordValg.forEach((r) => r.addEventListener('change', () => settOrdforklaring(r.value as OrdforklaringValg)));
+const rettingValg = [...document.querySelectorAll<HTMLInputElement>('input[name="meny-retting"]')];
+rettingValg.forEach((r) => r.addEventListener('change', () => settRetting(r.value as Retting)));
 
 function oppdaterUtseende() {
     const tema = hentTema();
@@ -118,6 +123,8 @@ function oppdaterUtseende() {
     if (lydBoks) lydBoks.checked = hentLyd();
     const ord = hentOrdforklaring();
     ordValg.forEach((r) => (r.checked = r.value === ord));
+    const retting = hentRetting();
+    rettingValg.forEach((r) => (r.checked = r.value === retting));
 }
 
 function oppdater() {

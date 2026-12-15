@@ -43,22 +43,30 @@ const o = t.ovelse;
     }
 
     {
+        // Valget av retting er en liten linje ved første svarfelt (B136). Skriptet flytter den dit. Uten JavaScript står den her.
         harSkriv && (
-            <fieldset class="quiz-retting">
-                <legend>{o.retting}</legend>
-                <label>
-                    <input type="radio" name={`${id}-retting`} value="tilgivende" checked />
-                    <span>
-                        <strong>{o.rettingTilgivende}:</strong> {o.rettingTilgivendeHjelp}
-                    </span>
-                </label>
-                <label>
-                    <input type="radio" name={`${id}-retting`} value="noyaktig" />
-                    <span>
-                        <strong>{o.rettingNoyaktig}:</strong> {o.rettingNoyaktigHjelp}
-                    </span>
-                </label>
-            </fieldset>
+            <details class="quiz-retting">
+                <summary>
+                    <span class="quiz-retting-navn">{o.rettes.tilgivende}</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="quiz-retting-endre">{o.endreRetting}</span>
+                </summary>
+                <fieldset>
+                    <legend>{o.retting}</legend>
+                    <label>
+                        <input type="radio" name={`${id}-retting`} value="tilgivende" checked />
+                        <span>
+                            <strong>{o.rettingTilgivende}:</strong> {o.rettingTilgivendeHjelp}
+                        </span>
+                    </label>
+                    <label>
+                        <input type="radio" name={`${id}-retting`} value="noyaktig" />
+                        <span>
+                            <strong>{o.rettingNoyaktig}:</strong> {o.rettingNoyaktigHjelp}
+                        </span>
+                    </label>
+                </fieldset>
+            </details>
         )
     }
 

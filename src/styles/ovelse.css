@@ -358,16 +358,53 @@
 }
 
 .quiz-retting {
-    display: grid;
+    font-size: var(--str-liten);
+    line-height: var(--linjehoyde-middels);
+    color: var(--blekk-dempet);
+}
+
+/* Liten linje ved første svarfelt (B136): «Rettes romslig · Endre». «Endre» ser ut som på kodeblokkene. */
+.quiz-retting > summary {
+    display: inline-flex;
+    align-items: center;
     gap: var(--rom-2);
-    margin: var(--rom-4) 0 0;
+    min-height: var(--trykkflate);
+    padding-inline: var(--rom-1);
+    margin-inline: calc(-1 * var(--rom-1));
+    border-radius: var(--hjorne);
+    cursor: pointer;
+    list-style: none;
+}
+
+.quiz-retting > summary::-webkit-details-marker {
+    display: none;
+}
+
+.quiz-retting > summary:hover {
+    background: var(--penn-svak);
+}
+
+.quiz-retting > summary:focus-visible {
+    outline: var(--fokus-bredde) solid var(--penn);
+    outline-offset: 2px;
+}
+
+.quiz-retting-endre {
+    font-weight: var(--tykkelse-halvfet);
+    color: var(--penn);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.quiz-retting fieldset {
+    display: grid;
+    gap: var(--rom-1);
+    margin: var(--rom-1) 0 0;
     padding: var(--rom-3) var(--rom-4);
-    max-width: 48rem;
     background: var(--flate);
     border: 0;
     border-radius: var(--hjorne-stor);
-    font-size: var(--str-litt-liten);
-    line-height: var(--linjehoyde-middels);
+    color: var(--blekk);
 }
 
 .quiz-retting legend {
@@ -375,7 +412,9 @@
     width: 100%;
     margin-bottom: var(--rom-1);
     padding: 0;
+    font-size: var(--str-litt-liten);
     font-weight: var(--tykkelse-fet);
+    line-height: var(--linjehoyde-middels);
 }
 
 .quiz-retting label {
@@ -402,12 +441,12 @@
     max-width: 34rem;
 }
 
-.quiz-skriv label {
+.quiz-skriv > label {
     font-weight: var(--tykkelse-halvfet);
 }
 
-.quiz-skriv input,
-.quiz-skriv textarea {
+.quiz-skriv > input,
+.quiz-skriv > textarea {
     width: 100%;
     min-height: var(--trykkflate);
     padding: var(--rom-2) var(--rom-3);
@@ -431,8 +470,8 @@
     background: var(--flate);
 }
 
-.quiz-skriv input:focus-visible,
-.quiz-skriv textarea:focus-visible {
+.quiz-skriv > input:focus-visible,
+.quiz-skriv > textarea:focus-visible {
     outline: var(--fokus-bredde) solid var(--penn);
     outline-offset: 2px;
 }

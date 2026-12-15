@@ -63,13 +63,23 @@ test('tilgivende retting godtar anførselstegn med en merknad (B92)', async ({ p
 
 test('nøyaktig retting huskes på andre sider og sier «Nesten» (B89)', async ({ page }) => {
     await page.goto(forTest);
-    await page.getByRole('radio', { name: /Nøyaktig som datamaskinen/ }).check();
     const sporsmal = page.locator('form.quiz').first();
+    // Valget er en liten linje ved første svarfelt (B136).
+    const linje = sporsmal.locator('.quiz-retting summary');
+    await expect(linje).toContainText('Rettes romslig');
+    await linje.click();
+    await sporsmal.getByRole('radio', { name: /Nøyaktig som datamaskinen/ }).check();
+    await expect(linje).toContainText('Rettes nøyaktig');
     await sporsmal.getByLabel('Ditt svar').fill('"10"');
     await sporsmal.getByRole('button', { name: 'Sjekk svaret' }).click();
     await expect(sporsmal.locator('.quiz-svar')).toContainText('Nesten!');
     await page.goto(whileTest);
-    await expect(page.getByRole('radio', { name: /Nøyaktig som datamaskinen/ })).toBeChecked();
+    await expect(page.locator('.quiz-retting summary')).toContainText('Rettes nøyaktig');
+    // Samme valg i menyen.
+    await page.getByRole('button', { name: 'Meny' }).click();
+    await expect(page.locator('#meny').getByRole('radio', { name: 'Nøyaktig som datamaskinen' })).toBeChecked();
+    await page.locator('#meny').getByRole('radio', { name: 'Romslig' }).check();
+    await expect(page.locator('.quiz-retting summary')).toContainText('Rettes romslig');
 });
 
 test('utskrift over flere linjer rettes riktig', async ({ page }) => {

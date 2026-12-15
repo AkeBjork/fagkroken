@@ -156,6 +156,12 @@ const oppstart = JSON.stringify({ fag: fagId, kodestiler, standardBevegelse, sta
                             <p class="hjelpetekst">{t.meny.ordforklaringHjelp}</p>
                         </fieldset>
                         <fieldset>
+                            <legend>{t.meny.retting}</legend>
+                            <label><input type="radio" name="meny-retting" value="tilgivende" checked /> {t.ovelse.rettingTilgivende}</label>
+                            <label><input type="radio" name="meny-retting" value="noyaktig" /> {t.ovelse.rettingNoyaktig}</label>
+                            <p class="hjelpetekst">{t.ovelse.rettingTilgivende}: {t.ovelse.rettingTilgivendeHjelp}. {t.ovelse.rettingNoyaktig}: {t.ovelse.rettingNoyaktigHjelp}.</p>
+                        </fieldset>
+                        <fieldset>
                             <legend>{t.meny.lyd}</legend>
                             <label><input type="checkbox" name="meny-lyd" /> {t.meny.lydPa}</label>
                         </fieldset>
