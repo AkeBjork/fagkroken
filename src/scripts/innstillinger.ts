@@ -3,7 +3,7 @@
 // Når noe endres, sendes hendelsen «innstillinger-endret», så meny og kodeblokker holder seg like.
 
 import { t } from '../i18n';
-import { standardBevegelse } from '../lib/standardvalg';
+import { standardBevegelse, standardKodestil } from '../lib/standardvalg';
 
 export type Sprak = 'en' | 'nb';
 export type Skrivemate = 'camel' | 'snake';
@@ -28,7 +28,7 @@ function varsle() {
 }
 
 export function hentKodestil(): { sprak: Sprak; skrivemate: Skrivemate } {
-    const [sprak, skrivemate] = (document.documentElement.dataset.kodestil ?? 'en-camel').split('-');
+    const [sprak, skrivemate] = (document.documentElement.dataset.kodestil ?? standardKodestil).split('-');
     return { sprak: sprak === 'nb' ? 'nb' : 'en', skrivemate: skrivemate === 'snake' ? 'snake' : 'camel' };
 }
 

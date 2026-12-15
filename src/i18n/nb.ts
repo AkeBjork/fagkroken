@@ -52,6 +52,17 @@ export const nb = {
         forklaring: 'Forklaring',
     },
 
+    // Velkomst første gang (B137). Kalles ikke informasjonskapsler: valgene lagres bare i nettleseren, uten sporing (B08).
+    velkomst: {
+        tittel: 'Velkommen! Hvilket fag har du?',
+        ingress: 'Da viser siden bare forklaringer og kode for ditt fag.',
+        begge: 'Begge',
+        hjelp: 'Du kan bytte fag senere i Meny øverst til høyre. Der velger du også kodestil, lys eller mørk modus og mer.',
+        ikkeNa: 'Ikke nå',
+        valgt: (fag: string) => `Nå vises bare ${fag}. Du kan bytte fag i Meny.`,
+        valgtBegge: 'Nå vises begge fag. Du kan velge ett av dem i Meny.',
+    },
+
     // Steg-sidene i et underemne (B133): forklaring, øvingsoppgaver og test.
     steg: {
         stegINavn: 'Steg i underemnet',

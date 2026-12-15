@@ -3,7 +3,7 @@
 // Designretning «Rutearket» (B75). Ikke søkbar med vilje (B04c, B04d): noindex og ingen beskrivelse for søkemotorer.
 import { fagvelgerCss, hentInnhold, lenke } from '../lib/innhold';
 import { kodestiler } from '../lib/ordbok';
-import { standardBevegelse } from '../lib/standardvalg';
+import { standardBevegelse, standardKodestil } from '../lib/standardvalg';
 import { sprakkode, t } from '../i18n';
 import '../styles/skrift.css';
 import '../styles/tokens.css';
@@ -37,7 +37,7 @@ const harNotater = Astro.slots.has('notater');
 
 const { fag } = await hentInnhold();
 const fagId = fag.map((f) => f.id);
-const oppstart = JSON.stringify({ fag: fagId, kodestiler, standardBevegelse });
+const oppstart = JSON.stringify({ fag: fagId, kodestiler, standardBevegelse, standardKodestil });
 ---
 
 <html lang={sprakkode}>
@@ -55,7 +55,8 @@ const oppstart = JSON.stringify({ fag: fagId, kodestiler, standardBevegelse });
             try {
                 var o = JSON.parse(oppstart);
                 var stil = localStorage.getItem('fagkroken-kodestil');
-                if (o.kodestiler.indexOf(stil) !== -1) rot.dataset.kodestil = stil;
+                // Kodestil: elevens eget valg, ellers standarden (B138).
+                rot.dataset.kodestil = o.kodestiler.indexOf(stil) !== -1 ? stil : o.standardKodestil;
                 var tema = localStorage.getItem('fagkroken-tema');
                 if (tema === 'lys' || tema === 'mork') rot.dataset.tema = tema;
                 if (localStorage.getItem('fagkroken-skrift') === 'lexend') rot.dataset.skrift = 'lexend';
@@ -69,7 +70,10 @@ const oppstart = JSON.stringify({ fag: fagId, kodestiler, standardBevegelse });
                 if (ordforklaring === 'alle' || ordforklaring === 'av') rot.dataset.ordforklaring = ordforklaring;
                 var kodeskrift = localStorage.getItem('fagkroken-kodeskrift');
                 if (kodeskrift === 'cascadia' || kodeskrift === 'source') rot.dataset.kodeskrift = kodeskrift;
-                var skjulte = JSON.parse(localStorage.getItem('fagkroken-skjulte-fag') || '[]');
+                var lagretFag = localStorage.getItem('fagkroken-skjulte-fag');
+                // Velkomst første gang (B137): bare når eleven verken har valgt fag eller trykket «Ikke nå».
+                if (lagretFag === null && localStorage.getItem('fagkroken-velkomst') === null) rot.dataset.velkomst = '';
+                var skjulte = JSON.parse(lagretFag || '[]');
                 var gyldige = o.fag.filter(function (f) { return skjulte.indexOf(f) !== -1; });
                 if (gyldige.length < o.fag.length) {
                     gyldige.forEach(function (f) { rot.setAttribute('data-skjul-' + f, ''); });
@@ -196,6 +200,29 @@ const oppstart = JSON.stringify({ fag: fagId, kodestiler, standardBevegelse });
         </header>
         <div class:list={['rad', 'sideinnhold', { 'med-notater': harNotater }]}>
             <main id="innhold" tabindex="-1">
+                <section class="velkomst" aria-labelledby="velkomst-tittel">
+                    <h2 id="velkomst-tittel">{t.velkomst.tittel}</h2>
+                    <div class="velkomst-valg">
+                        <p>{t.velkomst.ingress}</p>
+                        <div class="velkomst-knapper">
+                            {
+                                fag.map((f) => (
+                                    <button type="button" data-velg-fag={f.id} data-kortnavn={f.data.kortnavn}>
+                                        <strong>{f.data.kortnavn}</strong>
+                                        <span>{f.data.navn}</span>
+                                    </button>
+                                ))
+                            }
+                            <button type="button" data-velg-fag="alle">
+                                <strong>{t.velkomst.begge}</strong>
+                                <span>{fag.map((f) => f.data.kortnavn).join(' og ')}</span>
+                            </button>
+                        </div>
+                        <p class="velkomst-hjelp">{t.velkomst.hjelp}</p>
+                        <button type="button" class="velkomst-ikke-na" data-velg-fag="ingen">{t.velkomst.ikkeNa}</button>
+                    </div>
+                    <p class="velkomst-status" role="status" tabindex="-1"></p>
+                </section>
                 <slot />
             </main>
             {harNotater && <slot name="notater" />}
@@ -210,6 +237,7 @@ const oppstart = JSON.stringify({ fag: fagId, kodestiler, standardBevegelse });
             import '../scripts/meny.ts';
             import '../scripts/ordforklaring.ts';
             import '../scripts/kodeblokk.ts';
+            import '../scripts/velkomst.ts';
         </script>
     </body>
 </html>

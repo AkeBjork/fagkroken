@@ -914,3 +914,97 @@ main td code {
 .i-margen .sti a {
     margin-inline: 0;
 }
+
+/* Velkomst første gang (B137): en boks øverst i innholdet, ikke et vindu over siden.
+   Skjult som standard, og uten JavaScript. Vises når <html> har data-velkomst. */
+.velkomst {
+    display: none;
+}
+
+:root[data-velkomst] .velkomst {
+    display: block;
+    max-width: var(--lesebredde);
+    margin: 0 0 var(--rom-6);
+    padding: var(--rom-5);
+    background: var(--penn-svak);
+    border: var(--strek-bredde) solid var(--penn);
+    border-radius: var(--hjorne-stor);
+}
+
+.velkomst h2 {
+    margin: 0 0 var(--rom-2);
+    font-size: var(--str-h3);
+}
+
+.velkomst p {
+    margin: 0 0 var(--rom-4);
+}
+
+.velkomst-knapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--rom-3);
+    margin-bottom: var(--rom-4);
+}
+
+.velkomst-knapper button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--rom-1);
+    min-height: var(--trykkflate);
+    padding: var(--rom-3) var(--rom-4);
+    font: inherit;
+    text-align: left;
+    color: var(--blekk);
+    background: var(--ark);
+    border: var(--strek-tykk) solid var(--penn);
+    border-radius: var(--hjorne-stor);
+    cursor: pointer;
+    transition: background-color var(--tid-kort) var(--kurve-ut);
+}
+
+.velkomst-knapper button strong {
+    font-size: var(--str-h3);
+    color: var(--penn);
+}
+
+.velkomst-knapper button span {
+    font-size: var(--str-liten);
+    color: var(--blekk-dempet);
+}
+
+.velkomst-knapper button:hover {
+    background: var(--penn-svak);
+}
+
+.velkomst-hjelp {
+    font-size: var(--str-litt-liten);
+    color: var(--blekk-dempet);
+}
+
+.velkomst .velkomst-ikke-na {
+    min-height: var(--trykkflate);
+    padding: 0;
+    font: inherit;
+    color: var(--penn);
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+}
+
+.velkomst button:focus-visible {
+    outline: var(--fokus-bredde) solid var(--penn);
+    outline-offset: 2px;
+}
+
+.velkomst-status:empty {
+    display: none;
+}
+
+.velkomst .velkomst-status {
+    margin: 0;
+    font-weight: var(--tykkelse-halvfet);
+}

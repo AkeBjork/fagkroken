@@ -3,10 +3,10 @@ import { expect, test } from '@playwright/test';
 
 const whileSide = 'emner/lokker/while-lokker/';
 
-test('kodevelgeren viser engelsk camelCase som standard', async ({ page }) => {
+test('kodevelgeren viser norsk camelCase som standard (B138)', async ({ page }) => {
     await page.goto(whileSide);
-    await expect(page.locator('pre').first()).toContainText('let counter = 0;', { useInnerText: true });
-    await expect(page.locator('.kodestil').first()).toContainText('Engelske navn · camelCase', { useInnerText: true });
+    await expect(page.locator('pre').first()).toContainText('let teller = 0;', { useInnerText: true });
+    await expect(page.locator('.kodestil').first()).toContainText('Norske navn · camelCase', { useInnerText: true });
 });
 
 test('kodevelgeren bytter navn i koden og i teksten, og husker valget', async ({ page }) => {
@@ -35,10 +35,10 @@ test('kopier tar med valgt variant uten linjenummer', async ({ page, context, br
     const kopiert = (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n');
     expect(kopiert).toBe(
         '# Teller fra 0 til 2\n' +
-            'counter = 0\n' +
-            'while counter < 3:\n' +
-            '    print(f"Runde {counter}")\n' +
-            '    counter += 1',
+            'teller = 0\n' +
+            'while teller < 3:\n' +
+            '    print(f"Runde {teller}")\n' +
+            '    teller += 1',
     );
 });
 
@@ -87,5 +87,35 @@ test('uten JavaScript vises alt, med engelsk camelCase', async ({ browser }) => 
     await expect(page.locator('pre').first()).toContainText('let counter = 0;', { useInnerText: true });
     await expect(page.getByRole('heading', { name: 'Python' }).first()).toBeVisible();
     await expect(page.getByRole('navigation', { name: 'Hovedmeny' }).getByRole('link', { name: 'Emner' })).toBeVisible();
+    await context.close();
+});
+
+test('velkomsten spør om fag første gang, og kommer ikke igjen etter et valg (B137)', async ({ page }) => {
+    await page.goto(whileSide);
+    const velkomst = page.getByRole('region', { name: 'Velkommen! Hvilket fag har du?' });
+    await expect(velkomst).toBeVisible();
+    await velkomst.getByRole('button', { name: /IT1/ }).first().click();
+    await expect(page.getByRole('status').filter({ hasText: 'Nå vises bare IT1' })).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-skjul-it2', '');
+    await page.reload();
+    await expect(page.locator('.velkomst')).toBeHidden();
+    await expect(page.locator('html')).toHaveAttribute('data-skjul-it2', '');
+});
+
+test('«Ikke nå» lukker velkomsten uten å endre fagene (B137)', async ({ page }) => {
+    await page.goto(whileSide);
+    await page.getByRole('button', { name: 'Ikke nå' }).click();
+    await expect(page.locator('.velkomst')).toBeHidden();
+    await expect(page.locator('html')).not.toHaveAttribute('data-skjul-it1', '');
+    await expect(page.locator('html')).not.toHaveAttribute('data-skjul-it2', '');
+    await page.reload();
+    await expect(page.locator('.velkomst')).toBeHidden();
+});
+
+test('uten JavaScript vises ingen velkomst (B137)', async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto(whileSide);
+    await expect(page.locator('.velkomst')).toBeHidden();
     await context.close();
 });
