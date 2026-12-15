@@ -52,6 +52,21 @@ export const nb = {
         forklaring: 'Forklaring',
     },
 
+    // Steg-sidene i et underemne (B133): forklaring, øvingsoppgaver og test.
+    steg: {
+        stegINavn: 'Steg i underemnet',
+        forklaring: 'Forklaring',
+        oppgaver: 'Øvingsoppgaver',
+        test: 'Test deg selv',
+        forrigeSteg: 'Forrige steg',
+        nesteSteg: 'Neste steg',
+        forrigeUnderemne: 'Forrige underemne',
+        nesteUnderemne: 'Neste underemne',
+        blaINavigasjon: 'Forrige og neste',
+        antallOppgaver: (n: number) => (n === 1 ? '1 oppgave' : `${n} oppgaver`),
+        antallSporsmal: (n: number) => (n === 1 ? '1 spørsmål' : `${n} spørsmål`),
+    },
+
     kodestil: {
         navnIKoden: 'Navn i koden',
         skrivemate: 'Skrivemåte',

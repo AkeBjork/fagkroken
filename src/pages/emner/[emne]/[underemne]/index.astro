@@ -1,0 +1,16 @@
+---
+// Steg 1 i underemnet: forklaringen (B133).
+import type { GetStaticPaths } from 'astro';
+import Underemneside from '../../../../components/Underemneside.astro';
+import { hentInnhold } from '../../../../lib/innhold';
+
+export const getStaticPaths = (async () => {
+    const { tekster } = await hentInnhold();
+    return tekster.map((tekst) => {
+        const [emne, underemne] = tekst.id.split('/');
+        return { params: { emne, underemne }, props: { tekst } };
+    });
+}) satisfies GetStaticPaths;
+---
+
+<Underemneside tekst={Astro.props.tekst} steg="forklaring" />

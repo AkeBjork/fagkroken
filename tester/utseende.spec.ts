@@ -89,19 +89,21 @@ test('brødsmulestien viser veien tilbake', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Løkker');
 });
 
-test('forrige og neste går mellom underemnene', async ({ page }) => {
+test('forrige og neste går mellom underemnene fra første og siste steg (B133)', async ({ page }) => {
     await page.goto(underemne);
-    const bla = page.getByRole('navigation', { name: 'Forrige og neste underemne' });
-    await bla.getByRole('link', { name: /for-løkker/ }).click();
+    const bla = () => page.getByRole('navigation', { name: 'Forrige og neste' });
+    await bla().getByRole('link', { name: /Forrige underemne.*for-løkker/ }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('for-løkker');
-    await page.getByRole('navigation', { name: 'Forrige og neste underemne' }).getByRole('link', { name: /while-løkker/ }).click();
+    await page.goto('emner/lokker/for-lokker/test/');
+    await bla().getByRole('link', { name: /Neste underemne.*while-løkker/ }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('while-løkker');
 });
 
 test('margen viser hvor du er i emnet', async ({ page }) => {
     await page.goto(underemne);
     const marg = page.getByRole('navigation', { name: 'Underemner i Løkker' });
-    await expect(marg.locator('[aria-current="page"]')).toHaveText('while-løkker');
+    await expect(marg.locator('[aria-current="true"]')).toHaveText('while-løkker');
+    await expect(marg.locator('[aria-current="page"]')).toHaveText('Forklaring');
 });
 
 test('godkjente begreper for emnet og fra teksten står i margen', async ({ page }) => {

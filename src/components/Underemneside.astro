@@ -1,0 +1,219 @@
+---
+// Et underemne er delt i tre steg-sider med hver sin adresse (B133):
+// Forklaring (emner/<emne>/<underemne>/), Øvingsoppgaver (…/oppgaver/) og Test deg selv (…/test/).
+// Hvert steg har stegraden øverst, «Forrige» og «Neste» nederst, og stegene i margen.
+import type { CollectionEntry } from 'astro:content';
+import Grunnside from '../layouts/Grunnside.astro';
+import Quiz from './Quiz.astro';
+import Oppgaver from './Oppgaver.astro';
+import { begrepNavn, definisjonHtml, delEtterSprak, fagAttributt, fagForUnderemne, hentInnhold, lenke, merkFag } from '../lib/innhold';
+import { byttNavnIHtml } from '../lib/ordbok';
+import { forberedQuiz } from '../lib/quiz';
+import { forberedOppgaver } from '../lib/oppgaver';
+import { Ordforklaringer } from '../lib/ordforklaring';
+import { t } from '../i18n';
+
+type Steg = 'forklaring' | 'oppgaver' | 'test';
+
+interface Props {
+    tekst: CollectionEntry<'underemner'>;
+    steg: Steg;
+}
+
+const { tekst, steg } = Astro.props;
+const { emner, fag, tekster, begreper, oppgaver: alleOppgaver, kodeord, godkjente } = await hentInnhold();
+const tekstGodkjent = godkjente.has(`tekst/${tekst.id}`);
+const quizGodkjent = godkjente.has(`quiz/${tekst.id}`);
+const [emneId, underId] = tekst.id.split('/');
+const emne = emner.find((e) => e.id === emneId)!;
+const under = emne.data.underemner.find((u) => u.id === underId)!;
+const underFag = fagForUnderemne(emne, under);
+
+// Ord som kan trykkes på (B101, B102): første gang i teksten og første gang i hver øvingsoppgave.
+const ordforklaringer = new Ordforklaringer(begreper, kodeord, fag, godkjente, (sti) => tekster.some((x) => x.id === sti));
+
+// Navn i koden og i `kode` i teksten følger kodevelgeren (B20, B24), og kode merkes med fag (B23).
+const raHtml = delEtterSprak(merkFag(byttNavnIHtml(tekst.rendered?.html ?? '', `${tekst.id}.md`), fag), `${tekst.id}.md`);
+const html = steg === 'forklaring' ? await ordforklaringer.nyDel().merk(raHtml) : '';
+
+const mineOppgaver = alleOppgaver.filter((o) => o.id.startsWith(`${tekst.id}/`));
+const oppgaver = steg === 'oppgaver' ? forberedOppgaver(mineOppgaver, underFag, fag, godkjente) : [];
+for (const oppgave of oppgaver) {
+    const del = ordforklaringer.nyDel();
+    oppgave.tekst = await del.merk(oppgave.tekst);
+    if (oppgave.hint) oppgave.hint = await del.merk(oppgave.hint);
+    for (let i = 0; i < oppgave.losninger.length; i++) oppgave.losninger[i] = await del.merk(oppgave.losninger[i]);
+}
+const antallSporsmal = tekst.data.quiz?.length ?? 0;
+const quiz = steg === 'test' ? await forberedQuiz(tekst.data.quiz, `${tekst.id}.md`, fag) : [];
+
+// Begreper i høyre marg (B84), bare på forklaringen: godkjente begreper for emnet, og godkjente begreper som står i teksten.
+const rentTekst = raHtml.replace(/<[^>]+>/g, ' ').toLowerCase();
+const margBegreper =
+    steg === 'forklaring'
+        ? begreper
+              .filter((b) => godkjente.has(`begrep/${b.id}`))
+              .filter((b) => b.data.emne === emne.id || (b.data.iTeksten && new RegExp(`\\b${b.data.begrep.toLowerCase()}`, 'u').test(rentTekst)))
+        : [];
+
+// Snarvei til promptbyggeren med fag og emne valgt (B113). Faget tas bare med når underemnet gjelder ett fag.
+const kiLenke = lenke(
+    `ki-hjelp/?${new URLSearchParams({ ...(underFag.length === 1 ? { fag: underFag[0] } : {}), emne: emne.id, underemne: under.id })}`,
+);
+
+// Stegene som finnes for dette underemnet. Uten oppgaver eller quiz blir det færre steg.
+const adresse = (id: string) => lenke(`emner/${emne.id}/${id}/`);
+const grunn = adresse(under.id);
+const alleSteg = [
+    { id: 'forklaring' as const, navn: t.steg.forklaring, href: grunn, merknad: undefined },
+    ...(mineOppgaver.length > 0
+        ? [{ id: 'oppgaver' as const, navn: t.steg.oppgaver, href: `${grunn}oppgaver/`, merknad: t.steg.antallOppgaver(mineOppgaver.length) }]
+        : []),
+    ...(antallSporsmal > 0 ? [{ id: 'test' as const, navn: t.steg.test, href: `${grunn}test/`, merknad: t.steg.antallSporsmal(antallSporsmal) }] : []),
+];
+const her = alleSteg.findIndex((s) => s.id === steg);
+const detteSteget = alleSteg[her];
+
+const harTekst = (id: string) => tekster.some((x) => x.id === `${emne.id}/${id}`);
+const brodsmuler = [
+    { tekst: t.emner.tittel, href: lenke('emner/') },
+    { tekst: emne.data.tittel, href: lenke(`emner/${emne.id}/`) },
+    ...(steg === 'forklaring' ? [{ tekst: under.tittel }] : [{ tekst: under.tittel, href: grunn }, { tekst: detteSteget.navn }]),
+];
+const tittel = steg === 'forklaring' ? `${under.tittel} - ${emne.data.tittel}` : `${detteSteget.navn} - ${under.tittel} - ${emne.data.tittel}`;
+
+// Forrige og neste (B68): mellom stegene, og fra første og siste steg videre til forrige og neste underemne.
+const klare = emne.data.underemner.filter((u) => harTekst(u.id));
+const plass = klare.findIndex((u) => u.id === under.id);
+const forrigeUnder = plass > 0 ? klare[plass - 1] : undefined;
+const nesteUnder = plass < klare.length - 1 ? klare[plass + 1] : undefined;
+const forrige =
+    her > 0
+        ? { href: alleSteg[her - 1].href, liten: t.steg.forrigeSteg, navn: alleSteg[her - 1].navn }
+        : forrigeUnder && { href: adresse(forrigeUnder.id), liten: t.steg.forrigeUnderemne, navn: forrigeUnder.tittel };
+const neste =
+    her < alleSteg.length - 1
+        ? { href: alleSteg[her + 1].href, liten: t.steg.nesteSteg, navn: alleSteg[her + 1].navn, merknad: alleSteg[her + 1].merknad }
+        : nesteUnder && { href: adresse(nesteUnder.id), liten: t.steg.nesteUnderemne, navn: nesteUnder.tittel };
+---
+
+<Grunnside
+    tittel={tittel}
+    overskrift={under.tittel}
+    brodsmuler={brodsmuler}
+    ikkeKvalitetssikret={steg === 'forklaring' && !tekstGodkjent}
+>
+    <p class="til-underemner"><a href="#marg-tittel">{t.side.alleUnderemner(emne.data.tittel)}</a></p>
+
+    {
+        alleSteg.length > 1 && (
+            <nav class="stegrad" aria-label={t.steg.stegINavn}>
+                <ol>
+                    {alleSteg.map((s, i) => (
+                        <li>
+                            <a href={s.href} aria-current={s.id === steg ? 'page' : undefined}>
+                                <span class="steg-nr" aria-hidden="true">
+                                    {i + 1}
+                                </span>
+                                <span class="steg-navn">{s.navn}</span>
+                            </a>
+                        </li>
+                    ))}
+                </ol>
+            </nav>
+        )
+    }
+
+    {steg === 'forklaring' && <Fragment set:html={html} />}
+
+    {
+        steg === 'oppgaver' && (
+            <>
+                <Oppgaver oppgaver={oppgaver} sidenErKvalitetssikret={true} />
+                <p class="ki-lenke">
+                    <a href={kiLenke}>{t.kiHjelp.lenkeUnderemne}</a>
+                </p>
+            </>
+        )
+    }
+
+    {steg === 'test' && <Quiz id="quiz" tittel={t.steg.test} sporsmal={quiz} ikkeKvalitetssikret={!quizGodkjent} />}
+
+    {
+        (forrige || neste) && (
+            <nav class="bla" aria-label={t.steg.blaINavigasjon}>
+                {forrige && (
+                    <a href={forrige.href} rel="prev">
+                        <small>
+                            <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+                            {forrige.liten}
+                        </small>
+                        <span>{forrige.navn}</span>
+                    </a>
+                )}
+                {neste && (
+                    <a class="neste" href={neste.href} rel="next">
+                        <small>
+                            {neste.liten}
+                            <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                        </small>
+                        <span>{neste.navn}</span>
+                        {'merknad' in neste && neste.merknad && <small>{neste.merknad}</small>}
+                    </a>
+                )}
+            </nav>
+        )
+    }
+
+    {
+        margBegreper.length > 0 && (
+            <aside class="notater" slot="notater" aria-labelledby="notater-tittel">
+                <h2 id="notater-tittel">{t.side.begreper}</h2>
+                <dl>
+                    {margBegreper.map((b) => (
+                        <div>
+                            <dt>{begrepNavn(b)}</dt>
+                            <dd set:html={definisjonHtml(b, fag)} />
+                        </div>
+                    ))}
+                </dl>
+            </aside>
+        )
+    }
+
+    <nav class="i-margen" slot="marg" aria-labelledby="marg-tittel">
+        <h2 id="marg-tittel">{t.side.underemner(emne.data.tittel)}</h2>
+        <ol>
+            {
+                emne.data.underemner.map((u) => {
+                    const fagListe = fagForUnderemne(emne, u);
+                    const dataFag = fagListe.length < emne.data.fag.length ? fagAttributt(fagListe) : undefined;
+                    return (
+                        <li data-fag={dataFag}>
+                            {harTekst(u.id) ? (
+                                <a href={adresse(u.id)} aria-current={u.id === under.id ? 'true' : undefined}>
+                                    {u.tittel}
+                                </a>
+                            ) : (
+                                <span class="ikke-klar">
+                                    {u.tittel} <span class="ikke-klar-merke">{t.side.kommer}</span>
+                                </span>
+                            )}
+                            {u.id === under.id && alleSteg.length > 1 && (
+                                <ol class="pa-siden" aria-label={t.steg.stegINavn}>
+                                    {alleSteg.map((s) => (
+                                        <li>
+                                            <a href={s.href} aria-current={s.id === steg ? 'page' : undefined}>
+                                                {s.navn}
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ol>
+                            )}
+                        </li>
+                    );
+                })
+            }
+        </ol>
+    </nav>
+</Grunnside>

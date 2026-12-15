@@ -40,7 +40,7 @@ test('ved tilbakemelding på egen kode slutter prompten med «Her er koden min:�
 });
 
 test('snarveien fra underemnet velger emne og underemne (B113)', async ({ page }) => {
-    await page.goto('emner/lokker/for-lokker/');
+    await page.goto('emner/lokker/for-lokker/oppgaver/');
     await page.getByRole('link', { name: 'Få hjelp av KI med dette underemnet' }).click();
     await expect(page.getByLabel('Emne', { exact: true })).toHaveValue('lokker');
     await expect(page.getByLabel('Underemne')).toHaveValue('for-lokker');

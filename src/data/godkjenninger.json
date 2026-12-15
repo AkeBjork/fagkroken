@@ -99,6 +99,22 @@
         "innhold": "tittel: Summen fra start til slutt\nniva: utfordring\n\nLag et program som legger sammen alle heltallene fra ett tall til et annet, og viser regnestykket.\n\na) Lagre det første tallet i `firstNumber` og det siste i `lastNumber`. Prøv med 3 og 6.\n\nb) Regn ut summen med en `for`-løkke.\n\nc) Bygg opp regnestykket som tekst i den samme løkka, og skriv det ut slik:\n\n```text\n3 + 4 + 5 + 6 = 18\n```\n\nDet skal ikke stå `+` etter det siste tallet.\n\n## Hint\n\nLag en tekstvariabel før løkka, for eksempel `calculation`, og legg til ett tall i hver runde med `+=`.\n\nTenk over hvor `+` skal stå: foran hvert tall, unntatt det første.\n\n### Python\n\nEt tall må gjøres om til tekst før det skjøtes sammen med tekst (konkatenering): `str(i)`.\n\n## Løsning 1\n\nLøkka går gjennom alle tallene. En `if` legger til `+` foran alle tallene unntatt det første.\n\n### JavaScript\n\n```js\n// Summen fra firstNumber til lastNumber, med regnestykket\nlet firstNumber = 3;\nlet lastNumber = 6;\nlet totalAmount = 0;\nlet calculation = \"\";\n\nfor (let i = firstNumber; i <= lastNumber; i++) {\n    totalAmount += i;\n    if (i > firstNumber) {\n        calculation += \" + \";\n    }\n    calculation += i;\n}\nconsole.log(`${calculation} = ${totalAmount}`);\n```\n\n### Python\n\n```python\n# Summen fra firstNumber til lastNumber, med regnestykket\nfirstNumber = 3\nlastNumber = 6\ntotalAmount = 0\ncalculation = \"\"\n\nfor i in range(firstNumber, lastNumber + 1):\n    totalAmount += i\n    if i > firstNumber:\n        calculation += \" + \"\n    calculation += str(i)\nprint(f\"{calculation} = {totalAmount}\")\n```\n\n### Utskrift\n\n```text\n3 + 4 + 5 + 6 = 18\n```\n\n## Løsning 2\n\nDet første tallet legges inn før løkka. Da kan løkka starte på det neste tallet og alltid sette `+` foran, uten `if`.\n\n### JavaScript\n\n```js\n// Summen fra firstNumber til lastNumber, med regnestykket\nlet firstNumber = 3;\nlet lastNumber = 6;\nlet totalAmount = firstNumber;\nlet calculation = `${firstNumber}`;\n\nfor (let i = firstNumber + 1; i <= lastNumber; i++) {\n    totalAmount += i;\n    calculation += ` + ${i}`;\n}\nconsole.log(`${calculation} = ${totalAmount}`);\n```\n\n### Python\n\n```python\n# Summen fra firstNumber til lastNumber, med regnestykket\nfirstNumber = 3\nlastNumber = 6\ntotalAmount = firstNumber\ncalculation = str(firstNumber)\n\nfor i in range(firstNumber + 1, lastNumber + 1):\n    totalAmount += i\n    calculation += f\" + {i}\"\nprint(f\"{calculation} = {totalAmount}\")\n```\n\n### Utskrift\n\n```text\n3 + 4 + 5 + 6 = 18\n```",
         "dato": "2026-12-14"
     },
+    "oppgave/lokker/while-lokker/datamaskinen-gjetter": {
+        "innhold": "tittel: Datamaskinen gjetter tallet\nniva: utfordring\n\nI et gjettespill tenker noen på et tall fra 1 til 100. Her er det datamaskinen som skal gjette, og den skal bruke så få forsøk som mulig.\n\nDen smarte måten er å gjette midt mellom det laveste og det høyeste tallet som fortsatt er mulig. Er gjetningen for lav, kan alle tallene til og med gjetningen strykes. Er den for høy, strykes alle fra og med gjetningen.\n\na) Lagre det hemmelige tallet i `secretNumber`. Prøv med 71.\n\nb) Lag en `while`-løkke som gjetter til datamaskinen finner tallet. Skriv ut hver gjetning og om den var for lav, for høy eller riktig.\n\nc) Skriv til slutt ut hvor mange forsøk som trengtes.\n\nUtskriften med 71:\n\n```text\nGjetter 50: for lavt\nGjetter 75: for høyt\nGjetter 62: for lavt\nGjetter 68: for lavt\nGjetter 71: riktig!\nFant tallet på 5 forsøk.\n```\n\nPrøv andre tall også. Datamaskinen skal aldri trenge mer enn 7 forsøk.\n\n## Hint\n\nDu trenger variablene `lowest` og `highest` for området som fortsatt er mulig, og `guess` for gjetningen. Gi `guess` en verdi før løkka som ikke kan være riktig, for eksempel 0.\n\nLøkka går så lenge gjetningen ikke er lik det hemmelige tallet.\n\nFor lav: `lowest` blir gjetningen + 1. For høy: `highest` blir gjetningen - 1.\n\n### JavaScript\n\nMidten uten desimaler: `Math.floor((lowest + highest) / 2)`\n\n### Python\n\nMidten uten desimaler: `(lowest + highest) // 2`\n\n## Løsning 1\n\n### JavaScript\n\n```js\n// Datamaskinen gjetter et tall fra 1 til 100\nlet secretNumber = 71;\nlet lowest = 1;\nlet highest = 100;\nlet guess = 0;\nlet attempts = 0;\n\nwhile (guess !== secretNumber) {\n    guess = Math.floor((lowest + highest) / 2);\n    attempts++;\n    if (guess < secretNumber) {\n        console.log(`Gjetter ${guess}: for lavt`);\n        lowest = guess + 1;\n    } else if (guess > secretNumber) {\n        console.log(`Gjetter ${guess}: for høyt`);\n        highest = guess - 1;\n    } else {\n        console.log(`Gjetter ${guess}: riktig!`);\n    }\n}\nconsole.log(`Fant tallet på ${attempts} forsøk.`);\n```\n\n### Python\n\n```python\n# Datamaskinen gjetter et tall fra 1 til 100\nsecretNumber = 71\nlowest = 1\nhighest = 100\nguess = 0\nattempts = 0\n\nwhile guess != secretNumber:\n    guess = (lowest + highest) // 2\n    attempts += 1\n    if guess < secretNumber:\n        print(f\"Gjetter {guess}: for lavt\")\n        lowest = guess + 1\n    elif guess > secretNumber:\n        print(f\"Gjetter {guess}: for høyt\")\n        highest = guess - 1\n    else:\n        print(f\"Gjetter {guess}: riktig!\")\nprint(f\"Fant tallet på {attempts} forsøk.\")\n```\n\n### Utskrift\n\n```text\nGjetter 50: for lavt\nGjetter 75: for høyt\nGjetter 62: for lavt\nGjetter 68: for lavt\nGjetter 71: riktig!\nFant tallet på 5 forsøk.\n```\n\nHver gjetning halverer området som er igjen. Derfor holder 7 forsøk for 100 tall: 100, 50, 25, 13, 7, 4, 2, 1. Denne måten å søke på heter binærsøk, og den kommer igjen under algoritmer.",
+        "dato": "2026-12-15"
+    },
+    "oppgave/lokker/while-lokker/doble-til-over-100": {
+        "innhold": "tittel: Doble til over 100\nniva: grunnleggende\n\nEt tall starter på 1 og dobles helt til det er over 100.\n\na) Lag en `while`-løkke som dobler tallet.\n\nb) Tell hvor mange ganger tallet blir doblet.\n\nc) Skriv ut svaret slik: `Tallet ble 128 etter 7 doblinger.`\n\n## Hint\n\nDu trenger to variabler før løkka: tallet og en teller som starter på 0. Begge endres inne i løkka.\n\nBetingelsen er «så lenge tallet ikke er over 100», altså `number <= 100`.\n\n## Løsning 1\n\n### JavaScript\n\n```js\n// Dobler tallet til det er over 100\nlet number = 1;\nlet timesDoubled = 0;\nwhile (number <= 100) {\n    number *= 2;\n    timesDoubled++;\n}\nconsole.log(`Tallet ble ${number} etter ${timesDoubled} doblinger.`);\n```\n\n### Python\n\n```python\n# Dobler tallet til det er over 100\nnumber = 1\ntimesDoubled = 0\nwhile number <= 100:\n    number *= 2\n    timesDoubled += 1\nprint(f\"Tallet ble {number} etter {timesDoubled} doblinger.\")\n```\n\n### Utskrift\n\n```text\nTallet ble 128 etter 7 doblinger.\n```\n\nHva skjer hvis tallet starter på 0? Da blir det aldri større, og løkka stopper aldri.",
+        "dato": "2026-12-15"
+    },
+    "oppgave/lokker/while-lokker/trill-terningene": {
+        "innhold": "tittel: Trill to terninger\nniva: middels\n\nLag et program som triller to terninger helt til summen blir 10, 11 eller 12.\n\na) Skriv ut hvert kast.\n\nb) Skriv til slutt ut hvor mange kast som trengtes.\n\n### JavaScript\n\nEt tilfeldig terningkast fra 1 til 6: `Math.floor(Math.random() * 6) + 1`\n\n### Python\n\nEt tilfeldig terningkast fra 1 til 6: skriv `import random as rd` øverst, og bruk `rd.randint(1, 6)`.\n\n### Utskrift\n\nUtskriften blir ulik hver gang. Et eksempel:\n\n```text\nKast 1: 2 + 3 = 5\nKast 2: 6 + 1 = 7\nKast 3: 5 + 6 = 11\nDet trengtes 3 kast.\n```\n\n## Hint\n\nLag en variabel for summen før løkka, og gi den en verdi som gjør at løkka starter, for eksempel 0.\n\nBetingelsen er «så lenge summen er under 10». Inne i løkka triller du begge terningene, regner ut summen og teller kastet.\n\n## Løsning 1\n\n### JavaScript\n\n```js\n// Triller to terninger til summen er minst 10\nlet diceSum = 0;\nlet throws = 0;\nwhile (diceSum < 10) {\n    let firstDie = Math.floor(Math.random() * 6) + 1;\n    let secondDie = Math.floor(Math.random() * 6) + 1;\n    diceSum = firstDie + secondDie;\n    throws++;\n    console.log(`Kast ${throws}: ${firstDie} + ${secondDie} = ${diceSum}`);\n}\nconsole.log(`Det trengtes ${throws} kast.`);\n```\n\n### Python\n\n```python\n# Triller to terninger til summen er minst 10\nimport random as rd\n\ndiceSum = 0\nthrows = 0\nwhile diceSum < 10:\n    firstDie = rd.randint(1, 6)\n    secondDie = rd.randint(1, 6)\n    diceSum = firstDie + secondDie\n    throws += 1\n    print(f\"Kast {throws}: {firstDie} + {secondDie} = {diceSum}\")\nprint(f\"Det trengtes {throws} kast.\")\n```\n\nUtskriften blir ulik hver gang, fordi terningene er tilfeldige.",
+        "dato": "2026-12-15"
+    },
+    "ordbok/attempts": {
+        "innhold": "en: attempts\nnb: forsok",
+        "dato": "2026-12-15"
+    },
     "ordbok/balance": {
         "innhold": "en: balance\nnb: saldo",
         "dato": "2026-12-14"
@@ -111,6 +127,18 @@
         "innhold": "en: column\nnb: kolonne",
         "dato": "2026-12-14"
     },
+    "ordbok/counter": {
+        "innhold": "en: counter\nnb: teller",
+        "dato": "2026-12-15"
+    },
+    "ordbok/diceSum": {
+        "innhold": "en: dice sum\nnb: terning sum",
+        "dato": "2026-12-15"
+    },
+    "ordbok/firstDie": {
+        "innhold": "en: first die\nnb: forste terning",
+        "dato": "2026-12-15"
+    },
     "ordbok/firstNumber": {
         "innhold": "en: first number\nnb: forste tall",
         "dato": "2026-12-14"
@@ -118,6 +146,14 @@
     "ordbok/goal": {
         "innhold": "en: goal\nnb: mal",
         "dato": "2026-12-14"
+    },
+    "ordbok/guess": {
+        "innhold": "en: guess\nnb: gjetning",
+        "dato": "2026-12-15"
+    },
+    "ordbok/highest": {
+        "innhold": "en: highest\nnb: hoyeste",
+        "dato": "2026-12-15"
     },
     "ordbok/lastNumber": {
         "innhold": "en: last number\nnb: siste tall",
@@ -130,6 +166,10 @@
     "ordbok/line": {
         "innhold": "en: line\nnb: linje",
         "dato": "2026-12-14"
+    },
+    "ordbok/lowest": {
+        "innhold": "en: lowest\nnb: laveste",
+        "dato": "2026-12-15"
     },
     "ordbok/maxNumber": {
         "innhold": "en: max number\nnb: storste tall",
@@ -151,6 +191,18 @@
         "innhold": "en: row count\nnb: antall rader",
         "dato": "2026-12-14"
     },
+    "ordbok/secondDie": {
+        "innhold": "en: second die\nnb: andre terning",
+        "dato": "2026-12-15"
+    },
+    "ordbok/secretNumber": {
+        "innhold": "en: secret number\nnb: hemmelig tall",
+        "dato": "2026-12-15"
+    },
+    "ordbok/throws": {
+        "innhold": "en: throws\nnb: kast",
+        "dato": "2026-12-15"
+    },
     "ordbok/timesDoubled": {
         "innhold": "en: times doubled\nnb: antall doblinger",
         "dato": "2026-12-14"
@@ -166,6 +218,10 @@
     "ordbok/weeks": {
         "innhold": "en: weeks\nnb: uker",
         "dato": "2026-12-14"
+    },
+    "ordbok/years": {
+        "innhold": "en: years\nnb: aar",
+        "dato": "2026-12-15"
     },
     "prompt/felles": {
         "innhold": "felles:\n  start: Du er hjelpelærer for en elev i faget {fag} på videregående skole i Norge. Programmeringsspråket er {sprak}, og editoren er VS Code.\n  startTeori: Du er hjelpelærer for en elev i faget {fag} på videregående skole i Norge. Emnet er teori, uten programmering.\n  emne: \"Emnet er: {emne}.\"\n  heleFaget: Jeg øver til prøve, så spørsmålene kan handle om alt vi har lært i faget så langt.\n  kodestil: Bruk {navn} og {skrivemate} i navnene i koden. Kommentarer og tekst som skrives ut, er på norsk.\n  slutt:\n    - Vær vennlig og ærlig. Start med det som var bra. Ikke trekk for småfeil når det er tydelig at jeg har forstått.\n    - Svar på norsk bokmål, med korte avsnitt og enkle ord.\n    - Hold deg til emnet og til det som er vanlig på videregående. Bruker du noe som er nytt for meg, forklar det kort.\n    - Ikke spør om navn, skole eller andre personopplysninger.\nside:\n  hvor: Lim inn prompten i skolens godkjente KI-tjeneste eller en du velger selv.\n  personvern: Skriv aldri navn eller andre personopplysninger om deg selv eller andre i en KI-tjeneste.\n  eksamen: KI er ikke lov på eksamen.\n  forvent:\n    - KI-en kan ta feil. Sjekk svarene, og spør læreren når du er usikker.\n    - Oppgaver og forklaringer fra KI er ikke laget eller sjekket av læreren. Det er ikke sikkert at de hører til faget vårt, at nivået er riktig, eller at noe lignende kommer på en prøve.\n    - Hva som er pensum, finner du i Fagkroken, i læreboka og hos læreren.",
@@ -212,7 +268,7 @@
         "dato": "2026-12-14"
     },
     "tekst/lokker/while-lokker": {
-        "innhold": "*Plassholdertekst for å teste strukturen. Den byttes ut i iterasjon 5.*\n\nEn `while`-løkke gjentar kode så lenge en betingelse er sann. Her dobles `totalAmount` helt til verdien er over 100.\n\n## JavaScript\n\n```js\n// Dobler beløpet til det er over 100\nlet totalAmount = 1;\nwhile (totalAmount <= 100) {\n    totalAmount *= 2;\n}\nconsole.log(`Beløpet ble ${totalAmount}`);\n```\n\n## Python\n\n```python\n# Dobler beløpet til det er over 100\ntotalAmount = 1\nwhile totalAmount <= 100:\n    totalAmount *= 2\nprint(f\"Beløpet ble {totalAmount}\")\n```\n\n## Utskrift\n\n```text\nBeløpet ble 128\n```",
-        "dato": "2026-12-14"
+        "innhold": "En `while`-løkke gjentar kode så lenge en betingelse er sann. Den passer når du ikke vet på forhånd hvor mange runder som trengs, for eksempel «spør til svaret er gyldig». Betingelsen sjekkes før hver runde. Er den usann allerede første gang, kjører løkka ikke i det hele tatt.\n\n## Slik ser en while-løkke ut\n\nEn `while`-løkke trenger tre ting: en variabel som lages før løkka, en betingelse, og kode inne i løkka som endrer variabelen. Her er variabelen `counter`.\n\n### JavaScript\n\n```js\n// Teller fra 0 til 2\nlet counter = 0;\nwhile (counter < 3) {\n    console.log(`Runde ${counter}`);\n    counter++;\n}\n```\n\n### Python\n\n```python\n# Teller fra 0 til 2\ncounter = 0\nwhile counter < 3:\n    print(f\"Runde {counter}\")\n    counter += 1\n```\n\n### Utskrift\n\n```text\nRunde 0\nRunde 1\nRunde 2\n```\n\n## Når du ikke vet hvor mange runder\n\nEt beløp på 1000 kr vokser med 10 % hvert år. Hvor mange år tar det før beløpet er minst 2000 kr? Det vet vi ikke på forhånd, så løkka går så lenge beløpet er under målet, og teller årene underveis.\n\n### JavaScript\n\n```js\n// Teller årene til beløpet har nådd målet\nlet balance = 1000;\nlet goal = 2000;\nlet years = 0;\nwhile (balance < goal) {\n    balance *= 1.1;\n    years++;\n}\nconsole.log(`Etter ${years} år er beløpet over ${goal} kr.`);\n```\n\n### Python\n\n```python\n# Teller årene til beløpet har nådd målet\nbalance = 1000\ngoal = 2000\nyears = 0\nwhile balance < goal:\n    balance *= 1.1\n    years += 1\nprint(f\"Etter {years} år er beløpet over {goal} kr.\")\n```\n\n### Utskrift\n\n```text\nEtter 8 år er beløpet over 2000 kr.\n```\n\n## Vanlig feil: løkka stopper aldri\n\nBlir betingelsen aldri usann, går løkka for alltid. Det kalles en uendelig løkke. Den vanligste grunnen er at variabelen i betingelsen ikke endres inne i løkka.\n\n### JavaScript\n\n```js\n// Feil: counter endres aldri, så løkka stopper aldri\nlet counter = 0;\nwhile (counter < 3) {\n    console.log(`Runde ${counter}`);\n}\n```\n\nNettleseren henger når løkka ikke stopper. Lukk fanen, og svar ja hvis Chrome spør om siden skal avsluttes. Rett koden før du åpner siden igjen.\n\n### Python\n\n```python\n# Feil: counter endres aldri, så løkka stopper aldri\ncounter = 0\nwhile counter < 3:\n    print(f\"Runde {counter}\")\n```\n\nProgrammet skriver ut «Runde 0» igjen og igjen. Klikk i terminalen i VS Code og trykk `Ctrl + C` for å stoppe det. Henger alt, åpner `Ctrl + Shift + Esc` Oppgavebehandling i Windows, der du kan avslutte programmet. På Mac åpner `Cmd + Option + Esc` «Tving avslutning». Lær dette i god tid før eksamen, så du ikke mister tid.\n\n## for eller while?\n\nAlt en `for`-løkke gjør, kan også gjøres med en `while`-løkke. Er antallet runder kjent, er `for` enklere å lese.\n\n| Oppgave | Løkke |\n|---|---|\n| Skriv ut tallene fra 1 til 10 | `for`: antallet er kjent |\n| Gå gjennom hver bokstav i en tekst | `for`: én runde per bokstav |\n| Spør til svaret er gyldig | `while`: vi vet ikke hvor mange forsøk som trengs |\n| Trill terningen til du får 6 | `while`: vi vet ikke hvor mange kast som trengs |",
+        "dato": "2026-12-15"
     }
 }

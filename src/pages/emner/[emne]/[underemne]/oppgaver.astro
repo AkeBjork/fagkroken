@@ -1,0 +1,18 @@
+---
+// Steg 2 i underemnet: øvingsoppgavene (B133). Bare for underemner som har oppgaver.
+import type { GetStaticPaths } from 'astro';
+import Underemneside from '../../../../components/Underemneside.astro';
+import { hentInnhold } from '../../../../lib/innhold';
+
+export const getStaticPaths = (async () => {
+    const { tekster, oppgaver } = await hentInnhold();
+    return tekster
+        .filter((tekst) => oppgaver.some((o) => o.id.startsWith(`${tekst.id}/`)))
+        .map((tekst) => {
+            const [emne, underemne] = tekst.id.split('/');
+            return { params: { emne, underemne }, props: { tekst } };
+        });
+}) satisfies GetStaticPaths;
+---
+
+<Underemneside tekst={Astro.props.tekst} steg="oppgaver" />

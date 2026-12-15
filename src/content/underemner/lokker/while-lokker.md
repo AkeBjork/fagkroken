@@ -143,6 +143,8 @@ Programmet skriver ut «Runde 0» igjen og igjen. Klikk i terminalen i VS Code o
 
 Alt en `for`-løkke gjør, kan også gjøres med en `while`-løkke. Er antallet runder kjent, er `for` enklere å lese.
 
+I faget regnes det likevel som feil å bruke en `while`-løkke der en `for`-løkke passer, for eksempel når løkka bare teller fra 1 til 10. Det kan gi trekk på innleveringer, selv om koden virker.
+
 | Oppgave | Løkke |
 |---|---|
 | Skriv ut tallene fra 1 til 10 | `for`: antallet er kjent |

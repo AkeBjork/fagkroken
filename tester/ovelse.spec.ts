@@ -7,6 +7,11 @@ import { godkjenteBegreper } from './hjelp';
 const forSide = 'emner/lokker/for-lokker/';
 const whileSide = 'emner/lokker/while-lokker/';
 const emneSide = 'emner/lokker/';
+// Steg-sidene i et underemne (B133).
+const forOppgaver = `${forSide}oppgaver/`;
+const forTest = `${forSide}test/`;
+const whileOppgaver = `${whileSide}oppgaver/`;
+const whileTest = `${whileSide}test/`;
 
 test.describe('rettingen', () => {
     test('tilgivende godtar anførselstegn, store og små bokstaver og mellomrom, med merknad', () => {
@@ -35,7 +40,7 @@ test.describe('rettingen', () => {
 });
 
 test('feil svar gir hint og «Vis svaret», riktig svar gir forklaring', async ({ page }) => {
-    await page.goto(forSide);
+    await page.goto(forTest);
     const sporsmal = page.locator('form.quiz', { hasText: 'Når passer en for-løkke best?' });
     await sporsmal.getByRole('radio', { name: /velge mellom to/ }).check();
     await sporsmal.getByRole('button', { name: 'Sjekk svaret' }).click();
@@ -48,7 +53,7 @@ test('feil svar gir hint og «Vis svaret», riktig svar gir forklaring', async (
 });
 
 test('tilgivende retting godtar anførselstegn med en merknad (B92)', async ({ page }) => {
-    await page.goto(forSide);
+    await page.goto(forTest);
     const sporsmal = page.locator('form.quiz').first();
     await sporsmal.getByLabel('Ditt svar').fill('"10"');
     await sporsmal.getByRole('button', { name: 'Sjekk svaret' }).click();
@@ -57,18 +62,18 @@ test('tilgivende retting godtar anførselstegn med en merknad (B92)', async ({ p
 });
 
 test('nøyaktig retting huskes på andre sider og sier «Nesten» (B89)', async ({ page }) => {
-    await page.goto(forSide);
+    await page.goto(forTest);
     await page.getByRole('radio', { name: /Nøyaktig som datamaskinen/ }).check();
     const sporsmal = page.locator('form.quiz').first();
     await sporsmal.getByLabel('Ditt svar').fill('"10"');
     await sporsmal.getByRole('button', { name: 'Sjekk svaret' }).click();
     await expect(sporsmal.locator('.quiz-svar')).toContainText('Nesten!');
-    await page.goto(whileSide);
+    await page.goto(whileTest);
     await expect(page.getByRole('radio', { name: /Nøyaktig som datamaskinen/ })).toBeChecked();
 });
 
 test('utskrift over flere linjer rettes riktig', async ({ page }) => {
-    await page.goto(forSide);
+    await page.goto(forTest);
     const sporsmal = page.locator('form.quiz').nth(1);
     await sporsmal.getByLabel('Ditt svar').fill('Runde 1\nRunde 2\nRunde 3');
     await sporsmal.getByRole('button', { name: 'Sjekk svaret' }).click();
@@ -76,7 +81,7 @@ test('utskrift over flere linjer rettes riktig', async ({ page }) => {
 });
 
 test('«Vis svaret» viser fasiten, og resultatet teller bare riktige på første forsøk', async ({ page }) => {
-    await page.goto(whileSide);
+    await page.goto(whileTest);
     const quiz = page.locator('[data-quiz]');
     const sporsmal = quiz.locator('form.quiz');
     // 1: feil, så «Vis svaret»
@@ -101,7 +106,7 @@ test('«Vis svaret» viser fasiten, og resultatet teller bare riktige på først
 
 test('fagvelgeren skjuler spørsmål for faget som er valgt bort, og nummereringen følger etter', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('fagkroken-skjulte-fag', '["it2"]'));
-    await page.goto(forSide);
+    await page.goto(forTest);
     const synlige = page.locator('.quiz-liste > li:visible');
     await expect(synlige).toHaveCount(3);
     await expect(page.getByText('Hvilket tall må stå i')).toBeHidden();
@@ -120,24 +125,22 @@ test('emnesiden har flippkort og en samlet quiz fra alle underemnene', async ({ 
     await expect(page.locator('[data-quiz] form.quiz')).toHaveCount(9);
 });
 
-test('øvingsoppgavene står etter teksten og før quizen, med nivå som tekst (B97, B98)', async ({ page }) => {
-    await page.goto(forSide);
+test('øvingsoppgavene står på sin egen steg-side, med nivå som tekst (B97, B133)', async ({ page }) => {
+    await page.goto(forOppgaver);
     const oppgaver = page.locator('section.oppgaver');
     await expect(oppgaver.getByRole('heading', { name: 'Øvingsoppgaver' })).toBeVisible();
     await expect(oppgaver.locator('article.oppgave')).toHaveCount(3);
     await expect(oppgaver.locator('article.oppgave').first()).toContainText('Grunnleggende');
     await expect(page.locator('#oppgave-summen-fra-start-til-slutt')).toContainText('Utfordring');
-    // Rekkefølge: oppgavene kommer før quizen.
-    const rekkefolge = await page.evaluate(() => {
-        const o = document.querySelector('section.oppgaver')!;
-        const q = document.querySelector('[data-quiz]')!;
-        return o.compareDocumentPosition(q) & Node.DOCUMENT_POSITION_FOLLOWING;
-    });
-    expect(rekkefolge).toBeTruthy();
+    // Forklaringen og quizen står på hver sin side.
+    await expect(page.locator('[data-quiz]')).toHaveCount(0);
+    await page.goto(forSide);
+    await expect(page.locator('section.oppgaver')).toHaveCount(0);
+    await expect(page.locator('[data-quiz]')).toHaveCount(0);
 });
 
 test('hint og løsningsforslag er skjult til eleven åpner dem (B99)', async ({ page }) => {
-    await page.goto(forSide);
+    await page.goto(forOppgaver);
     const oppgave = page.locator('#oppgave-summen-fra-start-til-slutt');
     await expect(oppgave.locator('.oppgave-hint')).toBeHidden();
     await expect(oppgave.locator('.oppgave-losning')).toBeHidden();
@@ -151,7 +154,7 @@ test('hint og løsningsforslag er skjult til eleven åpner dem (B99)', async ({ 
 });
 
 test('løsningsforslaget kan åpnes med tastaturet', async ({ page }) => {
-    await page.goto(whileSide);
+    await page.goto(whileOppgaver);
     const knapp = page.locator('#oppgave-doble-til-over-100 summary', { hasText: 'Vis løsningsforslag' });
     await knapp.focus();
     await page.keyboard.press('Enter');
@@ -163,7 +166,7 @@ test('emnesiden lister oppgavene med lenke og nivå', async ({ page }) => {
     const liste = page.locator('.oppgaveliste li');
     await expect(liste).toHaveCount(6);
     await page.getByRole('link', { name: 'Trill to terninger' }).click();
-    await expect(page).toHaveURL(/while-lokker\/#oppgave-trill-terningene$/);
+    await expect(page).toHaveURL(/while-lokker\/oppgaver\/#oppgave-trill-terningene$/);
 });
 
 test('et begrep i teksten kan trykkes på og viser forklaring og eksempel (B101)', async ({ page }) => {
@@ -181,7 +184,7 @@ test('et begrep i teksten kan trykkes på og viser forklaring og eksempel (B101)
 });
 
 test('et kodeord i en oppgave kan trykkes på, og boksen lukkes med Lukk-knappen', async ({ page }) => {
-    await page.goto(forSide);
+    await page.goto(forOppgaver);
     const oppgave = page.locator('#oppgave-summen-fra-start-til-slutt');
     await oppgave.getByText('Vis hint').click();
     await oppgave.locator('.oppgave-hint').getByRole('button', { name: /\+=/ }).click();
@@ -234,7 +237,7 @@ test('med «Hver gang» åpner også en senere forekomst den samme boksen', asyn
 
 test('hint og løsningsforslag følger fagvelgeren, men utskriften vises for begge språk', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('fagkroken-skjulte-fag', '["it2"]'));
-    await page.goto(forSide);
+    await page.goto(forOppgaver);
     const oppgave = page.locator('#oppgave-gangetabellen');
     await oppgave.getByText('Vis hint').click();
     await expect(oppgave.locator('.oppgave-hint')).toContainText('i--');
@@ -256,13 +259,24 @@ test('teksten på underemnet følger fagvelgeren, og utskriften vises for begge 
     await expect(page.getByRole('heading', { name: 'Utskrift', exact: true }).first()).toBeVisible();
 });
 
-test('margen har snarveier til delene på siden under det aktive underemnet', async ({ page }) => {
+test('stegraden og margen viser stegene, og forrige og neste går mellom dem (B133)', async ({ page }) => {
     await page.goto(whileSide);
-    const snarveier = page.getByRole('list', { name: 'På denne siden' });
-    await expect(snarveier.getByRole('link')).toHaveText(['Forklaring', 'Øvingsoppgaver', 'Test deg selv']);
-    await snarveier.getByRole('link', { name: 'Test deg selv' }).click();
-    await expect(page).toHaveURL(/#quiz-tittel$/);
-    await expect(page.locator('#quiz-tittel')).toBeInViewport();
+    const stegrad = page.getByRole('navigation', { name: 'Steg i underemnet' });
+    await expect(stegrad.getByRole('link')).toHaveText([/Forklaring/, /Øvingsoppgaver/, /Test deg selv/]);
+    await expect(stegrad.locator('[aria-current="page"]')).toContainText('Forklaring');
+    const margen = page.getByRole('list', { name: 'Steg i underemnet' });
+    await expect(margen.getByRole('link')).toHaveText(['Forklaring', 'Øvingsoppgaver', 'Test deg selv']);
+
+    const bla = () => page.getByRole('navigation', { name: 'Forrige og neste' });
+    await bla().getByRole('link', { name: /Neste steg/ }).click();
+    await expect(page).toHaveURL(/while-lokker\/oppgaver\/$/);
+    await expect(page).toHaveTitle('Øvingsoppgaver - while-løkker - Løkker - Fagkroken');
+    await expect(page.getByRole('navigation', { name: 'Steg i underemnet' }).locator('[aria-current="page"]')).toContainText('Øvingsoppgaver');
+    await bla().getByRole('link', { name: /Neste steg/ }).click();
+    await expect(page).toHaveURL(/while-lokker\/test\/$/);
+    await expect(page.locator('[data-quiz]')).toHaveCount(1);
+    await bla().getByRole('link', { name: /Forrige steg/ }).click();
+    await expect(page).toHaveURL(/while-lokker\/oppgaver\/$/);
 });
 
 test('fanetittelen bruker vanlig bindestrek (B95)', async ({ page }) => {
@@ -273,19 +287,24 @@ test('fanetittelen bruker vanlig bindestrek (B95)', async ({ page }) => {
 for (const tema of ['light', 'dark'] as const) {
     test(`quiz med svar og flippkort har ingen brudd på WCAG (${tema})`, async ({ page }) => {
         await page.emulateMedia({ colorScheme: tema });
-        await page.goto(forSide);
+        await page.goto(forTest);
         const sporsmal = page.locator('form.quiz');
         await sporsmal.nth(0).getByLabel('Ditt svar').fill('"10"');
         await sporsmal.nth(0).getByRole('button', { name: 'Sjekk svaret' }).click();
         await sporsmal.nth(1).getByLabel('Ditt svar').fill('feil');
         await sporsmal.nth(1).getByRole('button', { name: 'Sjekk svaret' }).click();
         await sporsmal.nth(1).getByRole('button', { name: 'Vis svaret' }).click();
-        // Åpner hint og løsningsforslag i alle oppgavene.
-        for (const del of await page.locator('details.oppgave-mer').all()) await del.evaluate((d) => ((d as HTMLDetailsElement).open = true));
         const resultat = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
         expect(resultat.violations).toEqual([]);
 
-        // Med en åpen boks for et begrep.
+        // Oppgavesiden med hint og løsningsforslag åpne i alle oppgavene.
+        await page.goto(forOppgaver);
+        for (const del of await page.locator('details.oppgave-mer').all()) await del.evaluate((d) => ((d as HTMLDetailsElement).open = true));
+        const oppgaveside = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+        expect(oppgaveside.violations).toEqual([]);
+
+        // Forklaringen med en åpen boks for et begrep.
+        await page.goto(forSide);
         await page.getByRole('button', { name: 'løkke', exact: true }).first().click();
         const medBoks = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
         expect(medBoks.violations).toEqual([]);

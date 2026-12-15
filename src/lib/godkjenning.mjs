@@ -59,7 +59,7 @@ export function alleTing(rot = process.cwd()) {
         const sti = `emner/${id}/`;
         ting.push({ nokkel: `tekst/${id}`, type: 'tekst', tittel: tittelFor(emne, under), innhold: tekst, sti });
         if (Array.isArray(topp.quiz) && topp.quiz.length > 0) {
-            ting.push({ nokkel: `quiz/${id}`, type: 'quiz', tittel: tittelFor(emne, under), innhold: somYaml(topp.quiz), sti });
+            ting.push({ nokkel: `quiz/${id}`, type: 'quiz', tittel: tittelFor(emne, under), innhold: somYaml(topp.quiz), sti: `${sti}test/` });
         }
     }
 
@@ -74,7 +74,7 @@ export function alleTing(rot = process.cwd()) {
             type: 'oppgave',
             tittel: `${tittelFor(emne, under)} › ${topp.tittel ?? slug}`,
             innhold: `${hode}\n\n${tekst}`,
-            sti: `emner/${emne}/${under}/#oppgave-${slug}`,
+            sti: `emner/${emne}/${under}/oppgaver/#oppgave-${slug}`,
         });
     }
 

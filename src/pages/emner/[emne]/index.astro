@@ -100,7 +100,7 @@ const fakta = `${t.emner.fag}: ${liste(emne.data.fag.map(kortnavn))}${emne.data.
                 <ul class="linjert oppgaveliste">
                     {oppgaver.map((o) => (
                         <li data-fag={o.fag}>
-                            <a href={lenke(`emner/${emne.id}/${o.underemne}/#${o.anker}`)}>{o.tittel}</a>
+                            <a href={lenke(`emner/${emne.id}/${o.underemne}/oppgaver/#${o.anker}`)}>{o.tittel}</a>
                             <span class="hjelpetekst-inline">{o.underTittel}</span>
                             <NivaMerke niva={o.niva} />
                         </li>

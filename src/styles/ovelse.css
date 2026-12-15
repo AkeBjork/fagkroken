@@ -497,6 +497,14 @@
     margin-top: var(--rom-8);
 }
 
+/* På egen steg-side (B133) står delen rett under stegraden, så delestreken og den ekstra luften trengs ikke. */
+.stegrad + .oppgaver,
+.stegrad + .quiz-boks {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+}
+
 /* Den første oppgaven trenger ikke egen strek rett under delestreken. */
 .oppgaver > .oppgave:first-of-type {
     border-top: 0;
@@ -804,7 +812,7 @@
     margin-top: var(--rom-4);
 }
 
-/* ---------- Snarveier til delene på siden (i margen, under det aktive underemnet) ---------- */
+/* ---------- Stegene i underemnet (i margen, under det aktive underemnet, B133) ---------- */
 
 .i-margen .pa-siden {
     margin: var(--rom-1) 0 var(--rom-2);
@@ -820,6 +828,12 @@
 
 .i-margen .pa-siden a:hover {
     color: var(--penn);
+}
+
+/* Steget du er på (B133): fet og blå, ikke bare farge. */
+.i-margen .pa-siden a[aria-current='page'] {
+    color: var(--penn);
+    font-weight: var(--tykkelse-fet);
 }
 
 /* Myk rulling til delen bare når eleven vil ha bevegelse (B63, B82). */

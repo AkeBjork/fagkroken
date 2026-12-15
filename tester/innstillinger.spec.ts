@@ -21,7 +21,7 @@ test('kodevelgeren bytter navn i koden og i teksten, og husker valget', async ({
     await expect(page.locator('.kodestil').nth(1)).toContainText('Norske navn · snake_case', { useInnerText: true });
 
     // Valget huskes på neste side. Koden i quizen brukes, fordi forklaringen ikke har navn som byttes.
-    await page.goto('emner/lokker/for-lokker/');
+    await page.goto('emner/lokker/for-lokker/test/');
     await expect(page.locator('.quiz-boks pre').first()).toContainText('let totalt_belop = 0;', { useInnerText: true });
 });
 

@@ -1,0 +1,18 @@
+---
+// Steg 3 i underemnet: test deg selv (B133). Bare for underemner som har quiz.
+import type { GetStaticPaths } from 'astro';
+import Underemneside from '../../../../components/Underemneside.astro';
+import { hentInnhold } from '../../../../lib/innhold';
+
+export const getStaticPaths = (async () => {
+    const { tekster } = await hentInnhold();
+    return tekster
+        .filter((tekst) => (tekst.data.quiz?.length ?? 0) > 0)
+        .map((tekst) => {
+            const [emne, underemne] = tekst.id.split('/');
+            return { params: { emne, underemne }, props: { tekst } };
+        });
+}) satisfies GetStaticPaths;
+---
+
+<Underemneside tekst={Astro.props.tekst} steg="test" />

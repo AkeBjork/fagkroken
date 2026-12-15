@@ -506,8 +506,9 @@ main li {
     text-decoration: underline;
 }
 
-/* «Her er du»: som en strek med markeringstusj, og fet skrift. Ikke bare farge. */
-.i-margen a[aria-current='page'] {
+/* «Her er du»: som en strek med markeringstusj, og fet skrift. Ikke bare farge.
+   Underemnet har aria-current="true", steget du er på har aria-current="page" (B133). */
+.i-margen a[aria-current='true'] {
     background: var(--penn-svak);
     color: var(--penn);
     font-weight: var(--tykkelse-fet);
@@ -778,4 +779,79 @@ main th {
 /* Kode i en celle brytes ikke midt i, men vanlig tekst kan bryte, så tabellen får plass på mobil. */
 main td code {
     white-space: nowrap;
+}
+
+/* Stegraden øverst i et underemne (B133): 1 Forklaring, 2 Øvingsoppgaver, 3 Test deg selv.
+   Steget du er på har fylt nummer og fet skrift, ikke bare farge. */
+.stegrad {
+    margin: 0 0 var(--rom-6);
+}
+
+.stegrad ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--rom-2) var(--rom-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.stegrad li {
+    margin: 0;
+}
+
+.stegrad a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rom-2);
+    min-height: var(--trykkflate);
+    color: var(--blekk);
+    text-decoration: none;
+}
+
+.stegrad a:hover .steg-navn {
+    color: var(--penn);
+    text-decoration: underline;
+}
+
+.steg-nr {
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: var(--str-liten);
+    font-weight: var(--tykkelse-halvfet);
+    font-variant-numeric: tabular-nums;
+    border: var(--strek-tykk) solid var(--strek-tydelig);
+    border-radius: var(--hjorne-pille);
+}
+
+.stegrad a[aria-current='page'] {
+    color: var(--penn);
+    font-weight: var(--tykkelse-fet);
+}
+
+.stegrad a[aria-current='page'] .steg-nr {
+    color: var(--ark);
+    background: var(--penn);
+    border-color: var(--penn);
+}
+
+/* Smal skjerm: tre like kolonner med nummeret over navnet, så stegene får plass på én rad. */
+@media (max-width: 40rem) {
+    .stegrad ol {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+        gap: var(--rom-2);
+    }
+
+    .stegrad a {
+        flex-direction: column;
+        gap: var(--rom-1);
+        width: 100%;
+        padding-block: var(--rom-1);
+        font-size: var(--str-liten);
+        line-height: var(--linjehoyde-kompakt);
+        text-align: center;
+    }
 }
