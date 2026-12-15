@@ -341,6 +341,22 @@
     font-size: 0.95em;
 }
 
+/* Fremdrift øverst i quizen (F9): tekst og én rute per spørsmål, som nivåmerket. */
+.quiz-fremdrift {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rom-2) var(--rom-3);
+    margin: var(--rom-2) 0 0;
+    font-size: var(--str-liten);
+    font-weight: var(--tykkelse-halvfet);
+    color: var(--blekk-dempet);
+}
+
+.quiz-fremdrift[hidden] {
+    display: none;
+}
+
 .quiz-retting {
     display: grid;
     gap: var(--rom-2);
@@ -499,7 +515,9 @@
 
 /* På egen steg-side (B133) står delen rett under stegraden, så delestreken og den ekstra luften trengs ikke. */
 .stegrad + .oppgaver,
-.stegrad + .quiz-boks {
+.stegrad + .quiz-boks,
+.stegrad + .notater + .oppgaver,
+.stegrad + .notater + .quiz-boks {
     margin-top: 0;
     padding-top: 0;
     border-top: 0;

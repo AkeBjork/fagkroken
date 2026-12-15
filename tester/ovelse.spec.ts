@@ -315,3 +315,41 @@ for (const tema of ['light', 'dark'] as const) {
         expect(emne.violations).toEqual([]);
     });
 }
+
+test('quizen viser fremdrift og husker svarene ved ny innlasting i samme fane (F9)', async ({ page }) => {
+    await page.goto(whileTest);
+    const quiz = page.locator('[data-quiz]');
+    const sporsmal = quiz.locator('form.quiz');
+    const fremdrift = quiz.locator('.quiz-fremdrift-tekst');
+    await expect(fremdrift).toHaveText('0 av 4 spørsmål ferdig');
+    // 1: feil, så «Vis svaret». 2: riktig. 3: feil, ikke ferdig.
+    await sporsmal.nth(0).getByLabel('Ditt svar').fill('4');
+    await sporsmal.nth(0).getByRole('button', { name: 'Sjekk svaret' }).click();
+    await sporsmal.nth(0).getByRole('button', { name: 'Vis svaret' }).click();
+    await sporsmal.nth(1).getByLabel('Ditt svar').fill('Tallet ble 27');
+    await sporsmal.nth(1).getByRole('button', { name: 'Sjekk svaret' }).click();
+    await sporsmal.nth(2).getByRole('radio', { name: 'Løkka hoppes over' }).check();
+    await sporsmal.nth(2).getByRole('button', { name: 'Sjekk svaret' }).click();
+    await expect(fremdrift).toHaveText('2 av 4 spørsmål ferdig');
+
+    await page.reload();
+    await expect(fremdrift).toHaveText('2 av 4 spørsmål ferdig');
+    await expect(sporsmal.nth(0).locator('.quiz-fasit')).toBeVisible();
+    await expect(sporsmal.nth(1).getByLabel('Ditt svar')).toHaveValue('Tallet ble 27');
+    await expect(sporsmal.nth(1).locator('.quiz-svar')).toContainText('Riktig!');
+    await expect(sporsmal.nth(2).getByRole('button', { name: 'Vis svaret' })).toBeVisible();
+
+    // Resten riktig: resultatet teller 1 av 4 på første forsøk (bare spørsmål 2), også etter ny innlasting.
+    await sporsmal.nth(2).getByRole('radio', { name: 'Løkka stopper aldri' }).check();
+    await sporsmal.nth(2).getByRole('button', { name: 'Sjekk svaret' }).click();
+    await sporsmal.nth(3).getByLabel('Ditt svar').fill('while');
+    await sporsmal.nth(3).getByRole('button', { name: 'Sjekk svaret' }).click();
+    await expect(quiz.locator('.quiz-resultat')).toHaveText('Du hadde 2 av 4 riktig på første forsøk.');
+    await page.reload();
+    await expect(quiz.locator('.quiz-resultat')).toHaveText('Du hadde 2 av 4 riktig på første forsøk.');
+
+    await quiz.getByRole('button', { name: 'Ta quizen på nytt' }).click();
+    await page.reload();
+    await expect(fremdrift).toHaveText('0 av 4 spørsmål ferdig');
+    await expect(sporsmal.nth(1).getByLabel('Ditt svar')).toHaveValue('');
+});

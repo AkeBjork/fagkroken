@@ -1,7 +1,8 @@
 ---
 // Quiz med flervalg, «skriv svaret» og «hva skrives ut?» (B86, B88-B90, B92).
 // Feil svar gir hint og ny sjanse. Riktig svar eller «Vis svaret» gir forklaringen.
-// Til slutt vises antall riktige på første forsøk. Ingenting lagres om eleven.
+// Til slutt vises antall riktige på første forsøk. Fremdriften vises øverst (F9).
+// Svarene huskes bare i fanen (sessionStorage) til den lukkes. Ingenting sendes noe sted.
 import type { ForberedtSporsmal } from '../lib/quiz';
 import { t } from '../i18n';
 
@@ -23,6 +24,10 @@ const o = t.ovelse;
 <section class="quiz-boks" aria-labelledby={`${id}-tittel`} data-quiz>
     <h2 id={`${id}-tittel`}>{tittel}</h2>
     {intro && <p>{intro}</p>}
+    <p class="quiz-fremdrift" hidden>
+        <span class="niva-ruter" aria-hidden="true"></span>
+        <span class="quiz-fremdrift-tekst"></span>
+    </p>
     {
         ikkeKvalitetssikret && (
             <p class="utkast utkast-liten">

@@ -155,6 +155,7 @@ export const nb = {
         rettingNoyaktigHjelp: 'alle tegn må være like, som på en prøve der alle tegn teller',
         resultat: (riktige: number, av: number) => `Du hadde ${riktige} av ${av} riktig på første forsøk.`,
         taQuizenPaNytt: 'Ta quizen på nytt',
+        fremdrift: (ferdige: number, av: number) => `${ferdige} av ${av} spørsmål ferdig`,
     },
 
     // Øvingsoppgaver (B85, B97-B99).

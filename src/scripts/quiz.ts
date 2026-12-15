@@ -1,6 +1,7 @@
 // Quizen i nettleseren (B86, B88-B90, B92).
 // Feil svar: hint og ny sjanse, og knappen «Vis svaret». Riktig svar eller «Vis svaret»: forklaringen.
-// Når alle synlige spørsmål er ferdige, vises antall riktige på første forsøk. Ingenting lagres om eleven.
+// Når alle synlige spørsmål er ferdige, vises antall riktige på første forsøk. Fremdriften vises øverst (F9).
+// Svarene huskes i fanen (sessionStorage), så de ikke forsvinner ved ny innlasting. Ingenting sendes noe sted.
 import { t } from '../i18n';
 import { rett, type Merknad } from '../lib/retting';
 import { ikonFeil, ikonRiktig, lydFeil, lydRiktig, ruteregn, spill } from './effekter';
@@ -12,6 +13,28 @@ interface Tilstand {
     forsok: number;
     ferdig: boolean;
     riktigForste: boolean;
+    /** Svaret eleven sjekket sist: indeksen til alternativet eller teksten. */
+    svar?: number | string;
+    riktig?: boolean;
+    visteSvaret?: boolean;
+    merknader?: Merknad[];
+}
+
+/** Lagres bare i fanen. Feiler lagringen (privat modus, full), virker quizen som før. */
+function hentLagret(nokkel: string): Tilstand[] | null {
+    try {
+        return JSON.parse(sessionStorage.getItem(nokkel) ?? 'null');
+    } catch {
+        return null;
+    }
+}
+
+function lagre(nokkel: string, tilstander: Tilstand[]) {
+    try {
+        sessionStorage.setItem(nokkel, JSON.stringify(tilstander));
+    } catch {
+        // Ingen lagring. Svarene forsvinner da ved ny innlasting, som før.
+    }
 }
 
 function kodestil(): string {
@@ -38,6 +61,24 @@ document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
     const resultat = quiz.querySelector<HTMLElement>('.quiz-resultat')!;
     const tilstand = new Map<HTMLLIElement, Tilstand>();
     const nullstillere: (() => void)[] = [];
+    const gjenoppretting: (() => void)[] = [];
+    const nokkel = `fagkroken-quiz:${location.pathname}:${quiz.querySelector('h2')?.id ?? ''}`;
+    const lagret = hentLagret(nokkel);
+    const lagreAlle = () => lagre(nokkel, sporsmal.map((li) => tilstand.get(li)!));
+
+    // Fremdrift øverst (F9): tekst og én rute per synlig spørsmål. Rutene er bare pynt, teksten sier det samme.
+    const fremdrift = quiz.querySelector<HTMLElement>('.quiz-fremdrift')!;
+    const fremdriftRuter = fremdrift.querySelector<HTMLElement>('.niva-ruter')!;
+    const fremdriftTekst = fremdrift.querySelector<HTMLElement>('.quiz-fremdrift-tekst')!;
+    function visFremdrift() {
+        const synlige = sporsmal.filter(erSynlig);
+        const ferdige = synlige.filter((li) => tilstand.get(li)!.ferdig).length;
+        fremdrift.hidden = synlige.length < 2;
+        fremdriftTekst.textContent = o.fremdrift(ferdige, synlige.length);
+        fremdriftRuter.innerHTML = synlige
+            .map((li) => `<span class="niva-rute${tilstand.get(li)!.ferdig ? ' fylt' : ''}"></span>`)
+            .join('');
+    }
 
     // Strenghet (B89): samme valg i alle quizer, og det huskes i nettleseren.
     const rettingValg = [...quiz.querySelectorAll<HTMLInputElement>('.quiz-retting input')];
@@ -46,7 +87,8 @@ document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
     visRetting();
     document.addEventListener(HENDELSE, visRetting);
 
-    function sjekkOmFerdig() {
+    function sjekkOmFerdig(stille = false) {
+        visFremdrift();
         const synlige = sporsmal.filter(erSynlig);
         if (synlige.length === 0 || !synlige.every((li) => tilstand.get(li)!.ferdig)) {
             slutt.hidden = true;
@@ -54,7 +96,9 @@ document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
         }
         const riktige = synlige.filter((li) => tilstand.get(li)!.riktigForste).length;
         resultat.textContent = o.resultat(riktige, synlige.length);
+        const varSkjult = slutt.hidden;
         slutt.hidden = false;
+        if (stille || !varSkjult) return;
         spill(slutt, 'kom-inn');
         if (riktige === synlige.length) ruteregn(resultat);
     }
@@ -83,9 +127,11 @@ document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
             ),
         );
 
-        function avslutt(riktig: boolean, merknader: Merknad[] = []) {
+        function avslutt(riktig: boolean, merknader: Merknad[] = [], stille = false) {
             const st = tilstand.get(li)!;
             st.ferdig = true;
+            st.riktig = riktig;
+            st.merknader = merknader;
             alternativer.forEach((a) => (a.disabled = true));
             if (felt) felt.readOnly = true;
             sjekk.hidden = true;
@@ -95,7 +141,10 @@ document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
             } else {
                 visMelding(svarBoks, 'info', '', forklaring);
             }
-            sjekkOmFerdig();
+            if (!stille) {
+                lagreAlle();
+                sjekkOmFerdig();
+            }
         }
 
         skjema.addEventListener('submit', (e) => {
@@ -115,6 +164,7 @@ document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
                     return;
                 }
                 riktig = Number(valgt.value) === riktigIndeks;
+                st.svar = Number(valgt.value);
                 etikett = valgt.closest('label');
                 etikett!.classList.add(riktig ? 'er-riktig' : 'er-feil');
             } else {
@@ -123,6 +173,7 @@ document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
                     visMelding(svarBoks, 'info', '', o.skrivEtSvar);
                     return;
                 }
+                st.svar = tekst;
                 const retting = hentRetting();
                 // Streng retting godtar bare navnene i kodestilen som er valgt. Tilgivende godtar alle.
                 const fasiter = retting === 'noyaktig' ? (godtatte[kodestil()] ?? []) : [...new Set(Object.values(godtatte).flat())];
@@ -147,18 +198,44 @@ document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
                 lydFeil();
                 visMelding(svarBoks, 'feil', o.feil, nesten ? o.nesten : hint);
                 vis.hidden = false;
+                lagreAlle();
             }
         });
 
-        vis.addEventListener('click', () => {
+        function visSvaret(stille = false) {
+            tilstand.get(li)!.visteSvaret = true;
             if (type === 'flervalg') {
                 alternativer[riktigIndeks].closest('label')!.classList.add('er-riktig');
             } else if (fasit) {
                 fasit.hidden = false;
             }
-            avslutt(false);
+            avslutt(false, [], stille);
             sjekk.hidden = true;
+        }
+
+        vis.addEventListener('click', () => {
+            visSvaret();
             svarBoks.focus();
+        });
+
+        // Svaret fra forrige gang i denne fanen settes tilbake uten lyd og bevegelse.
+        gjenoppretting.push(() => {
+            const gammel = lagret?.[sporsmal.indexOf(li)];
+            if (!gammel || (gammel.forsok === 0 && !gammel.visteSvaret)) return;
+            const st = tilstand.get(li)!;
+            Object.assign(st, { forsok: gammel.forsok, riktigForste: gammel.riktigForste, svar: gammel.svar });
+            if (typeof gammel.svar === 'number' && alternativer[gammel.svar]) {
+                alternativer[gammel.svar].checked = true;
+                if (gammel.ferdig && !gammel.visteSvaret) {
+                    alternativer[gammel.svar].closest('label')!.classList.add(gammel.riktig ? 'er-riktig' : 'er-feil');
+                }
+            } else if (typeof gammel.svar === 'string' && felt) {
+                felt.value = gammel.svar;
+                if (gammel.ferdig && !gammel.visteSvaret) felt.setAttribute('aria-invalid', String(!gammel.riktig));
+            }
+            if (gammel.visteSvaret) visSvaret(true);
+            else if (gammel.ferdig) avslutt(!!gammel.riktig, gammel.merknader ?? [], true);
+            else vis.hidden = false;
         });
 
         nullstillere.push(() => {
@@ -187,10 +264,15 @@ document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
     quiz.querySelector('.quiz-pa-nytt')!.addEventListener('click', () => {
         nullstillere.forEach((n) => n());
         slutt.hidden = true;
+        lagreAlle();
+        visFremdrift();
         const forste = sporsmal.find(erSynlig);
         forste?.querySelector<HTMLElement>('input, textarea')?.focus();
     });
 
+    gjenoppretting.forEach((g) => g());
+    sjekkOmFerdig(true);
+
     // Velger eleven andre fag, kan quizen bli ferdig eller uferdig.
-    document.addEventListener(HENDELSE, sjekkOmFerdig);
+    document.addEventListener(HENDELSE, () => sjekkOmFerdig());
 });
