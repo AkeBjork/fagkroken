@@ -37,37 +37,40 @@ const o = t.oppgaver;
                     </p>
                 )}
                 <div class="oppgave-tekst" set:html={oppgave.tekst} />
-                {oppgave.hint && (
-                    <details class="oppgave-mer">
+                {/* Hint og løsningsforslag står side om side. Løsningen er roligere, så hintet prøves først (F7). */}
+                <div class="oppgave-valg">
+                    {oppgave.hint && (
+                        <details class="oppgave-mer">
+                            <summary>
+                                <span class="vis">{o.visHint}</span>
+                                <span class="skjul">{o.skjulHint}</span>
+                            </summary>
+                            <div class="oppgave-hint">
+                                <strong>{o.hint}</strong>
+                                <Fragment set:html={oppgave.hint} />
+                            </div>
+                        </details>
+                    )}
+                    <details class="oppgave-mer oppgave-mer-losning">
                         <summary>
-                            <span class="vis">{o.visHint}</span>
-                            <span class="skjul">{o.skjulHint}</span>
+                            <span class="vis">{o.visLosning}</span>
+                            <span class="skjul">{o.skjulLosning}</span>
                         </summary>
-                        <div class="oppgave-hint">
-                            <strong>{o.hint}</strong>
-                            <Fragment set:html={oppgave.hint} />
+                        <div class="oppgave-losning">
+                            <p class="hjelpetekst">
+                                {oppgave.losninger.length > 1 ? o.flereForslag(oppgave.losninger.length) : o.bareEtForslag}
+                            </p>
+                            {oppgave.losninger.length > 1
+                                ? oppgave.losninger.map((l, i) => (
+                                      <section class="oppgave-losning-del">
+                                          <h4>{o.losning(i + 1)}</h4>
+                                          <Fragment set:html={l} />
+                                      </section>
+                                  ))
+                                : <Fragment set:html={oppgave.losninger[0]} />}
                         </div>
                     </details>
-                )}
-                <details class="oppgave-mer">
-                    <summary>
-                        <span class="vis">{o.visLosning}</span>
-                        <span class="skjul">{o.skjulLosning}</span>
-                    </summary>
-                    <div class="oppgave-losning">
-                        <p class="hjelpetekst">
-                            {oppgave.losninger.length > 1 ? o.flereForslag(oppgave.losninger.length) : o.bareEtForslag}
-                        </p>
-                        {oppgave.losninger.length > 1
-                            ? oppgave.losninger.map((l, i) => (
-                                  <section class="oppgave-losning-del">
-                                      <h4>{o.losning(i + 1)}</h4>
-                                      <Fragment set:html={l} />
-                                  </section>
-                              ))
-                            : <Fragment set:html={oppgave.losninger[0]} />}
-                    </div>
-                </details>
+                </div>
             </article>
         ))
     }

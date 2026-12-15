@@ -1002,8 +1002,9 @@ main td code {
 /* ---------- JavaScript og Python side om side (B135) ---------- */
 
 /* På brede skjermer står språkdelene i hver sin spalte. Skjuler fagvelgeren den ene,
-   tar den andre hele bredden, fordi skjulte elementer ikke tar plass i flex. */
-@media (min-width: 64rem) {
+   tar den andre hele bredden, fordi skjulte elementer ikke tar plass i flex.
+   80rem (1280 px) henger sammen med maksLinjeSideOmSide i innhold.ts: smalere enn det står de under hverandre. */
+@media (min-width: 80rem) {
     .sprakpar {
         display: flex;
         align-items: flex-start;

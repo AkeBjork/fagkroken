@@ -208,10 +208,40 @@ export function delEtterSprak(html: string, kilde: string): string {
             else if (deler[j].html.trim() !== '') break;
             j++;
         }
-        ut += par.length > 1 ? `<div class="sprakpar">${par.join('')}</div>` : par[0];
+        // Side om side bare når all koden får plass i en halv spalte. Ellers står delene under hverandre som før.
+        const passer = par.every((del) => lengsteKodelinje(del) <= maksLinjeSideOmSide);
+        ut += par.length > 1 && passer ? `<div class="sprakpar">${par.join('')}</div>` : par.join('');
         i = j - 1;
     }
     return ut;
+}
+
+/** Så mange tegn får plass i en kodeblokk i en halv spalte på en PC med 1280 px bredde, også med rullefelt (målt 2026-12-15).
+ *  Henger sammen med bruddpunktet for .sprakpar i grunn.css (80rem). */
+const maksLinjeSideOmSide = 38;
+
+/**
+ * Den lengste kodelinjen i HTML-en, målt i den lengste av de fire kodestilene (B20),
+ * så koden ikke kuttes uansett hva eleven har valgt i kodevelgeren.
+ */
+export function lengsteKodelinje(html: string): number {
+    const kode = [...html.matchAll(/<pre[\s\S]*?<\/pre>/g)].map((m) => m[0].replace(/<span class="linjenummer"[^>]*>[^<]*<\/span>/g, ''));
+    let lengst = 0;
+    for (const stil of ['en-camel', 'en-snake', 'nb-camel', 'nb-snake']) {
+        const andre = new RegExp(`<span class="v-(?!${stil}")[a-z-]+">[^<]*</span>`, 'g');
+        for (const blokk of kode) {
+            const tekst = blokk
+                .replace(andre, '')
+                .replace(/<[^>]+>/g, '')
+                .replace(/&lt;/g, '<')
+                .replace(/&gt;/g, '>')
+                .replace(/&quot;/g, '"')
+                .replace(/&#39;|&#x27;/g, "'")
+                .replace(/&amp;/g, '&');
+            for (const linje of tekst.split('\n')) lengst = Math.max(lengst, [...linje].length);
+        }
+    }
+    return lengst;
 }
 
 /** Begrepet med engelsk term i parentes når den finnes (B112): «løkke (loop)». */

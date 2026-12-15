@@ -143,8 +143,12 @@ test('JavaScript og Python står side om side på PC når begge fag vises, uten 
     const [a, b] = [await js.boundingBox(), await py.boundingBox()];
     expect(Math.abs(a!.y - b!.y)).toBeLessThan(2);
     expect(b!.x).toBeGreaterThan(a!.x + a!.width);
-    const kuttet = await page.locator('main .sprakpar pre').evaluateAll((pre) => pre.filter((e) => e.scrollWidth > e.clientWidth + 1).length);
-    expect(kuttet).toBe(0);
+    for (const sti of ['emner/lokker/for-lokker/', 'emner/lokker/for-lokker/oppgaver/', 'emner/lokker/while-lokker/oppgaver/']) {
+        await page.goto(sti);
+        await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+        const kuttet = await page.locator('main .sprakpar pre').evaluateAll((pre) => pre.filter((e) => e.scrollWidth > e.clientWidth + 1).length);
+        expect(kuttet, sti).toBe(0);
+    }
 });
 
 test('på mobil står JavaScript og Python under hverandre (B135)', async ({ page }) => {

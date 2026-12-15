@@ -517,7 +517,8 @@
     padding: var(--rom-5);
     border: var(--strek-bredde) solid var(--strek-tydelig);
     border-radius: var(--hjorne-stor);
-    max-width: 48rem;
+    /* Ingen maksbredde: løsningsforslag med JavaScript og Python side om side trenger plassen (B135).
+       Avsnittene har fortsatt lesebredden fra grunn.css. */
 }
 
 @media (max-width: 40rem) {
@@ -575,12 +576,22 @@
     margin-top: var(--rom-3);
 }
 
-.oppgave-mer {
+/* Hint og løsningsforslag side om side (F7). En åpen del tar hele bredden,
+   så innholdet står under knappen, og neste knapp flytter ned under det. */
+.oppgave-valg {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--rom-3) var(--rom-4);
     margin-top: var(--rom-4);
 }
 
-.oppgave-mer + .oppgave-mer {
-    margin-top: var(--rom-3);
+.oppgave-mer {
+    min-width: 0;
+}
+
+.oppgave-mer[open] {
+    flex-basis: 100%;
 }
 
 /* Knappen er selve <summary>, så den virker med tastatur og uten JavaScript. */
@@ -620,6 +631,17 @@
 }
 
 .oppgave-mer > summary:hover {
+    background: var(--penn-svak);
+}
+
+/* Løsningsforslaget er roligere enn hintet: ingen ramme, bare tekst og pil. */
+.oppgave-mer-losning > summary {
+    padding-inline: var(--rom-2);
+    border-color: transparent;
+    background: transparent;
+}
+
+.oppgave-mer-losning > summary:hover {
     background: var(--penn-svak);
 }
 
