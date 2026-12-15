@@ -145,7 +145,28 @@ test('emnesiden har flippkort og en samlet quiz fra alle underemnene', async ({ 
         await expect(page.getByRole('heading', { name: 'Øv på begrepene' })).toHaveCount(0);
     }
     await expect(page.getByRole('heading', { name: 'Test deg selv på hele emnet' })).toBeVisible();
-    await expect(page.locator('[data-quiz] form.quiz')).toHaveCount(9);
+});
+
+test('emnesiden viser en blandet repetisjon: 8 tilfeldige spørsmål fra alle underemnene (F12)', async ({ page }) => {
+    await page.goto(emneSide);
+    const quiz = page.locator('[data-quiz]');
+    const synlige = quiz.locator('.quiz-liste > li:visible');
+    await expect(synlige).toHaveCount(8);
+    const grupper = await synlige.evaluateAll((li) => [...new Set(li.map((x) => (x as HTMLElement).dataset.gruppe))]);
+    expect(grupper.sort()).toEqual(['for-lokker', 'while-lokker']);
+    await expect(quiz.locator('.quiz-fremdrift-tekst')).toHaveText('0 av 8 spørsmål ferdig');
+
+    // Samme utvalg etter ny innlasting, og et svar huskes.
+    const forste = synlige.first();
+    const tekst = await forste.locator('form > fieldset > legend').textContent();
+    await page.reload();
+    await expect(synlige.first().locator('form > fieldset > legend')).toHaveText(tekst!);
+
+    // «Nye spørsmål» tømmer svarene og trekker på nytt.
+    await synlige.first().locator('button', { hasText: 'Sjekk svaret' }).click();
+    await quiz.getByRole('button', { name: 'Nye spørsmål' }).click();
+    await expect(synlige).toHaveCount(8);
+    await expect(quiz.locator('.quiz-svar').filter({ hasText: /.+/ })).toHaveCount(0);
 });
 
 test('øvingsoppgavene står på sin egen steg-side, med nivå som tekst (B97, B133)', async ({ page }) => {

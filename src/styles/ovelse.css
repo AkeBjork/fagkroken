@@ -537,8 +537,14 @@
     border-radius: var(--hjorne-stor);
 }
 
-.quiz-slutt[hidden] {
+.quiz-slutt[hidden],
+.quiz-ny-runde[hidden] {
     display: none;
+}
+
+/* «Nye spørsmål» i den blandede repetisjonen på emnesiden (F12). */
+.quiz-ny-runde {
+    margin-top: var(--rom-5);
 }
 
 .quiz-resultat {

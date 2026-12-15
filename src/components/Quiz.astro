@@ -14,14 +14,16 @@ interface Props {
     sporsmal: ForberedtSporsmal[];
     /** Quizen er ikke godkjent av læreren (B105). Vises med eget merke (B15). */
     ikkeKvalitetssikret?: boolean;
+    /** Blandet repetisjon (F12): vis bare så mange tilfeldige spørsmål, med knappen «Nye spørsmål». */
+    utvalg?: number;
 }
 
-const { id, tittel, intro, sporsmal, ikkeKvalitetssikret = false } = Astro.props;
+const { id, tittel, intro, sporsmal, ikkeKvalitetssikret = false, utvalg } = Astro.props;
 const harSkriv = sporsmal.some((s) => s.type !== 'flervalg');
 const o = t.ovelse;
 ---
 
-<section class="quiz-boks" aria-labelledby={`${id}-tittel`} data-quiz>
+<section class="quiz-boks" aria-labelledby={`${id}-tittel`} data-quiz data-utvalg={utvalg}>
     <h2 id={`${id}-tittel`}>{tittel}</h2>
     {intro && <p>{intro}</p>}
     <p class="quiz-fremdrift" hidden>
@@ -75,7 +77,7 @@ const o = t.ovelse;
             sporsmal.map((s, nr) => {
                 const sid = `${id}-${nr + 1}`;
                 return (
-                    <li data-fag={s.fag}>
+                    <li data-fag={s.fag} data-gruppe={s.gruppe}>
                         <form
                             class="quiz"
                             data-type={s.type}
@@ -143,8 +145,15 @@ const o = t.ovelse;
 
     <div class="quiz-slutt" hidden>
         <p class="quiz-resultat" role="status" aria-live="polite"></p>
-        <button type="button" class="knapp quiz-pa-nytt">{o.taQuizenPaNytt}</button>
+        {!utvalg && <button type="button" class="knapp quiz-pa-nytt">{o.taQuizenPaNytt}</button>}
     </div>
+    {
+        utvalg && (
+            <p class="quiz-ny-runde" hidden>
+                <button type="button" class="knapp quiz-pa-nytt">{o.nyeSporsmal}</button>
+            </p>
+        )
+    }
 </section>
 
 <script>

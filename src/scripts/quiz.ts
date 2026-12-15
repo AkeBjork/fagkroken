@@ -41,6 +41,16 @@ function kodestil(): string {
     return document.documentElement.dataset.kodestil ?? 'en-camel';
 }
 
+/** En blandet kopi av lista. */
+function blandet<T>(liste: T[]): T[] {
+    const ut = [...liste];
+    for (let i = ut.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ut[i], ut[j]] = [ut[j], ut[i]];
+    }
+    return ut;
+}
+
 /** Et spørsmål som fagvelgeren har skjult, telles ikke med (B23). */
 const erSynlig = (li: HTMLElement) => getComputedStyle(li).display !== 'none';
 
@@ -291,8 +301,47 @@ document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
         svarBoks.tabIndex = -1;
     });
 
+    // Blandet repetisjon (F12): bare et tilfeldig utvalg vises, spredt på underemnene.
+    // Utvalget huskes i fanen sammen med svarene, så det ikke byttes ved ny innlasting.
+    const antall = Number(quiz.dataset.utvalg) || 0;
+    const nokkelUtvalg = `${nokkel}:utvalg`;
+    function velgUtvalg(indekser?: number[]) {
+        sporsmal.forEach((li) => (li.hidden = false));
+        if (!indekser) {
+            const grupper = new Map<string, HTMLLIElement[]>();
+            for (const li of sporsmal.filter(erSynlig)) {
+                const g = li.dataset.gruppe ?? '';
+                grupper.set(g, [...(grupper.get(g) ?? []), li]);
+            }
+            const kort = [...grupper.values()].map(blandet);
+            const valgte: HTMLLIElement[] = [];
+            // Ett fra hvert underemne om gangen, så alle underemnene kommer med.
+            while (valgte.length < antall && kort.some((k) => k.length > 0)) {
+                for (const k of blandet(kort)) if (k.length > 0 && valgte.length < antall) valgte.push(k.shift()!);
+            }
+            indekser = valgte.map((li) => sporsmal.indexOf(li)).sort((a, b) => a - b);
+        }
+        sporsmal.forEach((li, i) => (li.hidden = !indekser!.includes(i)));
+        try {
+            sessionStorage.setItem(nokkelUtvalg, JSON.stringify(indekser));
+        } catch {
+            // Ingen lagring: nytt utvalg ved ny innlasting.
+        }
+    }
+    if (antall > 0) {
+        let gammelt: number[] | undefined;
+        try {
+            gammelt = JSON.parse(sessionStorage.getItem(nokkelUtvalg) ?? 'null') ?? undefined;
+        } catch {
+            gammelt = undefined;
+        }
+        velgUtvalg(gammelt);
+        quiz.querySelector<HTMLElement>('.quiz-ny-runde')!.hidden = false;
+    }
+
     quiz.querySelector('.quiz-pa-nytt')!.addEventListener('click', () => {
         nullstillere.forEach((n) => n());
+        if (antall > 0) velgUtvalg();
         slutt.hidden = true;
         lagreAlle();
         visFremdrift();
@@ -304,5 +353,9 @@ document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
     sjekkOmFerdig(true);
 
     // Velger eleven andre fag, kan quizen bli ferdig eller uferdig.
-    document.addEventListener(HENDELSE, () => sjekkOmFerdig());
+    // I den blandede repetisjonen trekkes et nytt utvalg hvis eleven ikke har svart på noe ennå.
+    document.addEventListener(HENDELSE, () => {
+        if (antall > 0 && sporsmal.every((li) => tilstand.get(li)!.forsok === 0 && !tilstand.get(li)!.visteSvaret)) velgUtvalg();
+        sjekkOmFerdig();
+    });
 });

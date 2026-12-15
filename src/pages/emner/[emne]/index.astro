@@ -23,12 +23,13 @@ const harTekst = (underId: string) => tekster.some((t) => t.id === `${emne.id}/$
 const kapitler = bokkobling.filter((k) => k.data.emner.includes(emne.id));
 const brodsmuler = [{ tekst: t.emner.tittel, href: lenke('emner/') }, { tekst: emne.data.tittel }];
 
-// Samlet quiz for hele emnet, med spørsmålene fra underemnene i samme rekkefølge (B88).
+// Blandet repetisjon for hele emnet (B88, F12): alle spørsmålene fra underemnene ligger på siden,
+// og skriptet viser et tilfeldig utvalg, spredt på underemnene. Uten JavaScript vises alle.
 const quiz = (
     await Promise.all(
         emne.data.underemner.map((u) => {
             const tekst = tekster.find((x) => x.id === `${emne.id}/${u.id}`);
-            return tekst ? forberedQuiz(tekst.data.quiz, `${tekst.id}.md`, fag) : [];
+            return tekst ? forberedQuiz(tekst.data.quiz, `${tekst.id}.md`, fag).then((q) => q.map((s) => ({ ...s, gruppe: u.id }))) : [];
         }),
     )
 ).flat();
@@ -120,5 +121,5 @@ const fakta = `${t.emner.fag}: ${liste(emne.data.fag.map(kortnavn))}${emne.data.
         )
     }
 
-    {quiz.length > 0 && <Quiz id="emnequiz" tittel={t.ovelse.quizEmneTittel} intro={t.ovelse.quizEmneIntro} sporsmal={quiz} ikkeKvalitetssikret={!alleQuizerGodkjent} />}
+    {quiz.length > 0 && <Quiz id="emnequiz" tittel={t.ovelse.quizEmneTittel} intro={t.ovelse.quizEmneIntro} sporsmal={quiz} utvalg={8} ikkeKvalitetssikret={!alleQuizerGodkjent} />}
 </Grunnside>

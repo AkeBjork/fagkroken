@@ -22,6 +22,8 @@ export interface ForberedtSporsmal {
     forklaring: string;
     /** Verdien til data-fag når spørsmålet bare gjelder noen fag (B23). */
     fag?: string;
+    /** Underemnet spørsmålet kommer fra. Brukes til å spre den blandede repetisjonen på emnesiden (F12). */
+    gruppe?: string;
 }
 
 const sprakNavn = { js: 'javascript', python: 'python' } as const;
