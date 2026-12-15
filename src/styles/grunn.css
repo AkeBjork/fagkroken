@@ -775,6 +775,7 @@ main th {
     border-bottom-color: var(--strek-tydelig);
 }
 
-main td:first-child {
+/* Kode i en celle brytes ikke midt i, men vanlig tekst kan bryte, så tabellen får plass på mobil. */
+main td code {
     white-space: nowrap;
 }

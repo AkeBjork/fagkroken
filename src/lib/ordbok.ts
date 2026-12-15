@@ -138,10 +138,11 @@ export function byttNavnIHtml(html: string, kilde: string): string {
 
 // Enkel sjekk av navn som lages i koden, men mangler i ordboka (B27).
 const deklarasjoner: Record<string, RegExp[]> = {
-    js: [/\b(?:let|const|var|function|class)\s+([A-Za-z_$][\w$]*)/g, /\bfunction\s*[\w$]*\s*\(([^)]*)\)/g],
+    // (?<![\p{L}\w$]) i stedet for \b, så slutten av et norsk ord som «målet» ikke leses som «let».
+    js: [/(?<![\p{L}\w$])(?:let|const|var|function|class)\s+([A-Za-z_$][\w$]*)/gu, /\bfunction\s*[\w$]*\s*\(([^)]*)\)/g],
     python: [
         /^\s*([A-Za-z_]\w*)\s*=(?!=)/gm,
-        /\b(?:def|class)\s+([A-Za-z_]\w*)/g,
+        /(?<![\p{L}\w])(?:def|class)\s+([A-Za-z_]\w*)/gu,
         /\bfor\s+([A-Za-z_]\w*)\s+in\b/g,
         /\bdef\s+\w+\s*\(([^)]*)\)/g,
     ],

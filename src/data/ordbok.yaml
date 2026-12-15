@@ -21,3 +21,14 @@
 - {id: firstNumber, en: [first, number], nb: [forste, tall]}
 - {id: lastNumber, en: [last, number], nb: [siste, tall]}
 - {id: calculation, en: [calculation], nb: [regnestykke]}
+- {id: counter, en: [counter], nb: [teller]}
+- {id: years, en: [years], nb: [aar]}
+- {id: diceSum, en: [dice, sum], nb: [terning, sum]}
+- {id: throws, en: [throws], nb: [kast]}
+- {id: firstDie, en: [first, die], nb: [forste, terning]}
+- {id: secondDie, en: [second, die], nb: [andre, terning]}
+- {id: secretNumber, en: [secret, number], nb: [hemmelig, tall]}
+- {id: lowest, en: [lowest], nb: [laveste]}
+- {id: highest, en: [highest], nb: [hoyeste]}
+- {id: guess, en: [guess], nb: [gjetning]}
+- {id: attempts, en: [attempts], nb: [forsok]}

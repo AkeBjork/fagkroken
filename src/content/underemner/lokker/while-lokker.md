@@ -40,33 +40,112 @@ quiz:
       forklaring: '`while` gjentar koden så lenge betingelsen er sann.'
 ---
 
-*Plassholdertekst for å teste strukturen. Den byttes ut i iterasjon 5.*
+En `while`-løkke gjentar kode så lenge en betingelse er sann. Den passer når du ikke vet på forhånd hvor mange runder som trengs, for eksempel «spør til svaret er gyldig». Betingelsen sjekkes før hver runde. Er den usann allerede første gang, kjører løkka ikke i det hele tatt.
 
-En `while`-løkke gjentar kode så lenge en betingelse er sann. Her dobles `totalAmount` helt til verdien er over 100.
+## Slik ser en while-løkke ut
 
-## JavaScript
+En `while`-løkke trenger tre ting: en variabel som lages før løkka, en betingelse, og kode inne i løkka som endrer variabelen. Her er variabelen `counter`.
+
+### JavaScript
 
 ```js
-// Dobler beløpet til det er over 100
-let totalAmount = 1;
-while (totalAmount <= 100) {
-    totalAmount *= 2;
+// Teller fra 0 til 2
+let counter = 0;
+while (counter < 3) {
+    console.log(`Runde ${counter}`);
+    counter++;
 }
-console.log(`Beløpet ble ${totalAmount}`);
 ```
 
-## Python
+### Python
 
 ```python
-# Dobler beløpet til det er over 100
-totalAmount = 1
-while totalAmount <= 100:
-    totalAmount *= 2
-print(f"Beløpet ble {totalAmount}")
+# Teller fra 0 til 2
+counter = 0
+while counter < 3:
+    print(f"Runde {counter}")
+    counter += 1
 ```
 
-## Utskrift
+### Utskrift
 
 ```text
-Beløpet ble 128
+Runde 0
+Runde 1
+Runde 2
 ```
+
+## Når du ikke vet hvor mange runder
+
+Et beløp på 1000 kr vokser med 10 % hvert år. Hvor mange år tar det før beløpet er minst 2000 kr? Det vet vi ikke på forhånd, så løkka går så lenge beløpet er under målet, og teller årene underveis.
+
+### JavaScript
+
+```js
+// Teller årene til beløpet har nådd målet
+let balance = 1000;
+let goal = 2000;
+let years = 0;
+while (balance < goal) {
+    balance *= 1.1;
+    years++;
+}
+console.log(`Etter ${years} år er beløpet over ${goal} kr.`);
+```
+
+### Python
+
+```python
+# Teller årene til beløpet har nådd målet
+balance = 1000
+goal = 2000
+years = 0
+while balance < goal:
+    balance *= 1.1
+    years += 1
+print(f"Etter {years} år er beløpet over {goal} kr.")
+```
+
+### Utskrift
+
+```text
+Etter 8 år er beløpet over 2000 kr.
+```
+
+## Vanlig feil: løkka stopper aldri
+
+Blir betingelsen aldri usann, går løkka for alltid. Det kalles en uendelig løkke. Den vanligste grunnen er at variabelen i betingelsen ikke endres inne i løkka.
+
+### JavaScript
+
+```js
+// Feil: counter endres aldri, så løkka stopper aldri
+let counter = 0;
+while (counter < 3) {
+    console.log(`Runde ${counter}`);
+}
+```
+
+Nettleseren henger når løkka ikke stopper. Lukk fanen, og svar ja hvis Chrome spør om siden skal avsluttes. Rett koden før du åpner siden igjen.
+
+### Python
+
+```python
+# Feil: counter endres aldri, så løkka stopper aldri
+counter = 0
+while counter < 3:
+    print(f"Runde {counter}")
+```
+
+Programmet skriver ut «Runde 0» igjen og igjen. Klikk i terminalen i VS Code og trykk `Ctrl + C` for å stoppe det. Henger alt, åpner `Ctrl + Shift + Esc` Oppgavebehandling i Windows, der du kan avslutte programmet. På Mac åpner `Cmd + Option + Esc` «Tving avslutning». Lær dette i god tid før eksamen, så du ikke mister tid.
+
+## for eller while?
+
+Alt en `for`-løkke gjør, kan også gjøres med en `while`-løkke. Er antallet runder kjent, er `for` enklere å lese.
+
+| Oppgave | Løkke |
+|---|---|
+| Skriv ut tallene fra 1 til 10 | `for`: antallet er kjent |
+| Gå gjennom hver bokstav i en tekst | `for`: én runde per bokstav |
+| Spør til svaret er gyldig | `while`: vi vet ikke hvor mange forsøk som trengs |
+| Trill terningen til du får 6 | `while`: vi vet ikke hvor mange kast som trengs |

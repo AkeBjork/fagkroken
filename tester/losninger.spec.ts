@@ -53,9 +53,10 @@ function kjor(sprak: 'js' | 'python', kode: string): string {
     try {
         const kodefil = join(mappe, `kode.${sprak === 'js' ? 'js' : 'py'}`);
         writeFileSync(kodefil, kode);
-        return execFileSync(sprak === 'js' ? 'node' : python, sprak === 'js' ? [kodefil] : ['-I', kodefil], {
+        return execFileSync(sprak === 'js' ? 'node' : python, sprak === 'js' ? [kodefil] : ['-I', '-X', 'utf8', kodefil], {
             encoding: 'utf-8',
             timeout: 10_000,
+            // -I gjør at Python ignorerer PYTHONIOENCODING, så -X utf8 sørger for æøå i utskriften.
             // Uten farger: Playwright setter FORCE_COLOR, og da farger Node tallene i utskriften.
             env: { ...process.env, PYTHONIOENCODING: 'utf-8', FORCE_COLOR: '0', NO_COLOR: '1' },
         });

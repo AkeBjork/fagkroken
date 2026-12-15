@@ -152,18 +152,18 @@ test('hint og løsningsforslag er skjult til eleven åpner dem (B99)', async ({ 
 
 test('løsningsforslaget kan åpnes med tastaturet', async ({ page }) => {
     await page.goto(whileSide);
-    const knapp = page.locator('#oppgave-nedtelling summary', { hasText: 'Vis løsningsforslag' });
+    const knapp = page.locator('#oppgave-doble-til-over-100 summary', { hasText: 'Vis løsningsforslag' });
     await knapp.focus();
     await page.keyboard.press('Enter');
-    await expect(page.locator('#oppgave-nedtelling .oppgave-losning')).toBeVisible();
+    await expect(page.locator('#oppgave-doble-til-over-100 .oppgave-losning')).toBeVisible();
 });
 
 test('emnesiden lister oppgavene med lenke og nivå', async ({ page }) => {
     await page.goto(emneSide);
     const liste = page.locator('.oppgaveliste li');
     await expect(liste).toHaveCount(6);
-    await page.getByRole('link', { name: 'Spareplan' }).click();
-    await expect(page).toHaveURL(/while-lokker\/#oppgave-spareplan$/);
+    await page.getByRole('link', { name: 'Trill to terninger' }).click();
+    await expect(page).toHaveURL(/while-lokker\/#oppgave-trill-terningene$/);
 });
 
 test('et begrep i teksten kan trykkes på og viser forklaring og eksempel (B101)', async ({ page }) => {
