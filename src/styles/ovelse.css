@@ -7,7 +7,7 @@
     margin: var(--rom-6) 0;
     padding-top: var(--rom-5);
     border-top: var(--strek-bredde) solid var(--rute);
-    max-width: 48rem;
+    /* Samme bredde som oppgavene (F6). Svarfelt og alternativer har egen maksbredde. */
 }
 
 .quiz fieldset {
@@ -97,6 +97,28 @@
 .quiz .quiz-alternativ.er-feil::after {
     content: 'Ditt svar: feil';
     color: var(--feil);
+}
+
+/* På mobil står merket på egen linje under svaret, så svarteksten ikke presses sammen (F17). */
+@media (max-width: 40rem) {
+    .quiz .quiz-alternativ.er-riktig,
+    .quiz .quiz-alternativ.er-feil {
+        flex-wrap: wrap;
+        row-gap: var(--rom-1);
+    }
+
+    .quiz .quiz-alternativ.er-riktig > span,
+    .quiz .quiz-alternativ.er-feil > span {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .quiz .quiz-alternativ.er-riktig::after,
+    .quiz .quiz-alternativ.er-feil::after {
+        flex-basis: 100%;
+        margin-left: 0;
+        padding-left: calc(1.125rem + var(--rom-3));
+    }
 }
 
 .quiz-handling {
@@ -332,6 +354,15 @@
     counter-increment: sporsmal;
 }
 
+.quiz-sprak {
+    display: block;
+    margin-bottom: var(--rom-1);
+    font-size: var(--str-liten);
+    font-weight: var(--tykkelse-halvfet);
+    color: var(--blekk-dempet);
+    text-transform: none;
+}
+
 .quiz-nr::before {
     content: counter(sporsmal) '. ';
 }
@@ -466,9 +497,6 @@
     line-height: var(--linjehoyde-kode);
 }
 
-.quiz-skriv textarea.som-utskrift {
-    background: var(--flate);
-}
 
 .quiz-skriv > input:focus-visible,
 .quiz-skriv > textarea:focus-visible {
@@ -531,7 +559,7 @@
 .quiz-slutt {
     margin-top: var(--rom-6);
     padding: var(--rom-5);
-    max-width: 48rem;
+    max-width: var(--lesebredde);
     background: var(--ark);
     border: var(--strek-bredde) solid var(--strek);
     border-radius: var(--hjorne-stor);
@@ -552,6 +580,11 @@
     font-size: var(--str-h3);
     font-weight: var(--tykkelse-fet);
     color: var(--penn);
+}
+
+/* Avslutning på Test deg selv (F19). Forrige og neste står rett under quizen. */
+.quiz-avslutning {
+    margin: var(--rom-2) 0 var(--rom-4);
 }
 
 .quiz-handling .knapp[hidden] {

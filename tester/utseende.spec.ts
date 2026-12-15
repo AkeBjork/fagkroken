@@ -99,7 +99,8 @@ test('forrige og neste går mellom underemnene fra første og siste steg (B133)'
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('while-løkker');
 });
 
-test('margen viser bare stien dit du er: emnene, emnet, underemnet og stegene (B139)', async ({ page }) => {
+test('margen viser bare stien dit du er: emnene, emnet, underemnet og stegene (B139)', async ({ page }, info) => {
+    test.skip(info.project.name === 'mobil', 'Stien i margen vises bare på PC (F7).');
     await page.goto(underemne);
     const marg = page.getByRole('navigation', { name: 'Du er her' });
     await expect(marg.getByRole('link')).toHaveText(['Emner', 'Løkker', 'while-løkker', 'Forklaring', 'Øvingsoppgaver', 'Test deg selv']);

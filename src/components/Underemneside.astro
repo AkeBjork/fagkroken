@@ -98,6 +98,7 @@ const neste =
 <Grunnside
     tittel={tittel}
     overskrift={under.tittel}
+    undertittel={alleSteg.length > 1 ? t.steg.stegAv(her + 1, alleSteg.length, detteSteget.navn) : undefined}
     brodsmuler={brodsmuler}
     ikkeKvalitetssikret={steg === 'forklaring' && !tekstGodkjent}
 >
@@ -153,7 +154,7 @@ const neste =
         )
     }
 
-    {steg === 'test' && <Quiz id="quiz" tittel={t.steg.test} sporsmal={quiz} ikkeKvalitetssikret={!quizGodkjent} />}
+    {steg === 'test' && <Quiz id="quiz" tittel={t.steg.test} sporsmal={quiz} ikkeKvalitetssikret={!quizGodkjent} avslutning={t.steg.ferdig(under.tittel)} />}
 
     {
         (forrige || neste) && (

@@ -465,6 +465,13 @@ main li {
     margin-bottom: var(--rom-1);
 }
 
+/* Stien i margen vises bare på PC. På mobil viser stegraden og brødsmulene det samme (F7). */
+@media (max-width: 63.99rem) {
+    .i-margen.med-sti {
+        display: none;
+    }
+}
+
 /* Margen: underemnene i emnet. På mobil står den under teksten. */
 .i-margen {
     margin-top: var(--rom-7);

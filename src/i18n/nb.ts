@@ -77,6 +77,8 @@ export const nb = {
         blaINavigasjon: 'Forrige og neste',
         antallOppgaver: (n: number) => (n === 1 ? '1 oppgave' : `${n} oppgaver`),
         antallSporsmal: (n: number) => (n === 1 ? '1 spørsmål' : `${n} spørsmål`),
+        stegAv: (nr: number, av: number, navn: string) => `Steg ${nr} av ${av}: ${navn}`,
+        ferdig: (underemne: string) => `Du har gått gjennom alle stegene i ${underemne}.`,
     },
 
     kodestil: {

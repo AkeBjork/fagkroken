@@ -22,11 +22,14 @@ export interface ForberedtSporsmal {
     forklaring: string;
     /** Verdien til data-fag når spørsmålet bare gjelder noen fag (B23). */
     fag?: string;
+    /** Språket spørsmålet gjelder, når det bare gjelder ett («JavaScript» eller «Python»). Vises ved spørsmålet (F1). */
+    sprak?: string;
     /** Underemnet spørsmålet kommer fra. Brukes til å spre den blandede repetisjonen på emnesiden (F12). */
     gruppe?: string;
 }
 
 const sprakNavn = { js: 'javascript', python: 'python' } as const;
+const visningsnavn: Record<string, string> = { javascript: 'JavaScript', python: 'Python' };
 
 const escape = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -55,6 +58,11 @@ export async function forberedQuiz(sporsmal: QuizSporsmal[], kilde: string, fag:
                 forklaring: tekstHtml(s.forklaring, kilde),
                 fag: fagForSporsmal.length < alleFag.length ? fagAttributt(fagForSporsmal) : undefined,
             };
+            // Språket vises når spørsmålet gjelder ett språk, så eleven slipper å gjette ut fra koden (F1).
+            const sprakene = s.kode
+                ? [sprakNavn[s.kode.sprak]]
+                : [...new Set(fag.filter((f) => fagForSporsmal.includes(f.id)).flatMap((f) => f.data.programmeringssprak as string[]))];
+            if (fagForSporsmal.length < alleFag.length && sprakene.length === 1) ut.sprak = visningsnavn[sprakene[0]] ?? sprakene[0];
             if (s.type === 'flervalg') {
                 ut.valg = s.valg.map((v) => tekstHtml(v, kilde));
                 ut.riktig = s.riktig - 1;

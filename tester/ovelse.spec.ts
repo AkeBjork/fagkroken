@@ -303,13 +303,16 @@ test('teksten på underemnet følger fagvelgeren, og utskriften vises for begge 
     await expect(page.getByRole('heading', { name: 'Utskrift', exact: true }).first()).toBeVisible();
 });
 
-test('stegraden og margen viser stegene, og forrige og neste går mellom dem (B133)', async ({ page }) => {
+test('stegraden og margen viser stegene, og forrige og neste går mellom dem (B133)', async ({ page }, info) => {
     await page.goto(whileSide);
+    await expect(page.locator('.undertittel')).toHaveText('Steg 1 av 3: Forklaring');
     const stegrad = page.getByRole('navigation', { name: 'Steg i underemnet' });
     await expect(stegrad.getByRole('link')).toHaveText([/Forklaring/, /Øvingsoppgaver/, /Test deg selv/]);
     await expect(stegrad.locator('[aria-current="page"]')).toContainText('Forklaring');
+    // Stien i margen vises bare på PC. På mobil gjentar den stegraden (F7).
     const margen = page.getByRole('list', { name: 'Steg i underemnet' });
-    await expect(margen.getByRole('link')).toHaveText(['Forklaring', 'Øvingsoppgaver', 'Test deg selv']);
+    if (info.project.name === 'mobil') await expect(margen).toBeHidden();
+    else await expect(margen.getByRole('link')).toHaveText(['Forklaring', 'Øvingsoppgaver', 'Test deg selv']);
 
     const bla = () => page.getByRole('navigation', { name: 'Forrige og neste' });
     await bla().getByRole('link', { name: /Neste steg/ }).click();
@@ -396,4 +399,21 @@ test('quizen viser fremdrift og husker svarene ved ny innlasting i samme fane (F
     await page.reload();
     await expect(fremdrift).toHaveText('0 av 4 spørsmål ferdig');
     await expect(sporsmal.nth(1).getByLabel('Ditt svar')).toHaveValue('');
+});
+
+test('quizen merker språket på spørsmål som gjelder ett fag, og avslutter testen (F1, F19)', async ({ page }) => {
+    await page.goto(whileTest);
+    const sporsmal = page.locator('.quiz-liste > li');
+    await expect(sporsmal.nth(0).locator('.quiz-sprak')).toHaveText('Python');
+    await expect(sporsmal.nth(1).locator('.quiz-sprak')).toHaveText('JavaScript');
+    const skjema = page.locator('form.quiz');
+    for (let i = 0; i < 4; i++) {
+        const vis = skjema.nth(i).getByRole('button', { name: 'Sjekk svaret' });
+        const radio = skjema.nth(i).getByRole('radio').first();
+        if (await radio.count()) await radio.check();
+        else await skjema.nth(i).getByLabel('Ditt svar').fill('x');
+        await vis.click();
+        await skjema.nth(i).getByRole('button', { name: 'Vis svaret' }).click();
+    }
+    await expect(page.locator('.quiz-avslutning')).toHaveText('Du har gått gjennom alle stegene i while-løkker.');
 });

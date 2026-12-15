@@ -14,11 +14,13 @@ interface Props {
     sporsmal: ForberedtSporsmal[];
     /** Quizen er ikke godkjent av læreren (B105). Vises med eget merke (B15). */
     ikkeKvalitetssikret?: boolean;
+    /** Kort avslutning når alle spørsmålene er besvart (F19). */
+    avslutning?: string;
     /** Blandet repetisjon (F12): vis bare så mange tilfeldige spørsmål, med knappen «Nye spørsmål». */
     utvalg?: number;
 }
 
-const { id, tittel, intro, sporsmal, ikkeKvalitetssikret = false, utvalg } = Astro.props;
+const { id, tittel, intro, sporsmal, ikkeKvalitetssikret = false, utvalg, avslutning } = Astro.props;
 const harSkriv = sporsmal.some((s) => s.type !== 'flervalg');
 const o = t.ovelse;
 ---
@@ -87,6 +89,7 @@ const o = t.ovelse;
                         >
                             <fieldset>
                                 <legend>
+                                    {s.sprak && <span class="quiz-sprak">{s.sprak}</span>}
                                     <span class="quiz-nr" />
                                     <Fragment set:html={s.tekst} />
                                 </legend>
@@ -145,6 +148,7 @@ const o = t.ovelse;
 
     <div class="quiz-slutt" hidden>
         <p class="quiz-resultat" role="status" aria-live="polite"></p>
+        {avslutning && <p class="quiz-avslutning">{avslutning}</p>}
         {!utvalg && <button type="button" class="knapp quiz-pa-nytt">{o.taQuizenPaNytt}</button>}
     </div>
     {
