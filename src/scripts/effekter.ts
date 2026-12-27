@@ -12,6 +12,8 @@ let lydkontekst: AudioContext | undefined;
 function spillTone(frekvenser: number[], type: OscillatorType, varighet: number) {
     if (!hentLyd()) return;
     lydkontekst ??= new AudioContext();
+    // Nettleseren kan sette lyden på pause (for eksempel når fanen har ligget i bakgrunnen).
+    if (lydkontekst.state === 'suspended') void lydkontekst.resume();
     const start = lydkontekst.currentTime;
     frekvenser.forEach((frekvens, i) => {
         const osc = lydkontekst!.createOscillator();
