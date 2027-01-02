@@ -38,6 +38,8 @@
     - { id: while-lokker, tittel: while-løkker }
     - { id: nostede-lokker, tittel: Nøstede løkker }
     - { id: sum-og-snitt, tittel: Sum og gjennomsnitt }
+    - { id: lister-og-tekst, tittel: Gå gjennom lister og tekst }
+    - { id: break-og-continue, tittel: break og continue }
     - { id: try-except, tittel: Validering med try og except, fag: [it2] }
 
 - id: tilfeldige-tall

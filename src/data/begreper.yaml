@@ -168,3 +168,28 @@
           print("Stort tall")
           print("Begge linjene er i kodeblokken")
   utskrift: "Stort tall\nBegge linjene er i kodeblokken"
+
+- id: indeks
+  begrep: indeks
+  engelsk: index
+  definisjon: Nummeret på plassen et element har i en liste eller en tekst. Den første plassen har indeks 0.
+  kilde: {type: dokumentasjon, tekst: Python-dokumentasjonen, lenke: 'https://docs.python.org/3/tutorial/introduction.html'}
+  fag: [it1, it2]
+  emne: lister
+  lesMer: lokker/lister-og-tekst
+  eksempel:
+    js: |
+      let names = ["Ada", "Bo"];
+      console.log(names[1]);
+    python: |
+      names = ["Ada", "Bo"]
+      print(names[1])
+  utskrift: Bo
+
+- id: validering
+  begrep: validering
+  engelsk: validation
+  definisjon: Å sjekke at det brukeren skriver, kan brukes, før programmet går videre med det.
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: lokker

@@ -1,0 +1,93 @@
+# Installeringshjelpen (B151-B154). Kontrolleres hvert år i august (B152), se planen 12_installeringshjelp.md.
+# Versjoner og lenker står bare her. system: windows, mac eller begge. `kode` vises som kode.
+# Problemene er slike som har skjedd hos oss. Læreren godkjenner hvert verktøy i npm run godkjenn.
+kontrollert: '2026-12-30'
+verktoy:
+    - id: vscode
+      navn: VS Code
+      fag: [it1, it2]
+      intro: Programmet du skriver kode i.
+      lenke: { tekst: code.visualstudio.com, url: 'https://code.visualstudio.com/' }
+      steg:
+          - { system: begge, tekst: 'Last ned VS Code fra nettsiden, og installer det.' }
+          - { system: begge, tekst: 'Åpne Extensions i VS Code. Installer «Live Server» i IT1 og «Python» i IT2.' }
+          - { system: begge, tekst: 'Åpne alltid prosjektmappen med File og Open Folder, ikke bare én fil.' }
+      sjekk:
+          - { system: begge, tekst: 'Lag en mappe med en fil i, og åpne mappen i VS Code. Du skal se fila i lista til venstre.' }
+      problemer:
+          - { system: begge, feil: 'Endringen vises ikke', losning: 'En hvit prikk på fanen betyr at fila ikke er lagret. Lagre den, eller slå på «Auto Save» i menyen File.' }
+          - { system: begge, feil: 'Filer finnes ikke, eller Live Server viser feil side', losning: 'Feil mappe er åpen. Velg File, Open Folder og prosjektmappen.' }
+          - { system: begge, feil: 'Mapper vises sammenslått, som Kapittel1\1A', losning: 'Slå av «Compact Folders» i innstillingene.' }
+          - { system: begge, feil: 'Det står et tall på Extensions-symbolet', losning: 'En oppdatering venter. Oppdater og start VS Code på nytt. Gjør det i god tid før en prøve eller eksamen uten nett.' }
+    - id: python
+      navn: Python
+      fag: [it2]
+      versjon: 3.13.17
+      intro: Språket vi bruker i IT2. Bruk 3.13.17, ikke den nyeste. Pygame har ikke en ferdig pakke for nyere versjoner ennå.
+      lenke: { tekst: Python 3.13.17 på python.org, url: 'https://www.python.org/downloads/release/python-31317/' }
+      steg:
+          - { system: windows, tekst: 'Last ned «Windows installer (64-bit)».' }
+          - { system: windows, tekst: 'Huk av for «Add python.exe to PATH» før du velger «Install Now».' }
+          - { system: mac, tekst: 'Last ned «macOS 64-bit universal2 installer», åpne fila og følg stegene.' }
+          - { system: begge, tekst: 'Lukk VS Code helt, og åpne det på nytt.' }
+      sjekk:
+          - { system: windows, tekst: 'Skriv `python --version` eller `py --version` i terminalen. Svaret skal begynne med Python 3.13.' }
+          - { system: mac, tekst: 'Skriv `python3 --version` i terminalen. Svaret skal begynne med Python 3.13.' }
+      problemer:
+          - { system: windows, feil: '`python` åpner Microsoft Store', losning: 'Søk etter «Aliaser for appkjøring» i Windows-innstillingene, og slå av dem som gjelder python.' }
+          - { system: begge, feil: 'Programmet starter ikke rett etter installeringen', losning: 'Lukk VS Code helt, og åpne det på nytt.' }
+          - { system: begge, feil: '«Import could not be resolved» i VS Code', losning: 'VS Code bruker feil Python. Klikk på versjonen nederst til høyre, og velg 3.13.' }
+          - { system: mac, feil: 'Finner ikke Python i Programmer når en gammel versjon skal fjernes', losning: 'Den er installert på en annen måte enn fra python.org. Spør læreren.' }
+    - id: pygame-matplotlib
+      navn: pygame og matplotlib
+      fag: [it2]
+      versjon: pygame 2.6.1 og matplotlib 3.11.2
+      intro: Biblioteker til spill og grafer. Python må være installert først.
+      lenke: { tekst: pygame på pypi.org, url: 'https://pypi.org/project/pygame/' }
+      steg:
+          - { system: windows, tekst: 'Skriv `python -m pip install pygame matplotlib` i terminalen.' }
+          - { system: mac, tekst: 'Skriv `python3 -m pip install pygame matplotlib` i terminalen. Bruk aldri `sudo` med pip.' }
+      sjekk:
+          - { system: windows, tekst: 'Skriv `python -m pygame.examples.aliens`. Da starter et lite spill.' }
+          - { system: mac, tekst: 'Skriv `python3 -m pygame.examples.aliens`. Da starter et lite spill.' }
+      problemer:
+          - { system: begge, feil: 'Installeringen av pygame stopper med en lang feilmelding', losning: 'Du har trolig Python 3.14 eller nyere. Avinstaller den, og installer 3.13.17.' }
+          - { system: windows, feil: '«pip is not recognized»', losning: 'Skriv `py -m pip install pygame matplotlib` i stedet.' }
+          - { system: begge, feil: '«Requirement already satisfied», men import virker ikke', losning: 'Du har flere Python-versjoner. Velg den samme i VS Code som du installerte med: klikk på versjonen nederst til høyre.' }
+          - { system: mac, feil: '«externally-managed-environment»', losning: 'Python kommer ikke fra python.org. Installer den derfra. Bruk aldri `sudo` med pip.' }
+          - { system: begge, feil: '«Ignoring invalid distribution»', losning: 'Meldingen er ufarlig, og programmene virker.' }
+          - { system: begge, feil: 'Programmet krasjer rart når du importerer', losning: 'Sjekk at ingen av filene dine heter det samme som et bibliotek, for eksempel `pygame.py`, `random.py` eller `csv.py`. Gi fila et annet navn.' }
+    - id: node
+      navn: Node.js
+      fag: [it1]
+      versjon: LTS (26 per desember 2026)
+      intro: Trengs for å installere Firebase CLI. Du skal ikke skrive kode i Node.js.
+      lenke: { tekst: nodejs.org, url: 'https://nodejs.org/' }
+      steg:
+          - { system: begge, tekst: 'Last ned versjonen som er merket LTS, ikke «Current».' }
+          - { system: begge, tekst: 'Åpne fila, og gå videre med valgene som står der.' }
+          - { system: begge, tekst: 'Lukk VS Code helt, og åpne det på nytt.' }
+      sjekk:
+          - { system: begge, tekst: 'Skriv `node -v` og så `npm -v` i terminalen. Begge skal svare med et versjonsnummer.' }
+      problemer:
+          - { system: windows, feil: '«running scripts is disabled on this system»', losning: 'PowerShell stopper skriptet. Det enkleste er å bruke Ledetekst: klikk på pilen ved plusstegnet i terminalen, og velg «Command Prompt». Da endrer du ingen sikkerhetsinnstillinger.' }
+    - id: firebase
+      navn: Firebase CLI
+      fag: [it1]
+      versjon: firebase-tools 16
+      intro: Legger nettsiden din ut på nett. Node.js må være installert først.
+      lenke: { tekst: Firebase-konsollen, url: 'https://console.firebase.google.com/' }
+      steg:
+          - { system: windows, tekst: 'Én gang per maskin: skriv `npm install -g firebase-tools` i terminalen.' }
+          - { system: mac, tekst: 'Én gang per maskin: skriv `npm install -g firebase-tools` i terminalen. Får du feilen EACCES, se under.' }
+          - { system: begge, tekst: 'Én gang per maskin: skriv `firebase login`, og logg inn i nettleseren.' }
+          - { system: begge, tekst: 'Én gang per prosjekt: åpne prosjektmappen i VS Code, og skriv `firebase init hosting`. Velg prosjektet du har laget i Firebase, og bruk mappen `public`. Svar nei til å overskrive `index.html`.' }
+          - { system: begge, tekst: 'Etter hver endring: lagre alle filene, og skriv `firebase deploy`.' }
+      sjekk:
+          - { system: begge, tekst: 'Åpne adressen som står etter «Hosting URL» i terminalen. Siden din skal vises.' }
+      problemer:
+          - { system: mac, feil: '«EACCES» når du installerer', losning: 'Du mangler tilgang til mappen. Skriv `sudo npm install -g firebase-tools` og passordet til maskinen. Passordet vises ikke mens du skriver. Dette gjelder bare npm. Bruk aldri `sudo` med pip.' }
+          - { system: begge, feil: 'Feil med innlogging når du kjører init', losning: 'Skriv `firebase login --reauth`.' }
+          - { system: begge, feil: '«Cannot use import statement outside a module»', losning: 'Skriv `type="module"` i script-taggen i HTML-fila.' }
+          - { system: windows, feil: 'Siden på nett er gammel', losning: 'Sjekk at filene er lagret, og at du står i prosjektmappen når du skriver `firebase deploy`. Last så inn siden på nytt med Ctrl + Shift + R.' }
+          - { system: mac, feil: 'Siden på nett er gammel', losning: 'Sjekk at filene er lagret, og at du står i prosjektmappen når du skriver `firebase deploy`. Last så inn siden på nytt med Cmd + Shift + R.' }

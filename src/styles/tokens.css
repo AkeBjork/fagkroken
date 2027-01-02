@@ -11,28 +11,28 @@
     color-scheme: light dark;
 
     /* Farger. Kontrast mot --ark er sjekket for WCAG AA (tekst minst 4,5:1). */
-    --ark: light-dark(#ffffff, #161a22); /* arket, bakgrunnen for all tekst */
-    --ark-rute: light-dark(#f5f7fb, #1a1f29); /* bunnen i feltene med ruter */
-    --rute: light-dark(#e1e7f0, #262d3a); /* rutelinjene */
-    --flate: light-dark(#f1f4f8, #1e2430); /* rolige flater: utskrift, valgt rad */
-    --blekk: light-dark(#1e2430, #e6e9ef); /* brødtekst */
-    --blekk-dempet: light-dark(#535c6a, #a7b0be); /* hjelpetekst, brødsmulesti */
-    --penn: light-dark(#23408e, #a3b8f2); /* aksent: overskrifter, lenker, «her er du» */
-    --penn-sterk: light-dark(#18306f, #c4d2f7); /* lenker ved pekerhover */
-    --penn-svak: light-dark(#e7ecf8, #232c42); /* bakgrunn for valgt element */
+    --ark: light-dark(#ffffff, #2a3241); /* arket, bakgrunnen for all tekst */
+    --ark-rute: light-dark(#f5f7fb, #323b4c); /* bunnen i feltene med ruter */
+    --rute: light-dark(#e1e7f0, #424d61); /* rutelinjene */
+    --flate: light-dark(#f1f4f8, #3a4558); /* rolige flater: utskrift, valgt rad */
+    --blekk: light-dark(#1e2430, #f3f5f9); /* brødtekst */
+    --blekk-dempet: light-dark(#535c6a, #c6cdd8); /* hjelpetekst, brødsmulesti */
+    --penn: light-dark(#23408e, #bfcffa); /* aksent: overskrifter, lenker, «her er du» */
+    --penn-sterk: light-dark(#18306f, #dbe4fc); /* lenker ved pekerhover */
+    --penn-svak: light-dark(#e7ecf8, #415175); /* bakgrunn for valgt element */
     --marg: light-dark(#c4544d, #b4605a); /* den røde marglinja (bare pynt, bærer ingen informasjon) */
-    --strek: light-dark(#cdd4de, #353d4c); /* tynne skillelinjer og rammer */
-    --strek-tydelig: light-dark(#6b7484, #8a93a3); /* rammer på knapper og felt (minst 3:1) */
+    --strek: light-dark(#cdd4de, #8490a5); /* tynne skillelinjer og rammer */
+    --strek-tydelig: light-dark(#6b7484, #a9b3c3); /* rammer på knapper og felt (minst 3:1) */
     --kode-bunn: light-dark(#ffffff, #1f1f1f); /* som editoren i VS Code */
     --kode-tekst: light-dark(#1f1f1f, #d4d4d4);
     --linjenummer: light-dark(#6e7681, #8b949e);
     --skygge-farge: light-dark(rgb(30 36 48 / 0.12), rgb(0 0 0 / 0.45));
 
     /* Riktig og feil (quiz og øving). Dempet. Brukes alltid sammen med ikon og tekst, aldri alene. */
-    --riktig: light-dark(#1f6b3a, #86d3a0);
-    --riktig-svak: light-dark(#e5f2e9, #1b2d23);
-    --feil: light-dark(#a3352f, #f1a59f);
-    --feil-svak: light-dark(#f8e8e7, #36211f);
+    --riktig: light-dark(#1f6b3a, #a3e3b8);
+    --riktig-svak: light-dark(#e5f2e9, #2c5140);
+    --feil: light-dark(#a3352f, #f9c2bd);
+    --feil-svak: light-dark(#f8e8e7, #613a37);
 
     /* Skrift (B73). Atkinson Hyperlegible er standard (læreren valgte den). Lexend kan velges i menyen. */
     --skrift-tekst: 'Atkinson Hyperlegible Next', system-ui, sans-serif;

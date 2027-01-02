@@ -66,6 +66,8 @@ const oppgaver = defineCollection({
         niva: z.enum(['grunnleggende', 'middels', 'utfordring']),
         // Rekkefølgen på underemnet. Lavest først.
         rekkefolge: z.number(),
+        // Svarene testen skriver inn når løsningen bruker input() eller prompt(). Vises ikke på siden.
+        inndata: z.array(z.string()).optional(),
         // Fagene oppgaven gjelder. Uten fag gjelder den alle fagene i emnet.
         fag: z.array(z.string()).min(1).optional(),
     }),

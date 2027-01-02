@@ -12,6 +12,7 @@ export const nb = {
         emner: 'Emner',
         begreper: 'Begreper',
         kiHjelp: 'KI-hjelp',
+        installering: 'Installering',
         innstillinger: 'Innstillinger',
         visFag: 'Vis fag',
         minstEttFag: 'Minst ett fag må være valgt.',
@@ -237,9 +238,26 @@ export const nb = {
         trykkForForklaring: 'Trykk for å se forklaring og eksempel.',
     },
 
+    // Installeringshjelpen (B151).
+    installering: {
+        tittel: 'Installering',
+        undertittel: (dato: string) => `Programmene du trenger i IT1 og IT2, steg for steg. Sist kontrollert ${dato}.`,
+        maskin: 'Hvilken maskin har du?',
+        begge: 'Vis begge',
+        feilTittel: 'Gikk noe galt?',
+        sok: 'Søk i feilmeldingene',
+        treff: (n: number) => (n === 0 ? 'Ingen treff. Prøv et annet ord fra feilmeldingen, eller spør læreren.' : n === 1 ? '1 treff' : `${n} treff`),
+        feilMed: (navn: string) => `Feil med ${navn}`,
+        bare: { windows: 'Windows', mac: 'Mac' },
+        versjon: 'Versjon',
+        lastNed: 'Last ned fra',
+        slik: { windows: 'Slik gjør du det på Windows', mac: 'Slik gjør du det på Mac' },
+        sjekk: 'Sjekk at det virker',
+    },
+
     kvalitet: {
-        ikkeKvalitetssikret: 'Ikke kvalitetssikret.',
-        forklaring: 'Denne teksten er laget med KI og er ikke gjennomgått av læreren ennå.',
+        ikkeKvalitetssikret: 'Laget med KI, ikke gått gjennom av læreren ennå.',
+        forklaring: 'Det kan være feil her. Er du usikker, sjekk i læreboka eller spør læreren.',
     },
 };
 

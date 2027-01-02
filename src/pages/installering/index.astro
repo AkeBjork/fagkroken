@@ -1,0 +1,86 @@
+---
+// Installeringshjelpen (B151-B154): egen side i menyen, delt i Windows og Mac, med søk i feilmeldingene.
+// Uten JavaScript vises begge systemene, og søket er skjult.
+import Grunnside from '../../layouts/Grunnside.astro';
+import { fagAttributt, hentInnhold, lenke } from '../../lib/innhold';
+import { lesInstallering, medKode } from '../../lib/installering';
+import { t } from '../../i18n';
+import '../../styles/installering.css';
+
+const { fag, godkjente } = await hentInnhold();
+const { kontrollert, verktoy } = lesInstallering();
+const i = t.installering;
+const dato = new Date(`${kontrollert}T12:00:00Z`).toLocaleDateString('nb-NO', { day: 'numeric', month: 'long', year: 'numeric' });
+const fagmerke = (ider: string[]) => (ider.length < fag.length ? fagAttributt(ider) : undefined);
+const ikkeGodkjent = verktoy.some((v) => !godkjente.has(`installering/${v.id}`));
+---
+
+<Grunnside
+    tittel={i.tittel}
+    brodsmuler={[{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: i.tittel }]}
+    undertittel={i.undertittel(dato)}
+    ikkeKvalitetssikret={ikkeGodkjent}
+>
+    <div class="installering" data-installering>
+        <fieldset class="maskinvalg bare-js">
+            <legend>{i.maskin}</legend>
+            <label><input type="radio" name="maskin" value="windows" /> Windows</label>
+            <label><input type="radio" name="maskin" value="mac" /> Mac</label>
+            <label><input type="radio" name="maskin" value="begge" checked /> {i.begge}</label>
+        </fieldset>
+
+        <section aria-labelledby="feil-tittel">
+            <h2 id="feil-tittel">{i.feilTittel}</h2>
+            <div class="begrep-sok bare-js">
+                <label for="feil-sok">{i.sok}</label>
+                <input id="feil-sok" type="search" autocomplete="off" spellcheck="false" />
+                <p class="hjelpetekst" role="status" data-treff></p>
+            </div>
+            {
+                verktoy.map((v) => (
+                    <details class="feilgruppe" data-fag={fagmerke(v.fag)}>
+                        <summary>{i.feilMed(v.navn)}</summary>
+                        <dl>
+                            {v.problemer.map((p) => (
+                                <div data-system={p.system} data-feil>
+                                    <dt>
+                                        <Fragment set:html={medKode(p.feil)} />
+                                        {p.system !== 'begge' && <span class="fagmerke">{i.bare[p.system]}</span>}
+                                    </dt>
+                                    <dd set:html={medKode(p.losning)} />
+                                </div>
+                            ))}
+                        </dl>
+                    </details>
+                ))
+            }
+        </section>
+
+        {
+            verktoy.map((v) => (
+                <section class="verktoy" id={v.id} data-fag={fagmerke(v.fag)} aria-labelledby={`${v.id}-tittel`}>
+                    <h2 id={`${v.id}-tittel`}>{v.navn}</h2>
+                    <p>{v.intro}</p>
+                    <p class="fakta">
+                        {v.versjon && <>{i.versjon}: {v.versjon}. </>}
+                        {i.lastNed}: <a href={v.lenke.url}>{v.lenke.tekst}</a>
+                    </p>
+                    {(['windows', 'mac'] as const).map((s) => (
+                        <div data-system={s}>
+                            <h3>{i.slik[s]}</h3>
+                            <ol>
+                                {v.steg.filter((x) => x.system === s || x.system === 'begge').map((x) => <li set:html={medKode(x.tekst)} />)}
+                            </ol>
+                            <h4>{i.sjekk}</h4>
+                            {v.sjekk.filter((x) => x.system === s || x.system === 'begge').map((x) => <p set:html={medKode(x.tekst)} />)}
+                        </div>
+                    ))}
+                </section>
+            ))
+        }
+    </div>
+
+    <script>
+        import '../../scripts/installering.ts';
+    </script>
+</Grunnside>

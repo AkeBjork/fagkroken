@@ -11,7 +11,7 @@ import { parse, stringify } from 'yaml';
 
 export const GODKJENNINGSFIL = join('src', 'data', 'godkjenninger.json');
 
-/** @typedef {'tekst' | 'quiz' | 'oppgave' | 'begrep' | 'begrep-eksempel' | 'kodeord' | 'prompt' | 'ordbok'} Type */
+/** @typedef {'tekst' | 'quiz' | 'oppgave' | 'begrep' | 'begrep-eksempel' | 'kodeord' | 'prompt' | 'installering' | 'ordbok'} Type */
 /**
  * @typedef {object} Ting
  * @property {string} nokkel  For eksempel «tekst/lokker/for-lokker».
@@ -122,6 +122,10 @@ export function alleTing(rot = process.cwd()) {
         for (const [fag, regler] of Object.entries(p.klasseregler ?? {})) {
             ting.push({ nokkel: `prompt/klasseregler/${fag}`, type: 'prompt', tittel: `Klasseregler i prompten: ${fag.toUpperCase()}`, innhold: somYaml(regler), sti: 'ki-hjelp/' });
         }
+    }
+
+    for (const v of lesYaml(rot, 'installering.yaml').verktoy ?? []) {
+        ting.push({ nokkel: `installering/${v.id}`, type: 'installering', tittel: v.navn, innhold: somYaml(v), sti: `installering/#${v.id}` });
     }
 
     for (const o of lesYaml(rot, 'ordbok.yaml')) {

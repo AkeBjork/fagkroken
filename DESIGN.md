@@ -169,27 +169,27 @@ Mørk modus følger maskinen og kan overstyres i menyen (`data-tema`). Arket bli
 Én fast, kjølig palett: blekk og blå penn på hvitt ark, med dempet rødt bare i marglinja. Alle farger er `light-dark()`-par i `src/styles/tokens.css`. Frontmatter viser lys modus, og mørk verdi står i parentes under.
 
 ### Primary
-- **Blå penn** (`--penn`, #23408e, mørk #a3b8f2): overskrifter h1 og h2, lenker i tekst, knapper, fokusring, valgt underemne, fremdriftslinje.
-- **Sterk penn** (`--penn-sterk`, #18306f, mørk #c4d2f7): lenker ved pekerhover.
-- **Svak penn** (`--penn-svak`, #e7ecf8, mørk #232c42): bakgrunn for valgt element, pekerhover på knapper og markering av tekst.
+- **Blå penn** (`--penn`, #23408e, mørk #bfcffa): overskrifter h1 og h2, lenker i tekst, knapper, fokusring, valgt underemne, fremdriftslinje.
+- **Sterk penn** (`--penn-sterk`, #18306f, mørk #dbe4fc): lenker ved pekerhover.
+- **Svak penn** (`--penn-svak`, #e7ecf8, mørk #415175): bakgrunn for valgt element, pekerhover på knapper og markering av tekst.
 
 ### Secondary
 - **Marglinje** (`--marg`, #c4544d, mørk #b4605a): bare den røde marglinja (med 60 % dekkevne) og topplinja på flippkortene. Pynt som aldri bærer informasjon.
 
 ### Neutral
-- **Ark** (`--ark`, #ffffff, mørk #161a22): bakgrunnen for all tekst.
-- **Ark med ruter** (`--ark-rute`, #f5f7fb, mørk #1a1f29): bunnen i toppfeltet, bunnfeltet og verktøylinja på kodelappene.
-- **Rute** (`--rute`, #e1e7f0, mørk #262d3a): rutelinjene og linjene i linjerte lister.
-- **Flate** (`--flate`, #f1f4f8, mørk #1e2430): rolige flater som utskriftsbokser og `code` i tekst.
-- **Blekk** (`--blekk`, #1e2430, mørk #e6e9ef): brødtekst og lenker i lister.
-- **Dempet blekk** (`--blekk-dempet`, #535c6a, mørk #a7b0be): hjelpetekst, brødsmulesti, «ikke klar».
-- **Strek** (`--strek`, #cdd4de, mørk #353d4c): tynne skillelinjer og rammer.
-- **Tydelig strek** (`--strek-tydelig`, #6b7484, mørk #8a93a3): rammer på felt og svaralternativer (minst 3:1).
+- **Ark** (`--ark`, #ffffff, mørk #2a3241): bakgrunnen for all tekst.
+- **Ark med ruter** (`--ark-rute`, #f5f7fb, mørk #323b4c): bunnen i toppfeltet, bunnfeltet og verktøylinja på kodelappene.
+- **Rute** (`--rute`, #e1e7f0, mørk #424d61): rutelinjene og linjene i linjerte lister.
+- **Flate** (`--flate`, #f1f4f8, mørk #3a4558): rolige flater som utskriftsbokser og `code` i tekst.
+- **Blekk** (`--blekk`, #1e2430, mørk #f3f5f9): brødtekst og lenker i lister.
+- **Dempet blekk** (`--blekk-dempet`, #535c6a, mørk #c6cdd8): hjelpetekst, brødsmulesti, «ikke klar».
+- **Strek** (`--strek`, #cdd4de, mørk #8490a5): tynne skillelinjer og rammer.
+- **Tydelig strek** (`--strek-tydelig`, #6b7484, mørk #a9b3c3): rammer på felt og svaralternativer (minst 3:1).
 - **Kodebunn og kodetekst** (`--kode-bunn` #ffffff / mørk #1f1f1f, `--kode-tekst` #1f1f1f / mørk #d4d4d4): som editoren i VS Code. `--linjenummer` (#6e7681, mørk #8b949e).
 
 ### Riktig og feil
-- **Riktig** (`--riktig`, #1f6b3a, mørk #86d3a0) med `--riktig-svak` som bakgrunn.
-- **Feil** (`--feil`, #a3352f, mørk #f1a59f) med `--feil-svak` som bakgrunn.
+- **Riktig** (`--riktig`, #1f6b3a, mørk #a3e3b8) med `--riktig-svak` som bakgrunn.
+- **Feil** (`--feil`, #a3352f, mørk #f9c2bd) med `--feil-svak` som bakgrunn.
 
 ### Named Rules
 **The Én penn Rule.** Blå penn er eneste aksent. Ingen ny farge per side, emne eller fag.

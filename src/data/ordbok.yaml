@@ -32,3 +32,82 @@
 - {id: highest, en: [highest], nb: [hoyeste]}
 - {id: guess, en: [guess], nb: [gjetning]}
 - {id: attempts, en: [attempts], nb: [forsok]}
+- {id: columnCount, en: [column, count], nb: [antall, kolonner]}
+- {id: total, en: [total], nb: [totalt]}
+- {id: count, en: [count], nb: [antall]}
+- {id: average, en: [average], nb: [snitt]}
+- {id: temperatures, en: [temperatures], nb: [temperaturer]}
+- {id: temperature, en: [temperature], nb: [temperatur]}
+- {id: names, en: [names], nb: [navneliste]}
+- {id: name, en: [name], nb: [navn]}
+- {id: letter, en: [letter], nb: [bokstav]}
+- {id: text, en: [text], nb: [tekst]}
+- {id: prices, en: [prices], nb: [priser]}
+- {id: groceries, en: [groceries], nb: [varer]}
+- {id: item, en: [item], nb: [vare]}
+- {id: words, en: [words], nb: [ordliste]}
+- {id: word, en: [word], nb: [ord]}
+- {id: longestWord, en: [longest, word], nb: [lengste, ord]}
+- {id: longestIndex, en: [longest, index], nb: [lengste, indeks]}
+- {id: reversedWord, en: [reversed, word], nb: [snudd, ord]}
+- {id: originalWord, en: [original, word], nb: [opprinnelig, ord]}
+- {id: measurements, en: [measurements], nb: [malinger]}
+- {id: measurement, en: [measurement], nb: [maling]}
+- {id: guests, en: [guests], nb: [gjester]}
+- {id: guest, en: [guest], nb: [gjest]}
+- {id: searchName, en: [search, name], nb: [soke, navn]}
+- {id: found, en: [found], nb: [funnet]}
+- {id: isPrime, en: [is, prime], nb: [er, primtall]}
+- {id: age, en: [age], nb: [alder]}
+- {id: isValid, en: [is, valid], nb: [er, gyldig]}
+- {id: month, en: [month], nb: [maaned]}
+- {id: grade, en: [grade], nb: [karakter]}
+- {id: isDone, en: [is, done], nb: [er, ferdig]}
+- {id: bookCollection, en: [book, collection], nb: [bok, samling]}
+- {id: firstMovie, en: [first, movie], nb: [forste, film]}
+- {id: secondMovie, en: [second, movie], nb: [andre, film]}
+- {id: countBooks, en: [count, books], nb: [tell, boker]}
+- {id: documents, en: [documents], nb: [dokumenter]}
+- {id: canWrite, en: [can, write], nb: [kan, skrive]}
+- {id: user, en: [user], nb: [bruker]}
+- {id: logBooks, en: [log, books], nb: [logg, boker]}
+- {id: bookDocument, en: [book, document], nb: [bok, dokument]}
+- {id: listEl, en: [list, el], nb: [liste, el]}
+- {id: itemEl, en: [item, el], nb: [punkt, el]}
+- {id: inputEl, en: [input, el], nb: [felt, el]}
+- {id: buttonEl, en: [button, el], nb: [knapp, el]}
+- {id: showBook, en: [show, book], nb: [vis, bok]}
+- {id: showBooks, en: [show, books], nb: [vis, boker]}
+- {id: addBook, en: [add, book], nb: [legg, til, bok]}
+- {id: book, en: [book], nb: [bok]}
+- {id: titleEl, en: [title, el], nb: [tittel, el]}
+- {id: pagesEl, en: [pages, el], nb: [sider, el]}
+- {id: messageEl, en: [message, el], nb: [melding, el]}
+- {id: pageCount, en: [page, count], nb: [antall, sider]}
+- {id: unreadBooks, en: [unread, books], nb: [uleste, boker]}
+- {id: toggleRead, en: [toggle, read], nb: [bytt, lest]}
+- {id: bookRef, en: [book, ref], nb: [bok, ref]}
+- {id: deleteBook, en: [delete, book], nb: [slett, bok]}
+- {id: deleteEl, en: [delete, el], nb: [slett, el]}
+- {id: addVote, en: [add, vote], nb: [legg, til, stemme]}
+- {id: votes, en: [votes], nb: [antall, stemmer]}
+- {id: voteEl, en: [vote, el], nb: [stemme, el]}
+- {id: activeEl, en: [active, el], nb: [aktiv, el]}
+- {id: trashEl, en: [trash, el], nb: [papirkurv, el]}
+- {id: parentEl, en: [parent, el], nb: [forelder, el]}
+- {id: buttonText, en: [button, text], nb: [knapp, tekst]}
+- {id: newValue, en: [new, value], nb: [ny, verdi]}
+# Feltnavn i databaser og filer. De er like i alle varianter, fordi navnet også står som tekst i koden.
+- {id: tittel, en: [tittel], nb: [tittel]}
+- {id: sider, en: [sider], nb: [sider]}
+- {id: lest, en: [lest], nb: [lest]}
+- {id: stemmer, en: [stemmer], nb: [stemmer]}
+- {id: slettet, en: [slettet], nb: [slettet]}
+- {id: aar, en: [aar], nb: [aar]}
+- {id: stjerner, en: [stjerner], nb: [stjerner]}
+- {id: sett, en: [sett], nb: [sett]}
+# Korte eller faste navn som er like i alle varianter.
+- {id: e, en: [e], nb: [e]}
+- {id: app, en: [app], nb: [app]}
+- {id: db, en: [db], nb: [db]}
+- {id: firebaseConfig, en: [firebase, config], nb: [firebase, config]}

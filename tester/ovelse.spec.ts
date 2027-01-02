@@ -2,6 +2,7 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { forsteUlikeLinje, rett } from '../src/lib/retting';
+import { readdirSync } from 'node:fs';
 import { godkjenteBegreper } from './hjelp';
 
 const forSide = 'emner/lokker/for-lokker/';
@@ -153,7 +154,10 @@ test('emnesiden viser en blandet repetisjon: 8 tilfeldige spørsmål fra alle un
     const synlige = quiz.locator('.quiz-liste > li:visible');
     await expect(synlige).toHaveCount(8);
     const grupper = await synlige.evaluateAll((li) => [...new Set(li.map((x) => (x as HTMLElement).dataset.gruppe))]);
-    expect(grupper.sort()).toEqual(['for-lokker', 'while-lokker']);
+    // Utvalget er spredt: så mange underemner som mulig, høyst ett per spørsmål.
+    const alle = await quiz.locator('.quiz-liste > li').evaluateAll((li) => new Set(li.map((x) => (x as HTMLElement).dataset.gruppe)).size);
+    expect(alle).toBeGreaterThan(1);
+    expect(grupper.length).toBe(Math.min(8, alle));
     await expect(quiz.locator('.quiz-fremdrift-tekst')).toHaveText('0 av 8 spørsmål ferdig');
 
     // Samme utvalg etter ny innlasting, og et svar huskes.
@@ -208,7 +212,8 @@ test('løsningsforslaget kan åpnes med tastaturet', async ({ page }) => {
 test('emnesiden lister oppgavene med lenke og nivå', async ({ page }) => {
     await page.goto(emneSide);
     const liste = page.locator('.oppgaveliste li');
-    await expect(liste).toHaveCount(6);
+    const filer = readdirSync('src/content/oppgaver/lokker', { recursive: true, encoding: 'utf-8' }).filter((f) => f.endsWith('.md'));
+    await expect(liste).toHaveCount(filer.length);
     await page.getByRole('link', { name: 'Trill to terninger' }).click();
     await expect(page).toHaveURL(/while-lokker\/oppgaver\/#oppgave-trill-terningene$/);
 });

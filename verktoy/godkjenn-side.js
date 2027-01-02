@@ -1,7 +1,7 @@
 // Siden i godkjenningsverktøyet. All tekst settes med textContent, aldri som HTML.
 
 const NETTSIDE = 'https://akebjork.github.io/fagkroken/';
-const LOKALT = 'http://localhost:4321/fagkroken/';
+const LOKALT = '/fagkroken/'; // siden med kommentarer ved avsnittene (B157)
 
 const grupper = [
     { type: 'tekst', tittel: 'Tekster på underemnene' },
@@ -11,6 +11,7 @@ const grupper = [
     { type: 'begrep-eksempel', tittel: 'Eksempler på begreper' },
     { type: 'kodeord', tittel: 'Kodeord' },
     { type: 'prompt', tittel: 'Promptbyggeren (KI-hjelp)' },
+    { type: 'installering', tittel: 'Installeringshjelpen' },
     { type: 'ordbok', tittel: 'Navn i ordboka' },
 ];
 
@@ -97,7 +98,7 @@ function kort(ting) {
         nett.href = NETTSIDE + ting.sti;
         nett.target = '_blank';
         nett.rel = 'noopener noreferrer';
-        const lokal = lag('a', 'Se lokalt (krever npm run dev)');
+        const lokal = lag('a', 'Kommenter på siden');
         lokal.href = LOKALT + ting.sti;
         lokal.target = '_blank';
         lokal.rel = 'noopener noreferrer';

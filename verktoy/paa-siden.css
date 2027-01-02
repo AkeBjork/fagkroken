@@ -1,0 +1,17 @@
+/* Kommentarlaget på den lokale siden (B157). Bruker fargene fra siden, så det virker i lys og mørk modus. */
+.ks-lag { position: absolute; top: 0; left: 0; z-index: 50; }
+.ks-knapp { position: absolute; width: 1.75rem; height: 1.75rem; padding: 0; font: 700 1rem/1 system-ui, sans-serif; color: var(--penn); background: var(--ark); border: 1px solid var(--strek-tydelig); border-radius: 50%; cursor: pointer; opacity: 0.55; }
+.ks-knapp:hover, .ks-knapp:focus-visible, .ks-knapp.har-kommentar { opacity: 1; }
+.ks-knapp.har-kommentar { color: var(--ark); background: var(--penn); }
+.ks-valgt { outline: 2px dashed var(--penn); outline-offset: 4px; }
+.ks-boks, .ks-panel { position: fixed; bottom: 0.75rem; z-index: 60; box-sizing: border-box; max-width: calc(100vw - 1.5rem); max-height: 70vh; overflow: auto; margin: 0; padding: 0.75rem 1rem; font-size: 1rem; line-height: 1.4; color: var(--blekk); background: var(--flate); border: 1.5px solid var(--strek-tydelig); border-radius: 6px; }
+.ks-boks { inset-inline: auto 0.75rem; width: 26rem; z-index: 61; }
+.ks-panel { left: 0.75rem; width: 22rem; }
+.ks-panel:not([open]) { width: auto; }
+.ks-panel summary { min-height: 1.75rem; font-weight: 700; cursor: pointer; }
+.ks-panel h2, .ks-boks h2 { margin: 0 0 0.25rem; font-size: 1rem; }
+.ks-del { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--strek); }
+.ks-del p, .ks-boks p { margin: 0 0 0.5rem; }
+.ks-boks textarea { display: block; box-sizing: border-box; width: 100%; margin: 0.25rem 0 0.5rem; padding: 0.5rem; font: inherit; color: var(--blekk); background: var(--ark); border: 1.5px solid var(--strek-tydelig); border-radius: 4px; }
+.ks-boks button, .ks-del button { min-height: 2.25rem; margin: 0 0.5rem 0.25rem 0; padding: 0 0.75rem; font: inherit; font-weight: 600; color: var(--penn); background: var(--ark); border: 1.5px solid var(--penn); border-radius: 4px; cursor: pointer; }
+.ks-utdrag { color: var(--blekk-dempet); }

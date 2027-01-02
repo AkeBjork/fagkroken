@@ -7,7 +7,7 @@
       "ark": {
         "role": "neutral",
         "displayName": "Ark",
-        "canonical": "light-dark(#ffffff, #161a22)",
+        "canonical": "light-dark(#ffffff, #2a3241)",
         "tonalRamp": [
           "#161a22",
           "#262d3a",
@@ -22,7 +22,7 @@
       "ark-rute": {
         "role": "neutral",
         "displayName": "Ark med ruter",
-        "canonical": "light-dark(#f5f7fb, #1a1f29)",
+        "canonical": "light-dark(#f5f7fb, #323b4c)",
         "tonalRamp": [
           "#1a1f29",
           "#2a3140",
@@ -37,7 +37,7 @@
       "rute": {
         "role": "neutral",
         "displayName": "Rute",
-        "canonical": "light-dark(#e1e7f0, #262d3a)",
+        "canonical": "light-dark(#e1e7f0, #424d61)",
         "tonalRamp": [
           "#1d222c",
           "#2e3543",
@@ -52,7 +52,7 @@
       "flate": {
         "role": "neutral",
         "displayName": "Flate",
-        "canonical": "light-dark(#f1f4f8, #1e2430)",
+        "canonical": "light-dark(#f1f4f8, #3a4558)",
         "tonalRamp": [
           "#1e2430",
           "#2d3442",
@@ -67,7 +67,7 @@
       "blekk": {
         "role": "neutral",
         "displayName": "Blekk",
-        "canonical": "light-dark(#1e2430, #e6e9ef)",
+        "canonical": "light-dark(#1e2430, #f3f5f9)",
         "tonalRamp": [
           "#1e2430",
           "#2f3644",
@@ -82,7 +82,7 @@
       "blekk-dempet": {
         "role": "neutral",
         "displayName": "Dempet blekk",
-        "canonical": "light-dark(#535c6a, #a7b0be)",
+        "canonical": "light-dark(#535c6a, #c6cdd8)",
         "tonalRamp": [
           "#22262d",
           "#353b45",
@@ -97,7 +97,7 @@
       "penn": {
         "role": "primary",
         "displayName": "Blå penn",
-        "canonical": "light-dark(#23408e, #a3b8f2)",
+        "canonical": "light-dark(#23408e, #bfcffa)",
         "tonalRamp": [
           "#121f45",
           "#18306f",
@@ -112,7 +112,7 @@
       "penn-sterk": {
         "role": "primary",
         "displayName": "Sterk penn",
-        "canonical": "light-dark(#18306f, #c4d2f7)",
+        "canonical": "light-dark(#18306f, #dbe4fc)",
         "tonalRamp": [
           "#0e1c42",
           "#18306f",
@@ -127,7 +127,7 @@
       "penn-svak": {
         "role": "primary",
         "displayName": "Svak penn",
-        "canonical": "light-dark(#e7ecf8, #232c42)",
+        "canonical": "light-dark(#e7ecf8, #415175)",
         "tonalRamp": [
           "#151a28",
           "#232c42",
@@ -157,7 +157,7 @@
       "strek": {
         "role": "neutral",
         "displayName": "Strek",
-        "canonical": "light-dark(#cdd4de, #353d4c)",
+        "canonical": "light-dark(#cdd4de, #8490a5)",
         "tonalRamp": [
           "#20252e",
           "#353d4c",
@@ -172,7 +172,7 @@
       "strek-tydelig": {
         "role": "neutral",
         "displayName": "Tydelig strek",
-        "canonical": "light-dark(#6b7484, #8a93a3)",
+        "canonical": "light-dark(#6b7484, #a9b3c3)",
         "tonalRamp": [
           "#20252e",
           "#353d4c",
@@ -232,7 +232,7 @@
       "riktig": {
         "role": "status",
         "displayName": "Riktig",
-        "canonical": "light-dark(#1f6b3a, #86d3a0)",
+        "canonical": "light-dark(#1f6b3a, #a3e3b8)",
         "tonalRamp": [
           "#0f2a18",
           "#1b2d23",
@@ -247,7 +247,7 @@
       "riktig-svak": {
         "role": "status",
         "displayName": "Svak riktig",
-        "canonical": "light-dark(#e5f2e9, #1b2d23)",
+        "canonical": "light-dark(#e5f2e9, #2c5140)",
         "tonalRamp": [
           "#0f2a18",
           "#1b2d23",
@@ -262,7 +262,7 @@
       "feil": {
         "role": "status",
         "displayName": "Feil",
-        "canonical": "light-dark(#a3352f, #f1a59f)",
+        "canonical": "light-dark(#a3352f, #f9c2bd)",
         "tonalRamp": [
           "#2a1210",
           "#36211f",
@@ -277,7 +277,7 @@
       "feil-svak": {
         "role": "status",
         "displayName": "Svak feil",
-        "canonical": "light-dark(#f8e8e7, #36211f)",
+        "canonical": "light-dark(#f8e8e7, #613a37)",
         "tonalRamp": [
           "#2a1210",
           "#36211f",

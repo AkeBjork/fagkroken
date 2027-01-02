@@ -60,3 +60,66 @@
       print(20 // 2)
       print(7 // 2)
   utskrift: "10\n3"
+
+- id: break
+  ord: break
+  sok: ['break']
+  sprak: [js, python]
+  forklaring: Avslutter løkka med en gang. Programmet fortsetter etter løkka.
+  eksempel:
+    js: |
+      for (let i = 1; i <= 5; i++) {
+          if (i === 3) {
+              break;
+          }
+          console.log(i);
+      }
+    python: |
+      for i in range(1, 6):
+          if i == 3:
+              break
+          print(i)
+  utskrift: "1\n2"
+
+- id: continue
+  ord: continue
+  sok: ['continue']
+  sprak: [js, python]
+  forklaring: Hopper over resten av denne runden og går videre til neste runde i løkka.
+  eksempel:
+    js: |
+      for (let i = 1; i <= 3; i++) {
+          if (i === 2) {
+              continue;
+          }
+          console.log(i);
+      }
+    python: |
+      for i in range(1, 4):
+          if i == 2:
+              continue
+          print(i)
+  utskrift: "1\n3"
+
+- id: enumerate
+  ord: enumerate()
+  sok: ['enumerate']
+  sprak: [python]
+  forklaring: Gir både indeksen og elementet i hver runde når en løkke går gjennom en liste.
+  eksempel:
+    python: |
+      for i, name in enumerate(["Ada", "Bo"]):
+          print(i, name)
+  utskrift: "0 Ada\n1 Bo"
+
+- id: rest
+  ord: '%'
+  sok: ['%']
+  sprak: [js, python]
+  forklaring: Gir resten etter en divisjon. Er resten 0, går divisjonen opp.
+  eksempel:
+    js: |
+      console.log(7 % 3);
+    python: |
+      print(7 % 3)
+  utskrift: '1'

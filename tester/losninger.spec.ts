@@ -1,5 +1,6 @@
 // Løsningsforslagene virker (B100): hver kodeblokk under «## Løsning» kjøres i Node eller Python,
 // og utskriften må være lik utskriftsboksen (```text) som står etter koden.
+// Kode i forklaringene som har en utskriftsboks, og quizspørsmål av typen «utskrift», sjekkes på samme måte.
 // Krever ingen nettleser. Python kjøres med -I, så ingen filer fra prosjektet lastes inn ved en feil.
 import { expect, test } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
@@ -24,8 +25,8 @@ interface Kjoring {
 }
 
 /** Finner kodeblokkene i løsningsdelene, og utskriften som hører til hver av dem. */
-function kjoringer(md: string): Kjoring[] {
-    const losninger = md.split(/^## /m).filter((del) => /^Løsning/.test(del));
+function kjoringer(md: string, bareLosninger = true): Kjoring[] {
+    const losninger = md.split(/^## /m).filter((del) => !bareLosninger || /^Løsning/.test(del));
     const ut: Kjoring[] = [];
     for (const del of losninger) {
         const blokker = [...del.matchAll(/```(\w+)\n([\s\S]*?)```/g)].map((m) => ({ sprak: m[1], tekst: m[2] }));
@@ -45,14 +46,36 @@ function kjoringer(md: string): Kjoring[] {
     return ut;
 }
 
+// Kode som trenger nettleser, Firebase, pygame eller matplotlib kan ikke kjøres her. Da sjekkes bare at den er gyldig kode.
+const kanKjores = (k: Kjoring) =>
+    k.sprak === 'js' ? !/\b(document|window|localStorage|import|db|alert|confirm)\b/.test(k.kode) : !/\b(pygame|matplotlib|open\(|read_text|write_text)/.test(k.kode);
+
+function sjekkSyntaks(sprak: 'js' | 'python', kode: string) {
+    const mappe = mkdtempSync(join(tmpdir(), 'fagkroken-'));
+    try {
+        const fil = join(mappe, sprak === 'js' ? 'kode.mjs' : 'kode.py');
+        writeFileSync(fil, kode);
+        if (sprak === 'js') execFileSync('node', ['--check', fil], { stdio: 'pipe' });
+        else execFileSync(python, ['-I', '-X', 'utf8', '-c', 'import ast,sys; ast.parse(open(sys.argv[1], encoding="utf-8").read())', fil], { stdio: 'pipe' });
+    } finally {
+        rmSync(mappe, { recursive: true, force: true });
+    }
+}
+
 const python = process.platform === 'win32' ? 'python' : 'python3';
 
 /** Kjører kode i Node eller Python og gir utskriften. */
-function kjor(sprak: 'js' | 'python', kode: string): string {
+// Svarene til input() og prompt(). input() viser spørsmålet og svaret i terminalen, slik eleven ser det.
+const medInndata = {
+    python: (svar: string[]) => `import builtins as _b\n_svar = iter(${JSON.stringify(svar)})\ndef _input(tekst=""):\n    s = next(_svar)\n    print(f"{tekst}{s}")\n    return s\n_b.input = _input\n`,
+    js: (svar: string[]) => `{ const svar = ${JSON.stringify(svar)}; globalThis.prompt = () => svar.shift() ?? null; }\n`,
+};
+
+function kjor(sprak: 'js' | 'python', kode: string, inndata: string[] = []): string {
     const mappe = mkdtempSync(join(tmpdir(), 'fagkroken-'));
     try {
         const kodefil = join(mappe, `kode.${sprak === 'js' ? 'js' : 'py'}`);
-        writeFileSync(kodefil, kode);
+        writeFileSync(kodefil, (inndata.length > 0 ? medInndata[sprak](inndata) : '') + kode);
         return execFileSync(sprak === 'js' ? 'node' : python, sprak === 'js' ? [kodefil] : ['-I', '-X', 'utf8', kodefil], {
             encoding: 'utf-8',
             timeout: 10_000,
@@ -64,6 +87,7 @@ function kjor(sprak: 'js' | 'python', kode: string): string {
         rmSync(mappe, { recursive: true, force: true });
     }
 }
+const topp = (md: string) => parse(md.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '') ?? {};
 const rydd = (t: string) => t.replace(/\r\n/g, '\n').replace(/\s+$/, '');
 
 for (const fil of alleFiler(rot)) {
@@ -71,14 +95,35 @@ for (const fil of alleFiler(rot)) {
     test(`løsningsforslaget i ${navn} kjører og gir utskriften som står på siden`, () => {
         // Koden er den samme på mobil og PC, så det holder å kjøre den én gang.
         test.skip(test.info().project.name !== 'pc', 'Kjøres bare én gang');
-        const liste = kjoringer(readFileSync(fil, 'utf-8'));
+        const md = readFileSync(fil, 'utf-8').replace(/\r\n/g, '\n');
+        const inndata: string[] = topp(md).inndata ?? [];
+        const liste = kjoringer(md);
         expect(liste.length, 'Fant ingen kode under «## Løsning»').toBeGreaterThan(0);
         liste.forEach((k, i) => {
-            const resultat = kjor(k.sprak, k.kode);
+            if (!kanKjores(k)) return sjekkSyntaks(k.sprak, k.kode);
+            const resultat = kjor(k.sprak, k.kode, inndata);
             if (k.utskrift !== undefined) {
                 expect(rydd(resultat), `Løsning ${i + 1} (${k.sprak})`).toBe(rydd(k.utskrift));
             }
         });
+    });
+}
+
+// Forklaringene og quizen på underemnene.
+const tekstRot = join(process.cwd(), 'src', 'content', 'underemner');
+for (const fil of alleFiler(tekstRot)) {
+    const navn = relative(tekstRot, fil).replace(/\\/g, '/');
+    test(`koden i forklaringen og quizen i ${navn} gir utskriften som står der`, () => {
+        test.skip(test.info().project.name !== 'pc', 'Kjøres bare én gang');
+        const md = readFileSync(fil, 'utf-8').replace(/\r\n/g, '\n');
+        // Kode med input() eller prompt() hører til eksempler der brukeren svarer, og kjøres ikke her.
+        const blokker = kjoringer(md.replace(/^---\n[\s\S]*?\n---/, ''), false);
+        blokker.forEach((k) => sjekkSyntaks(k.sprak, k.kode));
+        const medUtskrift = blokker.filter((k) => k.utskrift !== undefined && kanKjores(k) && !/\b(input|prompt)\(/.test(k.kode));
+        for (const k of medUtskrift) expect.soft(rydd(kjor(k.sprak, k.kode)), k.kode).toBe(rydd(k.utskrift!));
+        for (const s of topp(md).quiz ?? []) {
+            if (s.type === 'utskrift') expect.soft(rydd(kjor(s.kode.sprak, s.kode.tekst)), s.kode.tekst).toBe(rydd(s.svar[0]));
+        }
     });
 }
 

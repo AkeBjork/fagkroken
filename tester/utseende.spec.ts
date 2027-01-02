@@ -124,7 +124,7 @@ test('begrepene står i en lukket boks under stegene, og bare godkjente begreper
 test('innhold som ikke er kvalitetssikret, er merket med tekst', async ({ page }) => {
     // Lekeplassen er alltid merket. Underemnene er merket bare så lenge læreren ikke har godkjent dem (B105).
     await page.goto('lekeplass/');
-    await expect(page.locator('.utkast').first()).toContainText('Ikke kvalitetssikret');
+    await expect(page.locator('.utkast').first()).toContainText('Laget med KI');
 });
 
 test('hopp til innholdet er første lenke og flytter fokus', async ({ page, browserName }) => {
