@@ -7,7 +7,7 @@ import { liste, t } from '../../i18n';
 const { fag, emner, bokkobling } = await hentInnhold();
 
 const felles = emner.filter((e) => e.data.type === 'standard' && e.data.fag.length > 1);
-const bareEttFag = (fagId: string, type: 'standard' | 'fordypning') =>
+const bareEttFag = (fagId: string, type: 'standard' | 'fordypning' | 'eksamen') =>
     emner.filter((e) => e.data.type === type && e.data.fag.length === 1 && e.data.fag[0] === fagId);
 const brodsmuler = [{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: t.emner.tittel }];
 ---
@@ -32,6 +32,12 @@ const brodsmuler = [{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: t.emn
                 <h3>{t.emner.fordypningI(f.data.kortnavn)}</h3>
                 <ul class="linjert to-spalter">
                     {bareEttFag(f.id, 'fordypning').map((e) => (
+                        <li><a href={lenke(`emner/${e.id}/`)}>{e.data.tittel}</a></li>
+                    ))}
+                </ul>
+                <h3>{t.emner.eksamen}</h3>
+                <ul class="linjert to-spalter">
+                    {bareEttFag(f.id, 'eksamen').map((e) => (
                         <li><a href={lenke(`emner/${e.id}/`)}>{e.data.tittel}</a></li>
                     ))}
                 </ul>

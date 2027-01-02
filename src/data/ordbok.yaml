@@ -878,3 +878,38 @@
 - {id: getChance, en: [get, chance], nb: [finn, sjanse]}
 - {id: getYatzy, en: [get, yatzy], nb: [finn, yatzy]}
 - {id: getFullHouse, en: [get, full, house], nb: [finn, hus]}
+- {id: readRows, en: [read, rows], nb: [les, rader]}
+- {id: filePath, en: [file, path], nb: [filsti]}
+- {id: rows, en: [rows], nb: [rader]}
+- {id: ChargingPoint, en: [charging, point], nb: [ladepunkt]}
+- {id: ChargingStation, en: [charging, station], nb: [ladestasjon]}
+- {id: chargingPoint, en: [charging, point], nb: [ladepunkt]}
+- {id: chargingPoints, en: [charging, points], nb: [ladepunktene]}
+- {id: power, en: [power], nb: [effekt]}
+- {id: isBusy, en: [is, busy], nb: [er, opptatt]}
+- {id: addPoint, en: [add, point], nb: [legg, til, punkt]}
+- {id: startCharging, en: [start, charging], nb: [start, lading]}
+- {id: stopCharging, en: [stop, charging], nb: [stopp, lading]}
+- {id: best, en: [best], nb: [beste]}
+- {id: station, en: [station], nb: [stasjon]}
+- {id: Branch, en: [branch], nb: [filial]}
+- {id: branch, en: [branch], nb: [filial]}
+- {id: branches, en: [branches], nb: [filialer]}
+- {id: getChange, en: [get, change], nb: [hent, endring]}
+- {id: getBranchChange, en: [get, branch, change], nb: [hent, filial, endring]}
+- {id: Lawn, en: [lawn], nb: [plen]}
+- {id: lawn, en: [lawn], nb: [plen]}
+- {id: Robot, en: [robot], nb: [robot]}
+- {id: robot, en: [robot], nb: [robot]}
+- {id: isCut, en: [is, cut], nb: [er, klippet]}
+- {id: cut, en: [cut], nb: [klipp]}
+- {id: rowStep, en: [row, step], nb: [rad, steg]}
+- {id: columnStep, en: [column, step], nb: [kolonne, steg]}
+- {id: simulate, en: [simulate], nb: [simuler]}
+- {id: swapItems, en: [swap, items], nb: [ting, liste]}
+- {id: swapItem, en: [swap, item], nb: [ting]}
+- {id: itemName, en: [item, name], nb: [ting, navn]}
+- {id: category, en: [category], nb: [kategori]}
+- {id: condition, en: [condition], nb: [stand]}
+- {id: getItems, en: [get, items], nb: [hent, ting]}
+- {id: showItems, en: [show, items], nb: [vis, ting]}

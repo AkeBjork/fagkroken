@@ -24,7 +24,7 @@ const emner = defineCollection({
         id: adresse,
         tittel: z.string(),
         fag: z.array(z.string()).min(1),
-        type: z.enum(['standard', 'fordypning']),
+        type: z.enum(['standard', 'fordypning', 'eksamen']),
         // false for teoriemner uten kode (B117).
         kode: z.boolean().default(true),
         underemner: z.array(

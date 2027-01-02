@@ -2,7 +2,7 @@
 # Alle emner og underemner (B10, B10b, B12b–B12d). Grunnlag: plan/09_emner.md.
 # id er adressen (/emner/<id>/<underemne>). Uten æøå, og endres ikke når den er i bruk.
 # fag: hvilke fag emnet hører til. Et underemne kan begrense seg til færre fag.
-# type: standard eller fordypning.
+# type: standard, fordypning eller eksamen.
 
 # Felles emner
 
@@ -325,3 +325,23 @@
   type: fordypning
   underemner:
     - { id: muntlig-drofting, tittel: Drøfting på muntlig eksamen }
+
+# Eksamen (B17, B40), én del per fag. Udirs oppgaver publiseres ikke, bare lenkes til (B41).
+- id: eksamen-it1
+  tittel: Eksamen i IT1
+  kode: false
+  fag: [it1]
+  type: eksamen
+  underemner:
+    - { id: muntlig-eksamen, tittel: Muntlig-praktisk eksamen }
+    - { id: oveprosjekt, tittel: Øveprosjekt }
+
+- id: eksamen-it2
+  tittel: Eksamen i IT2
+  kode: false
+  fag: [it2]
+  type: eksamen
+  underemner:
+    - { id: skriftlig-eksamen, tittel: Skriftlig eksamen }
+    - { id: ovesett, tittel: Øvesett }
+    - { id: muntlig-eksamen, tittel: Muntlig-praktisk eksamen }

@@ -58,7 +58,7 @@ const kort = begreper
     .filter((b) => b.data.emne === emne.id || (b.data.iTeksten && new RegExp(`\\b${b.data.begrep.toLowerCase()}`, 'u').test(emneTekst)))
     .map((b) => ({ begrep: begrepNavn(b), definisjon: b.data.definisjon, tillegg: sprakTillegg(b, fag) }));
 
-const fakta = `${t.emner.fag}: ${liste(emne.data.fag.map(kortnavn))}${emne.data.type === 'fordypning' ? ` · ${t.emner.fordypning}` : ''}`;
+const fakta = `${t.emner.fag}: ${liste(emne.data.fag.map(kortnavn))}${emne.data.type === 'standard' ? '' : ` · ${t.emner[emne.data.type]}`}`;
 ---
 
 <Grunnside tittel={emne.data.tittel} brodsmuler={brodsmuler} undertittel={fakta}>

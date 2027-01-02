@@ -115,6 +115,7 @@ export const nb = {
         fordypningI: (fag: string) => `Fordypning i ${fag}`,
         fag: 'Fag',
         fordypning: 'Fordypning',
+        eksamen: 'Eksamen',
         bareMerke: (fag: string) => `(bare ${fag})`,
         kommerSenere: 'kommer senere',
         iLaereboka: 'I læreboka',
