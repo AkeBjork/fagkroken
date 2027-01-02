@@ -14,7 +14,7 @@ quiz:
       forklaring: Rødt og grønt lys blir til gult.
     - type: flervalg
       tekst: 'Hva kjennetegner gråtoner som `#808080`?'
-      valg: [Det er like mye av rød, grønn og blå, Det er bare blått, Alle sifrene er null, Det er mest rødt]
+      valg: ['Det er like mye av rød, grønn og blå', 'Det er bare blått', 'Alle sifrene er null', 'Det er mest rødt']
       riktig: 1
       hint: Sammenlign de tre parene.
       forklaring: Like mye av alle tre gir grått. Lave verdier gir mørk grå, høye gir lys grå.

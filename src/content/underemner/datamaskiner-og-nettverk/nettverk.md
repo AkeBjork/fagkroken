@@ -14,7 +14,7 @@ quiz:
       forklaring: Skyen er store datasentre med mange servere. Ordet skjuler at det er fysiske maskiner.
     - type: flervalg
       tekst: Hvorfor deles data opp i pakker?
-      valg: [Da kan mange dele nettet, og bare det som mangler, må sendes på nytt, Da blir dataene hemmelige, Da trengs ingen adresse, Da bruker maskinen mindre RAM]
+      valg: ['Da kan mange dele nettet, og bare det som mangler, må sendes på nytt', 'Da blir dataene hemmelige', 'Da trengs ingen adresse', 'Da bruker maskinen mindre RAM']
       riktig: 1
       hint: Tenk på hva som skjer hvis noe forsvinner underveis i en stor fil.
       forklaring: Små pakker fra mange brukere kan dele de samme linjene, og én tapt pakke er lett å erstatte.

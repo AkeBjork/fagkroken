@@ -455,3 +455,208 @@
 - {id: countVisit, en: [count, visit], nb: [tell, besok]}
 - {id: askAgain, en: [ask, again], nb: [spor, igjen]}
 - {id: savedAnswer, en: [saved, answer], nb: [lagret, svar]}
+- {id: cafes, en: [cafes], nb: [kafeer]}
+- {id: cheapest, en: [cheapest], nb: [billigst]}
+- {id: cafe, en: [cafe], nb: [kafe]}
+- {id: results, en: [results], nb: [resultater]}
+- {id: totals, en: [totals], nb: [summer]}
+- {id: team, en: [team], nb: [lag]}
+- {id: plants, en: [plants], nb: [planter]}
+- {id: birthdays, en: [birthdays], nb: [bursdager]}
+- {id: halls, en: [halls], nb: [saler]}
+- {id: program, en: [program], nb: [program]}
+- {id: movie, en: [movie], nb: [film]}
+- {id: hall, en: [hall], nb: [sal]}
+- {id: purple, en: [purple], nb: [lilla]}
+- {id: green, en: [green], nb: [gronn]}
+- {id: blue, en: [blue], nb: [blaa]}
+- {id: lightPurple, en: [light, purple], nb: [lys, lilla]}
+- {id: directions, en: [directions], nb: [retninger]}
+- {id: visited, en: [visited], nb: [besokte]}
+- {id: y, en: [y], nb: [y]}
+- {id: dx, en: [dx], nb: [dx]}
+- {id: dy, en: [dy], nb: [dy]}
+- {id: getStatistics, en: [get, statistics], nb: [hent, statistikk]}
+- {id: books, en: [books], nb: [boker]}
+- {id: shortBooks, en: [short, books], nb: [korte, boker]}
+- {id: getPages, en: [get, pages], nb: [hent, sider]}
+- {id: stock, en: [stock], nb: [lager]}
+- {id: orange, en: [orange], nb: [oransje]}
+- {id: Ticket, en: [ticket], nb: [billett]}
+- {id: StudentTicket, en: [student, ticket], nb: [student, billett]}
+- {id: GroupTicket, en: [group, ticket], nb: [gruppe, billett]}
+- {id: people, en: [people], nb: [personer]}
+- {id: tickets, en: [tickets], nb: [billetter]}
+- {id: ticket, en: [ticket], nb: [billett]}
+- {id: Animal, en: [animal], nb: [dyr]}
+- {id: speak, en: [speak], nb: [snakk]}
+- {id: Cow, en: [cow], nb: [ku]}
+- {id: Duck, en: [duck], nb: [and]}
+- {id: animals, en: [animals], nb: [dyrene]}
+- {id: Device, en: [device], nb: [enhet]}
+- {id: isOn, en: [is, on], nb: [er, paa]}
+- {id: turnOn, en: [turn, on], nb: [slaa, paa]}
+- {id: turnOff, en: [turn, off], nb: [slaa, av]}
+- {id: getPower, en: [get, power], nb: [hent, effekt]}
+- {id: Lamp, en: [lamp], nb: [lampe]}
+- {id: brightness, en: [brightness], nb: [lysstyrke]}
+- {id: Heater, en: [heater], nb: [ovn]}
+- {id: House, en: [house], nb: [hus]}
+- {id: devices, en: [devices], nb: [enheter]}
+- {id: addDevice, en: [add, device], nb: [legg, til, enhet]}
+- {id: device, en: [device], nb: [enhet]}
+- {id: turnOffAll, en: [turn, off, all], nb: [slaa, av, alle]}
+- {id: getTotalPower, en: [get, total, power], nb: [hent, samlet, effekt]}
+- {id: house, en: [house], nb: [hus]}
+- {id: lamp, en: [lamp], nb: [lampe]}
+- {id: heater, en: [heater], nb: [ovn]}
+- {id: Song, en: [song], nb: [sang]}
+- {id: Playlist, en: [playlist], nb: [spilleliste]}
+- {id: songs, en: [songs], nb: [sanger]}
+- {id: addSong, en: [add, song], nb: [legg, til, sang]}
+- {id: getLength, en: [get, length], nb: [hent, lengde]}
+- {id: playlist, en: [playlist], nb: [spilleliste]}
+- {id: playTime, en: [play, time], nb: [spilletid]}
+- {id: Dog, en: [dog], nb: [hund]}
+- {id: bark, en: [bark], nb: [bjeff]}
+- {id: firstDog, en: [first, dog], nb: [forste, hund]}
+- {id: secondDog, en: [second, dog], nb: [andre, hund]}
+- {id: Room, en: [room], nb: [rom]}
+- {id: rooms, en: [rooms], nb: [rommene]}
+- {id: largest, en: [largest], nb: [storst]}
+- {id: roomLength, en: [room, length], nb: [lengde]}
+- {id: roomWidth, en: [room, width], nb: [bredde]}
+- {id: Bike, en: [bike], nb: [sykkel]}
+- {id: brand, en: [brand], nb: [merke]}
+- {id: gears, en: [gears], nb: [gir]}
+- {id: bike, en: [bike], nb: [sykkel]}
+- {id: Dice, en: [dice], nb: [terning]}
+- {id: sides, en: [sides], nb: [sidene]}
+- {id: throwDice, en: [throw, dice], nb: [kast, terning]}
+- {id: dice, en: [dice], nb: [terning]}
+- {id: badDice, en: [bad, dice], nb: [ugyldig, terning]}
+- {id: Bottle, en: [bottle], nb: [flaske]}
+- {id: waterAmount, en: [water, amount], nb: [vannmengde]}
+- {id: bottleColor, en: [bottle, color], nb: [farge]}
+- {id: bottles, en: [bottles], nb: [flasker]}
+- {id: bottle, en: [bottle], nb: [flaske]}
+- {id: Drone, en: [drone], nb: [drone]}
+- {id: battery, en: [battery], nb: [batteri]}
+- {id: fly, en: [fly], nb: [fly]}
+- {id: needed, en: [needed], nb: [trengs]}
+- {id: charge, en: [charge], nb: [lad]}
+- {id: tryToFly, en: [try, to, fly], nb: [prov, aa, fly]}
+- {id: drone, en: [drone], nb: [drone]}
+- {id: Fighter, en: [fighter], nb: [figur]}
+- {id: strength, en: [strength], nb: [styrke]}
+- {id: attack, en: [attack], nb: [angrip]}
+- {id: other, en: [other], nb: [annen]}
+- {id: isAlive, en: [is, alive], nb: [er, i, live]}
+- {id: Battle, en: [battle], nb: [kamp]}
+- {id: attacker, en: [attacker], nb: [angriper]}
+- {id: defender, en: [defender], nb: [forsvarer]}
+- {id: startBattle, en: [start, battle], nb: [start, kamp]}
+- {id: battle, en: [battle], nb: [kamp]}
+- {id: StepCounter, en: [step, counter], nb: [skritt, teller]}
+- {id: walk, en: [walk], nb: [gaa]}
+- {id: isGoalReached, en: [is, goal, reached], nb: [er, maalet, naadd]}
+- {id: stepCounter, en: [step, counter], nb: [skritt, teller]}
+- {id: Concert, en: [concert], nb: [konsert]}
+- {id: sold, en: [sold], nb: [solgt]}
+- {id: getAvailable, en: [get, available], nb: [hent, ledige]}
+- {id: buy, en: [buy], nb: [kjop]}
+- {id: cancel, en: [cancel], nb: [avbestill]}
+- {id: concert, en: [concert], nb: [konsert]}
+- {id: SecretNumber, en: [secret, number], nb: [hemmelig, tall]}
+- {id: checkGuess, en: [check, guess], nb: [sjekk, gjett]}
+- {id: getAttempts, en: [get, attempts], nb: [hent, forsok]}
+- {id: Thermostat, en: [thermostat], nb: [termostat]}
+- {id: getTemperature, en: [get, temperature], nb: [hent, temperatur]}
+- {id: setTemperature, en: [set, temperature], nb: [sett, temperatur]}
+- {id: thermostat, en: [thermostat], nb: [termostat]}
+- {id: Board, en: [board], nb: [brett]}
+- {id: lines, en: [lines], nb: [linjer]}
+- {id: placeSymbol, en: [place, symbol], nb: [plasser, tegn]}
+- {id: symbol, en: [symbol], nb: [tegn]}
+- {id: Review, en: [review], nb: [vurdering]}
+- {id: game, en: [game], nb: [spill]}
+- {id: Product, en: [product], nb: [vare]}
+- {id: product, en: [product], nb: [vare]}
+- {id: describe, en: [describe], nb: [beskriv]}
+- {id: ElectricBike, en: [electric, bike], nb: [el, sykkel]}
+- {id: Shape, en: [shape], nb: [figur]}
+- {id: Square, en: [square], nb: [kvadrat]}
+- {id: sideLength, en: [side, length], nb: [sidelengde]}
+- {id: Circle, en: [circle], nb: [sirkel]}
+- {id: radius, en: [radius], nb: [radius]}
+- {id: shapes, en: [shapes], nb: [figurer]}
+- {id: shape, en: [shape], nb: [figur]}
+- {id: Player, en: [player], nb: [spiller]}
+- {id: Hero, en: [hero], nb: [helt]}
+- {id: hero, en: [hero], nb: [helt]}
+- {id: Cat, en: [cat], nb: [katt]}
+- {id: Planet, en: [planet], nb: [planet]}
+- {id: getDiameter, en: [get, diameter], nb: [hent, diameter]}
+- {id: mars, en: [mars], nb: [mars]}
+- {id: venus, en: [venus], nb: [venus]}
+- {id: firstPlayer, en: [first, player], nb: [forste, spiller]}
+- {id: secondPlayer, en: [second, player], nb: [andre, spiller]}
+- {id: planets, en: [planets], nb: [planeter]}
+- {id: planet, en: [planet], nb: [planet]}
+- {id: deskLamp, en: [desk, lamp], nb: [kontorlampe]}
+- {id: hallLamp, en: [hall, lamp], nb: [ganglampe]}
+- {id: Backpack, en: [backpack], nb: [sekk]}
+- {id: Tank, en: [tank], nb: [tank]}
+- {id: capacity, en: [capacity], nb: [kapasitet]}
+- {id: waterLevel, en: [water, level], nb: [vannivaa]}
+- {id: fillTank, en: [fill, tank], nb: [fyll, tank]}
+- {id: getPercent, en: [get, percent], nb: [hent, prosent]}
+- {id: tank, en: [tank], nb: [tank]}
+- {id: pourInto, en: [pour, into], nb: [hell, over, i]}
+- {id: bigTank, en: [big, tank], nb: [stor, tank]}
+- {id: smallTank, en: [small, tank], nb: [liten, tank]}
+- {id: Game, en: [game], nb: [spill]}
+- {id: Counter, en: [counter], nb: [teller]}
+- {id: increase, en: [increase], nb: [oek]}
+- {id: Account, en: [account], nb: [konto]}
+- {id: account, en: [account], nb: [konto]}
+- {id: deposit, en: [deposit], nb: [sett, inn]}
+- {id: getBalance, en: [get, balance], nb: [hent, saldo]}
+- {id: SavingsAccount, en: [savings, account], nb: [spare, konto]}
+- {id: addInterest, en: [add, interest], nb: [legg, til, renter]}
+- {id: savings, en: [savings], nb: [sparekonto]}
+- {id: City, en: [city], nb: [by]}
+- {id: population, en: [population], nb: [innbyggertall]}
+- {id: Capital, en: [capital], nb: [hovedstad]}
+- {id: country, en: [country], nb: [land]}
+- {id: isAdult, en: [is, adult], nb: [er, voksen]}
+- {id: owner, en: [owner], nb: [eier]}
+- {id: isLong, en: [is, long], nb: [er, lang]}
+- {id: addRating, en: [add, rating], nb: [legg, til, vurdering]}
+- {id: CargoBike, en: [cargo, bike], nb: [laste, sykkel]}
+- {id: maxLoad, en: [max, load], nb: [maks, last]}
+- {id: addRoom, en: [add, room], nb: [legg, til, rom]}
+- {id: Team, en: [team], nb: [lag]}
+- {id: addPlayer, en: [add, player], nb: [legg, til, spiller]}
+- {id: player, en: [player], nb: [spiller]}
+- {id: Movie, en: [movie], nb: [film]}
+- {id: Hall, en: [hall], nb: [sal]}
+- {id: Cinema, en: [cinema], nb: [kino]}
+- {id: addHall, en: [add, hall], nb: [legg, til, sal]}
+- {id: cinema, en: [cinema], nb: [kino]}
+- {id: Zoo, en: [zoo], nb: [dyrepark]}
+- {id: Enclosure, en: [enclosure], nb: [innhegning]}
+- {id: enclosures, en: [enclosures], nb: [innhegninger]}
+- {id: Owl, en: [owl], nb: [ugle]}
+- {id: Wolf, en: [wolf], nb: [ulv]}
+- {id: getShipping, en: [get, shipping], nb: [hent, frakt]}
+- {id: weight, en: [weight], nb: [vekt]}
+- {id: toFahrenheit, en: [to, fahrenheit], nb: [til, fahrenheit]}
+- {id: tests, en: [tests], nb: [tester]}
+- {id: expected, en: [expected], nb: [forventet]}
+- {id: isLeapYear, en: [is, leap, year], nb: [er, skuddaar]}
+- {id: Elevator, en: [elevator], nb: [heis]}
+- {id: topFloor, en: [top, floor], nb: [overste, etasje]}
+- {id: floor, en: [floor], nb: [etasje]}
+- {id: goTo, en: [go, to], nb: [kjor, til]}
+- {id: elevator, en: [elevator], nb: [heis]}

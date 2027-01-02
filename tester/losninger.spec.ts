@@ -214,3 +214,13 @@ test('kodevelgeren oversetter aldri faste ord i HTML og CSS', async ({ page }) =
     await expect(kode).toContainText('width="300"');
     await expect(kode.locator('.kodenavn')).toHaveCount(0);
 });
+
+test('flervalgsspørsmålene har fire svar', () => {
+    test.skip(test.info().project.name !== 'pc', 'Kjøres bare én gang');
+    // Et komma i et svar uten hermetegn deler svaret i to i YAML.
+    for (const fil of alleFiler(tekstRot)) {
+        for (const s of topp(readFileSync(fil, 'utf-8').replace(/\r\n/g, '\n')).quiz ?? []) {
+            if (s.type === 'flervalg') expect.soft(s.valg, `${relative(tekstRot, fil)}: ${s.tekst}`).toHaveLength(4);
+        }
+    }
+});

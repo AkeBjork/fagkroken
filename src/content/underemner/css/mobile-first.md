@@ -2,7 +2,7 @@
 quiz:
     - type: flervalg
       tekst: Hva betyr mobile first?
-      valg: [Den vanlige CSS-en er for mobil, og så tilpasses større skjermer, Siden virker bare på mobil, Mobilversjonen lages til slutt, Mobiler får en egen nettadresse]
+      valg: ['Den vanlige CSS-en er for mobil, og så tilpasses større skjermer', 'Siden virker bare på mobil', 'Mobilversjonen lages til slutt', 'Mobiler får en egen nettadresse']
       riktig: 1
       hint: Hva lager du først?
       forklaring: Du starter med den minste skjermen og legger til det som er annerledes på større skjermer.

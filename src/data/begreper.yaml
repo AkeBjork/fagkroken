@@ -457,3 +457,84 @@
   fag: [it1]
   emne: personvern
   lesMer: personvern/gdpr
+
+- id: ordbok-python
+  begrep: ordbok
+  engelsk: dictionary
+  definisjon: En datatype i Python som kobler nøkler til verdier.
+  kilde: {type: dokumentasjon, tekst: Python, lenke: 'https://docs.python.org/3/tutorial/datastructures.html#dictionaries'}
+  fag: [it2]
+  emne: ordboker
+  lesMer: ordboker/nokler-og-verdier
+
+- id: tuppel
+  begrep: tuppel
+  engelsk: tuple
+  definisjon: En rekke verdier i Python som ikke kan endres etter at den er laget.
+  kilde: {type: dokumentasjon, tekst: Python, lenke: 'https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences'}
+  fag: [it2]
+  emne: ordboker
+  lesMer: ordboker/tupler
+
+- id: klasse
+  begrep: klasse
+  engelsk: class
+  definisjon: En mal for objekter. Den bestemmer hvilke attributter og metoder objektene får.
+  kilde: {type: dokumentasjon, tekst: Python, lenke: 'https://docs.python.org/3/glossary.html#term-class'}
+  fag: [it2]
+  emne: klasser
+  lesMer: klasser/klasser-og-objekter
+
+- id: attributt
+  begrep: attributt
+  engelsk: attribute
+  definisjon: En opplysning som hører til et objekt.
+  kilde: {type: dokumentasjon, tekst: Python, lenke: 'https://docs.python.org/3/glossary.html#term-attribute'}
+  fag: [it2]
+  emne: klasser
+  lesMer: klasser/klasser-og-objekter
+
+- id: metode
+  begrep: metode
+  engelsk: method
+  definisjon: En funksjon som hører til en klasse.
+  kilde: {type: dokumentasjon, tekst: Python, lenke: 'https://docs.python.org/3/glossary.html#term-method'}
+  fag: [it2]
+  emne: klasser
+  lesMer: klasser/metoder
+
+- id: konstruktor
+  begrep: konstruktør
+  engelsk: constructor
+  definisjon: Metoden som kjøres når et objekt lages, og som gir attributtene startverdier. I Python heter den __init__.
+  kilde: {type: dokumentasjon, tekst: Python, lenke: 'https://docs.python.org/3/reference/datamodel.html#object.__init__'}
+  fag: [it2]
+  emne: klasser
+  lesMer: klasser/konstruktor
+
+- id: arv
+  begrep: arv
+  engelsk: inheritance
+  definisjon: At en klasse får attributtene og metodene til en annen klasse, og kan legge til sine egne.
+  kilde: {type: dokumentasjon, tekst: Python, lenke: 'https://docs.python.org/3/tutorial/classes.html#inheritance'}
+  fag: [it2]
+  emne: klasser
+  lesMer: klasser/arv
+
+- id: polymorfisme
+  begrep: polymorfisme
+  engelsk: polymorphism
+  definisjon: At det samme metodekallet gir ulikt resultat i objekter av ulike klasser.
+  kilde: {type: laereren}
+  fag: [it2]
+  emne: klasser
+  lesMer: klasser/arv
+
+- id: innkapsling
+  begrep: innkapsling
+  engelsk: encapsulation
+  definisjon: At data og metoder er samlet i klassen, og at resten av programmet bruker objektet gjennom metodene.
+  kilde: {type: laereren}
+  fag: [it2]
+  emne: klasser
+  lesMer: klasser/private-variabler

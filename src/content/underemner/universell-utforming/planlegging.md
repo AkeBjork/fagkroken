@@ -8,7 +8,7 @@ quiz:
       forklaring: Trådskissen viser plassering med bokser og enkle ord. Utseendet kommer senere.
     - type: flervalg
       tekst: Hvorfor er det lurt å bestemme målgruppen først?
-      valg: [Den avgjør hva siden skal inneholde, og hvordan den bør se ut, Da trengs ingen skisse, Da blir koden kortere, Loven krever et bestemt antall brukere]
+      valg: ['Den avgjør hva siden skal inneholde, og hvordan den bør se ut', 'Da trengs ingen skisse', 'Da blir koden kortere', 'Loven krever et bestemt antall brukere']
       riktig: 1
       hint: Lager du den samme siden for besteforeldre og for femåringer?
       forklaring: Innhold, språk og utseende må passe til dem som skal bruke siden.

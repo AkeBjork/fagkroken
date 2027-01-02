@@ -80,7 +80,8 @@ const escape = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export function navnemonster(ordbok: Map<string, Varianter>): RegExp | undefined {
     if (ordbok.size === 0) return undefined;
     const navn = [...ordbok.keys()].sort((a, b) => b.length - a.length).map(escape);
-    return new RegExp(`(?<![A-Za-z0-9_])(${navn.join('|')})(?![A-Za-z0-9_])`, 'g');
+    // _navn og __navn (private variabler i Python) følger også ordboka, men ikke siste del av «user_name».
+    return new RegExp(`(?<![A-Za-z0-9]|[A-Za-z0-9]_)(${navn.join('|')})(?![A-Za-z0-9_])`, 'g');
 }
 
 /** HTML for ett navn: alle fire variantene, der CSS viser den som er valgt. */
@@ -135,6 +136,13 @@ export function byttNavnIHtml(html: string, kilde: string): string {
         },
     );
 
+    // Navn i klassediagrammer: <text class="kode"> i en SVG-tegning.
+    if (monster) {
+        html = html.replace(/(<text class="kode"[^>]*>)([^<]*)(<\/text>)/g, (_alt, start: string, innhold: string, slutt: string) =>
+            start + innhold.replace(monster, (navn) => navnHtml(ordbok.get(navn)!).replace(/span/g, 'tspan')) + slutt,
+        );
+    }
+
     // `kode` i teksten
     if (monster && !omHtmlOgCss.test(kilde)) {
         html = html.replace(/<code>([^<]*)<\/code>/g, (alt, innhold: string) =>
@@ -169,7 +177,7 @@ export function manglendeNavn(kode: string, sprak: string, ordbok: Map<string, V
         for (const treff of kode.matchAll(m)) {
             for (const del of treff[1].split(',')) {
                 const navn = del.split(/[=:]/)[0].trim();
-                if (navn && /^[A-Za-z_$][\w$]*$/.test(navn) && !ignorer.has(navn) && !ordbok.has(navn)) funnet.add(navn);
+                if (navn && /^[A-Za-z_$][\w$]*$/.test(navn) && !ignorer.has(navn) && !navn.startsWith('__') && !ordbok.has(navn)) funnet.add(navn);
             }
         }
     }

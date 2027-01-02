@@ -2,7 +2,7 @@
 quiz:
     - type: flervalg
       tekst: Hva står i `<head>`?
-      valg: [Opplysninger om siden, som tittel og lenke til CSS-filen, Det største bildet på siden, Den øverste overskriften, Menyen]
+      valg: ['Opplysninger om siden, som tittel og lenke til CSS-filen', 'Det største bildet på siden', 'Den øverste overskriften', 'Menyen']
       riktig: 1
       hint: Det som står der, vises ikke på selve siden.
       forklaring: '`<head>` har opplysninger til nettleseren. Det brukeren ser, står i `<body>`.'

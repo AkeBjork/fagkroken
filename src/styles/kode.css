@@ -49,7 +49,8 @@ pre.med-linjenummer .linjenummer {
 
 /* Kodevelgeren (B20, B27): hvert navn har fire varianter, og bare den valgte vises.
    Uten valg (eller uten JavaScript) vises engelsk camelCase. */
-.kodenavn > span {
+.kodenavn > span,
+.kodenavn > tspan {
     display: none;
 }
 

@@ -14,13 +14,13 @@ quiz:
       forklaring: Prosessoren (CPU) utfører instruksjonene. Hovedkortet kobler delene sammen.
     - type: flervalg
       tekst: Hva er en PC?
-      valg: [Enhver personlig datamaskin, også en Mac, Bare maskiner med Windows, Bare stasjonære maskiner, Bare maskiner uten skjerm]
+      valg: ['Enhver personlig datamaskin, også en Mac', 'Bare maskiner med Windows', 'Bare stasjonære maskiner', 'Bare maskiner uten skjerm']
       riktig: 1
       hint: PC er en forkortelse for «personal computer».
       forklaring: PC betyr personlig datamaskin. Operativsystemet har ikke noe å si.
     - type: flervalg
       tekst: «Maskinen har 512 GB.» Hva er det som regel snakk om?
-      valg: [Lagring, for eksempel SSD, RAM, Prosessoren, Internettfarten]
+      valg: ['Lagring, for eksempel SSD', 'RAM', 'Prosessoren', 'Internettfarten']
       riktig: 1
       hint: RAM er ofte mellom 8 og 32 GB i vanlige maskiner.
       forklaring: Så store tall gjelder nesten alltid lagringen.
