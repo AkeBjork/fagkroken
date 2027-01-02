@@ -32,14 +32,23 @@ const fagbegreper = await Promise.all(
                 definisjon: definisjonHtml(x, fag),
                 kilde: x.data.kilde,
                 emne: x.data.emne,
+                niva: typeof x.data.niva === 'string' ? Object.fromEntries(x.data.fag.map((f) => [f, x.data.niva as string])) : (x.data.niva ?? {}),
                 lesMer,
                 godkjent,
                 eksempel: x.data.eksempel ? await eksempelHtml(x.data.eksempel, x.data.utskrift, fag, `begreper.yaml ${x.id}`) : '',
                 fag: x.data.fag.length < alleFag.length ? fagAttributt(x.data.fag) : undefined,
-                sok: [x.data.begrep, x.data.engelsk ?? '', x.data.definisjon, x.data.iSprak?.js ?? '', x.data.iSprak?.python ?? ''].join(' ').toLowerCase(),
+                sok: [x.data.begrep, x.data.engelsk ?? '', ...x.data.sok, x.data.definisjon, x.data.iSprak?.js ?? '', x.data.iSprak?.python ?? ''].join(' ').toLowerCase(),
             };
         }),
 );
+
+/** Nivået, én gang når det er likt i fagene, ellers med fagnavnet: «Pensum i IT1», «Bra å vite i IT2». */
+function nivaTekst(niva: Record<string, string>): { fag?: string; tekst: string }[] {
+    const par = Object.entries(niva);
+    if (par.length === 0) return [{ tekst: b.nivaIkkeBestemt }];
+    if (new Set(par.map(([, n]) => n)).size === 1) return [{ tekst: b.nivaer[par[0][1]] }];
+    return par.map(([f, n]) => ({ fag: f, tekst: `${b.nivaer[n]} i ${fag.find((x) => x.id === f)!.data.kortnavn}` }));
+}
 
 const bokstaver = [...new Set(fagbegreper.map((x) => x.bokstav))];
 
@@ -73,6 +82,21 @@ const brodsmuler = [{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: b.tit
             <p class="begrep-treff" role="status" aria-live="polite"></p>
         </div>
 
+        <div class="begrep-valg bare-js">
+            <fieldset aria-describedby="niva-hjelp">
+                <legend>{b.visNiva}</legend>
+                <label><input type="radio" name="begrep-niva" value="alle" checked /> {b.alle}</label>
+                <label><input type="radio" name="begrep-niva" value="pensum" /> {b.nivaer.pensum}</label>
+                <label><input type="radio" name="begrep-niva" value="bra" /> {b.nivaer.bra}</label>
+            </fieldset>
+            <fieldset>
+                <legend>{b.rekkefolge}</legend>
+                <label><input type="radio" name="begrep-rekkefolge" value="alfabetisk" checked /> {b.alfabetisk}</label>
+                <label><input type="radio" name="begrep-rekkefolge" value="emne" /> {b.etterEmne}</label>
+            </fieldset>
+            <p id="niva-hjelp" class="hjelpetekst">{b.nivaHjelp}</p>
+        </div>
+
         <nav class="bokstavnav" aria-label={b.bokstaver}>
             <ul>
                 {
@@ -101,7 +125,7 @@ const brodsmuler = [{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: b.tit
                         {fagbegreper
                             .filter((x) => x.bokstav === l)
                             .map((x) => (
-                                <article class="begrep" id={`begrep-${x.id}`} data-fag={x.fag} data-sok={x.sok} aria-labelledby={`begrep-${x.id}-navn`}>
+                                <article class="begrep" id={`begrep-${x.id}`} data-fag={x.fag} data-sok={x.sok} data-emne={emneTittel(x.emne)} data-niva={JSON.stringify(x.niva)} aria-labelledby={`begrep-${x.id}-navn`}>
                                     <h4 id={`begrep-${x.id}-navn`}>{x.navn}</h4>
                                     {!x.godkjent && (
                                         <p class="utkast utkast-liten">
@@ -116,6 +140,12 @@ const brodsmuler = [{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: b.tit
                                     )}
                                     <p class="begrep-definisjon" set:html={x.definisjon} />
                                     <p class="begrep-fakta">
+                                        <span>
+                                            {b.niva}:{' '}
+                                            {nivaTekst(x.niva).map((n) => (
+                                                <span class="begrep-niva" data-fag={n.fag}>{n.tekst}</span>
+                                            ))}
+                                        </span>
                                         <span>
                                             {b.kilde}:{' '}
                                             {x.kilde.lenke ? (

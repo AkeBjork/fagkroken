@@ -153,3 +153,45 @@
     margin-top: var(--rom-5);
     font-weight: var(--tykkelse-halvfet);
 }
+
+/* Nivå og rekkefølge (B141). Uten JavaScript vises alt alfabetisk. */
+html:not(.js) .begrep-valg,
+.bokstavnav[hidden] {
+    display: none;
+}
+
+.begrep-valg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--rom-3) var(--rom-7);
+    margin-top: var(--rom-5);
+}
+
+.begrep-valg fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.begrep-valg legend {
+    padding: 0;
+    font-weight: var(--tykkelse-halvfet);
+}
+
+.begrep-valg label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rom-2);
+    min-height: var(--trykkflate);
+    margin-right: var(--rom-4);
+}
+
+.begrep-valg .hjelpetekst {
+    flex-basis: 100%;
+    max-width: var(--lesebredde);
+    margin: 0;
+}
+
+.begrep-niva + .begrep-niva::before {
+    content: ' · ';
+}

@@ -4,7 +4,7 @@ import Grunnside from '../../layouts/Grunnside.astro';
 import { hentInnhold, lenke } from '../../lib/innhold';
 import { liste, t } from '../../i18n';
 
-const { fag, emner } = await hentInnhold();
+const { fag, emner, bokkobling } = await hentInnhold();
 
 const felles = emner.filter((e) => e.data.type === 'standard' && e.data.fag.length > 1);
 const bareEttFag = (fagId: string, type: 'standard' | 'fordypning') =>
@@ -35,6 +35,26 @@ const brodsmuler = [{ tekst: t.meny.forsiden, href: lenke('/') }, { tekst: t.emn
                         <li><a href={lenke(`emner/${e.id}/`)}>{e.data.tittel}</a></li>
                     ))}
                 </ul>
+                <details class="oppgave-mer">
+                    <summary>{t.emner.bokrekkefolge(f.data.kortnavn)}</summary>
+                    <dl class="bokrekkefolge">
+                        {bokkobling
+                            .filter((k) => k.data.fag === f.id)
+                            .sort((a, b) => a.data.kapittel.localeCompare(b.data.kapittel, 'nb', { numeric: true }))
+                            .map((k) => (
+                                <div>
+                                    <dt>{t.emner.kapittel(k.data.kapittel)}</dt>
+                                    <dd>
+                                        <ul>
+                                            {k.data.emner.map((id) => (
+                                                <li><a href={lenke(`emner/${id}/`)}>{emner.find((e) => e.id === id)!.data.tittel}</a></li>
+                                            ))}
+                                        </ul>
+                                    </dd>
+                                </div>
+                            ))}
+                    </dl>
+                </details>
             </section>
         ))
     }

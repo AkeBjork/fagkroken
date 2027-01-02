@@ -91,6 +91,8 @@ const kodeord = defineCollection({
 });
 
 // Begrepslisten (B13, B13b). Godkjenningene ligger i src/data/godkjenninger.json (B105), kommentarene bare lokalt.
+const niva = z.enum(['pensum', 'bra']);
+
 const begreper = defineCollection({
     loader: file('src/data/begreper.yaml'),
     schema: z.object({
@@ -109,6 +111,10 @@ const begreper = defineCollection({
         }),
         fag: z.array(z.string()).min(1),
         emne: z.string(),
+        // Pensum eller bra å vite (B141), likt for alle fag eller ett nivå per fag. Mangler det, er nivået ikke bestemt.
+        niva: z.union([niva, z.object({ it1: niva, it2: niva })]).optional(),
+        // Andre ord som søket finner, uten at de vises.
+        sok: z.array(z.string()).default([]),
         // Lenke til en bredere forklaring, skrevet som emne/underemne.
         lesMer: z.string().regex(/^[a-z0-9-]+\/[a-z0-9-]+$/).optional(),
         eksempel: eksempel.optional(),

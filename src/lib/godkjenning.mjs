@@ -89,6 +89,7 @@ export function alleTing(rot = process.cwd()) {
                 definisjon: b.definisjon,
                 ...(b.iSprak ? { iSprak: b.iSprak } : {}),
                 kilde: b.kilde,
+                ...(b.niva ? { niva: b.niva } : {}),
             }),
         });
         if (b.eksempel) {

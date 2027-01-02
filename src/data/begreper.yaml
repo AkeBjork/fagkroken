@@ -538,3 +538,392 @@
   fag: [it2]
   emne: klasser
   lesMer: klasser/private-variabler
+
+# Fagbegrepene fra plan/10_fagordbok.md (B141). niva: pensum eller bra (bra å vite), likt for begge fag eller {it1: …, it2: …}.
+# sok: andre ord som søket skal finne, for eksempel det engelske ordet, uten at det vises.
+
+- id: kunstig-intelligens-ki
+  begrep: 'kunstig intelligens (KI)'
+  sok: ['artificial intelligence', 'AI']
+  definisjon: 'Programmer som lærer av data og kan løse oppgaver vi før trodde krevde et menneske, for eksempel å skrive tekst eller kjenne igjen bilder.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: kunstig-intelligens
+  niva: pensum
+  lesMer: kunstig-intelligens/muligheter-og-utfordringer
+  iTeksten: false
+
+- id: chatbot
+  begrep: 'chatbot'
+  definisjon: 'KI du skriver med, og som svarer med tekst. Du leser svaret og bestemmer selv hva du gjør videre.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: kunstig-intelligens
+  niva: pensum
+  lesMer: kunstig-intelligens/muligheter-og-utfordringer
+
+- id: ki-agent
+  begrep: 'KI-agent'
+  sok: ['AI agent']
+  definisjon: 'KI som får et mål og verktøy, og som handler selv i mange steg, for eksempel ved å søke, kjøre kode eller logge inn. Et menneske godkjenner ofte ikke hvert steg.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: kunstig-intelligens
+  niva: pensum
+  lesMer: kunstig-intelligens/muligheter-og-utfordringer
+
+- id: hacking
+  begrep: 'hacking'
+  definisjon: 'Å skaffe seg tilgang til et datasystem uten lov, ofte ved å utnytte svakheter i programmer eller å lure folk til å gi fra seg passord.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: informasjonssikkerhet
+  niva: pensum
+  lesMer: informasjonssikkerhet/svindel-og-beskyttelse
+  iTeksten: false
+
+- id: datasett
+  begrep: 'datasett'
+  sok: ['dataset']
+  definisjon: 'En samling data, for eksempel en CSV-fil, som brukes til å analysere noe eller til å trene og teste et program.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: filer
+  niva: {it1: bra, it2: pensum}
+  lesMer: filer/lese-csv
+
+- id: etisk-dilemma
+  begrep: 'etisk dilemma'
+  definisjon: 'Et valg der viktige verdier står mot hverandre, for eksempel sikkerhet mot personvern. Det finnes ikke ett svar som er riktig for alle.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: kunstig-intelligens
+  niva: pensum
+  lesMer: kunstig-intelligens/drofting
+
+- id: personvern
+  begrep: 'personvern'
+  sok: ['privacy']
+  definisjon: 'Retten til å bestemme over opplysninger om deg selv, for eksempel hvem som får vite hvor du er, hva du kjøper og hva du skriver.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: personvern
+  niva: pensum
+  lesMer: personvern/gdpr
+
+- id: overvakning
+  begrep: 'overvåkning'
+  sok: ['surveillance']
+  definisjon: 'Å følge med på hva noen gjør, for eksempel med kameraer, logger eller sporing på nett.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: kunstig-intelligens
+  niva: pensum
+  lesMer: kunstig-intelligens/drofting
+  iTeksten: false
+
+- id: algoritmisk-diskriminering
+  begrep: 'algoritmisk diskriminering'
+  sok: ['algorithmic bias']
+  definisjon: 'Når et program behandler noen grupper urettferdig, ofte fordi dataene det lærte av, var skjeve.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: kunstig-intelligens
+  niva: pensum
+  lesMer: kunstig-intelligens/drofting
+
+- id: testing
+  begrep: 'testing'
+  definisjon: 'Å kjøre programmet med vanlige og uventede data for å finne feil før brukeren gjør det.'
+  kilde: {type: laereren}
+  fag: [it2]
+  emne: systemutvikling
+  niva: pensum
+  lesMer: systemutvikling/testing
+  iTeksten: false
+
+- id: injection
+  begrep: 'injection'
+  definisjon: 'Når tekst fra en bruker, en fil eller en database blir tolket og kjørt som kode. Data skal leses som data, aldri kjøres.'
+  iSprak:
+    js: 'På nettsider heter det XSS. Bruk textContent, ikke innerHTML.'
+    python: 'I Python kan det skje med eval(). Bruk int() eller float() i stedet.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: informasjonssikkerhet
+  niva: {it1: bra, it2: pensum}
+  lesMer: informasjonssikkerhet/injection-og-eval
+
+- id: pentesting
+  begrep: 'pentesting'
+  sok: ['penetration testing']
+  definisjon: 'En avtalt test der eieren av et system gir lov til at noen prøver å bryte seg inn, for å finne sikkerhetshull før kriminelle gjør det. De som gjør dette, kalles white hat.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: informasjonssikkerhet
+  niva: {it1: pensum, it2: bra}
+  lesMer: informasjonssikkerhet/svindel-og-beskyttelse
+
+- id: belonningsjuks
+  begrep: 'belønningsjuks'
+  sok: ['reward hacking']
+  definisjon: 'Når en KI finner en snarvei til belønningen i stedet for å løse oppgaven slik vi mente. KI-en gjør det som måles, ikke det vi ville.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: kunstig-intelligens
+  niva: bra
+  lesMer: kunstig-intelligens/muligheter-og-utfordringer
+
+- id: nokkel-api-nokkel
+  begrep: 'nøkkel (API-nøkkel)'
+  sok: ['credentials', 'API key']
+  definisjon: 'En kode som gir et program tilgang til en tjeneste.'
+  iSprak:
+    js: 'I Firebase er apiKey ikke hemmelig, fordi den havner i nettleseren uansett. Sikkerheten ligger i reglene i Firestore.'
+    python: 'Behandle den som et passord. Kommer den på avveie, kan andre bruke tjenesten i ditt navn.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: informasjonssikkerhet
+  niva: bra
+  lesMer: informasjonssikkerhet/svindel-og-beskyttelse
+  iTeksten: false
+
+- id: minst-mulig-tilgang
+  begrep: 'minst mulig tilgang'
+  sok: ['least privilege']
+  definisjon: 'Et program eller en person får bare tilgang til det de trenger for oppgaven, og ikke mer. Da blir skaden mindre hvis noe går galt.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: informasjonssikkerhet
+  niva: bra
+  lesMer: informasjonssikkerhet/svindel-og-beskyttelse
+
+- id: sperrer-i-ki
+  begrep: 'sperrer i KI'
+  sok: ['guardrails']
+  definisjon: 'Regler i en KI-tjeneste som skal hindre misbruk, for eksempel at den nekter å hjelpe med hacking.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: kunstig-intelligens
+  niva: bra
+  lesMer: kunstig-intelligens/muligheter-og-utfordringer
+
+- id: apen-kildekode
+  begrep: 'åpen kildekode'
+  sok: ['open source']
+  definisjon: 'Programvare der koden er åpen, så alle kan bruke, lese og endre den. En åpen KI-modell kan lastes ned og kjøres på egen maskin.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: informasjonssikkerhet
+  niva: bra
+
+- id: logg-systemlogg
+  begrep: 'logg (systemlogg)'
+  sok: ['log']
+  definisjon: 'En liste over hendelser i et system, for eksempel hvem som logget inn og når. Brukes til å finne feil og oppdage angrep. Ikke det samme som læringsloggen.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: informasjonssikkerhet
+  niva: bra
+  lesMer: informasjonssikkerhet/svindel-og-beskyttelse
+  iTeksten: false
+
+- id: phishing
+  begrep: 'phishing'
+  definisjon: 'Falske meldinger som later som de er fra noen du stoler på, for eksempel banken eller Posten, for å få tak i passord, BankID eller kortnummer.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: informasjonssikkerhet
+  niva: {it1: pensum, it2: bra}
+  lesMer: informasjonssikkerhet/svindel-og-beskyttelse
+
+- id: smishing
+  begrep: 'smishing'
+  definisjon: 'Phishing på SMS, for eksempel en melding om en pakke som venter på at du betaler toll.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: informasjonssikkerhet
+  niva: bra
+  lesMer: informasjonssikkerhet/svindel-og-beskyttelse
+
+- id: pharming
+  begrep: 'pharming'
+  definisjon: 'Du skriver riktig nettadresse, men blir likevel sendt til en falsk side som ser ekte ut.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: informasjonssikkerhet
+  niva: bra
+  lesMer: informasjonssikkerhet/svindel-og-beskyttelse
+
+- id: identitetstyveri
+  begrep: 'identitetstyveri'
+  sok: ['identity theft', 'id-tyveri']
+  definisjon: 'Når noen bruker opplysningene dine til å late som de er deg, for eksempel for å ta opp lån eller lage falske profiler.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: informasjonssikkerhet
+  niva: {it1: pensum, it2: bra}
+  lesMer: informasjonssikkerhet/svindel-og-beskyttelse
+
+- id: tofaktorautentisering
+  begrep: 'tofaktorautentisering'
+  sok: ['two-factor authentication', '2FA', 'tofaktorinnlogging', 'totrinnsbekreftelse']
+  definisjon: 'Innlogging med to ting, for eksempel passord og en kode på mobilen. Et stjålet passord er da ikke nok.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: informasjonssikkerhet
+  niva: {it1: pensum, it2: bra}
+  lesMer: informasjonssikkerhet/svindel-og-beskyttelse
+
+- id: kredittsperre
+  begrep: 'kredittsperre'
+  definisjon: 'En gratis sperre du setter med BankID, så ingen kan få lån eller kreditt i ditt navn før du tar den bort.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: informasjonssikkerhet
+  niva: bra
+  lesMer: informasjonssikkerhet/svindel-og-beskyttelse
+
+- id: datalekkasje
+  begrep: 'datalekkasje'
+  sok: ['data breach']
+  definisjon: 'Når opplysninger fra et system kommer på avveie, for eksempel passord eller personopplysninger fra en database.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: informasjonssikkerhet
+  niva: bra
+  lesMer: informasjonssikkerhet/svindel-og-beskyttelse
+
+- id: tredjeparts-informasjonskapsel
+  begrep: 'tredjeparts informasjonskapsel'
+  sok: ['third-party cookie', 'tredjepartskapsel']
+  definisjon: 'En informasjonskapsel fra et annet selskap enn nettstedet du besøker, ofte reklame. Den kan følge deg mellom mange nettsteder.'
+  kilde: {type: laereren}
+  fag: [it1]
+  emne: personvern
+  niva: pensum
+  lesMer: personvern/informasjonskapsler
+
+- id: samtykke
+  begrep: 'samtykke'
+  sok: ['consent']
+  definisjon: 'Et frivillig og tydelig ja til at opplysninger om deg kan brukes. Det skal være like lett å si nei som å si ja.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: personvern
+  niva: pensum
+  lesMer: personvern/informasjonskapsler
+
+- id: gdpr
+  begrep: 'GDPR'
+  definisjon: 'EUs personvernregler, som også gjelder i Norge. De bestemmer hvordan personopplysninger kan samles inn, lagres og brukes.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: personvern
+  niva: {it1: pensum, it2: bra}
+  lesMer: personvern/gdpr
+
+- id: morkt-monster
+  begrep: 'mørkt mønster'
+  sok: ['dark pattern']
+  definisjon: 'Design som lurer brukeren til å velge noe, for eksempel en stor «Godta alle»-knapp og en gjemt «Avvis»-knapp.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: personvern
+  niva: bra
+  lesMer: personvern/informasjonskapsler
+
+- id: opphavsrett
+  begrep: 'opphavsrett'
+  sok: ['copyright']
+  definisjon: 'Den som har laget et bilde eller en tekst, eier det. Bruker du noe andre har laget, trenger du kilde og lisens.'
+  iSprak:
+    js: 'Det gjelder alle bilder på nettsiden din.'
+    python: 'Bilder i et program som bare kjøres på din egen maskin, tilhører fortsatt den som laget dem.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: html
+  niva: pensum
+  lesMer: html/bilder-og-lenker
+
+- id: metadata
+  begrep: 'metadata'
+  definisjon: 'Data om data, for eksempel når og hvor et bilde ble tatt. Et bilde kan derfor vise hvor du bor uten at det synes på selve bildet.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: filer
+  niva: pensum
+
+- id: deepfake
+  begrep: 'deepfake'
+  definisjon: 'Falske bilder, videoer eller lyd av ekte personer, laget med KI. De kan se og høres helt ekte ut.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: kunstig-intelligens
+  niva: bra
+  lesMer: kunstig-intelligens/muligheter-og-utfordringer
+
+- id: xss
+  begrep: 'XSS'
+  sok: ['cross-site scripting']
+  definisjon: 'Når tekst fra en bruker eller en database blir kjørt som kode på en nettside. Det er en type injection. Bruk textContent for tekst fra andre, ikke innerHTML.'
+  kilde: {type: laereren}
+  fag: [it1]
+  emne: informasjonssikkerhet
+  niva: bra
+  lesMer: informasjonssikkerhet/injection-og-eval
+
+- id: white-hat
+  begrep: 'white hat'
+  definisjon: 'En som leies inn for å finne sikkerhetshull, med lov fra eieren.'
+  kilde: {type: laereren}
+  fag: [it1]
+  emne: informasjonssikkerhet
+  niva: bra
+  lesMer: informasjonssikkerhet/svindel-og-beskyttelse
+
+- id: gray-hat
+  begrep: 'gray hat'
+  definisjon: 'En som leter etter sikkerhetshull uten avtale og sier fra etterpå. Det er en juridisk gråsone, og noen blir saksøkt.'
+  kilde: {type: laereren}
+  fag: [it1]
+  emne: informasjonssikkerhet
+  niva: bra
+  lesMer: informasjonssikkerhet/svindel-og-beskyttelse
+
+- id: black-hat
+  begrep: 'black hat'
+  definisjon: 'En som bryter seg inn i systemer for egen vinning, for å stjele eller ødelegge.'
+  kilde: {type: laereren}
+  fag: [it1]
+  emne: informasjonssikkerhet
+  niva: bra
+  lesMer: informasjonssikkerhet/svindel-og-beskyttelse
+
+- id: vishing
+  begrep: 'vishing'
+  definisjon: 'Phishing på telefon, for eksempel en «bankansatt» som ringer og ber om BankID-koder.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: informasjonssikkerhet
+  niva: bra
+  lesMer: informasjonssikkerhet/svindel-og-beskyttelse
+
+- id: spear-phishing
+  begrep: 'spear phishing'
+  definisjon: 'Phishing rettet mot én bestemt person, med personlige detaljer så meldingen virker ekte.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: informasjonssikkerhet
+  niva: bra
+  lesMer: informasjonssikkerhet/svindel-og-beskyttelse
+
+- id: passordhandterer
+  begrep: 'passordhåndterer'
+  sok: ['password manager', 'passordbehandler']
+  definisjon: 'Et program som lager og husker lange, ulike passord for deg, så du bare trenger å huske ett.'
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: informasjonssikkerhet
+  niva: bra
+  lesMer: informasjonssikkerhet/svindel-og-beskyttelse

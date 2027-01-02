@@ -831,6 +831,14 @@ main td code {
         padding-inline: var(--rom-2);
     }
 
+    main :is(th, td):first-child {
+        padding-left: 0;
+    }
+
+    main :is(th, td):last-child {
+        padding-right: 0;
+    }
+
     main td code {
         white-space: normal;
     }
@@ -1057,6 +1065,26 @@ main td code {
     font-family: var(--skrift-tekst);
     font-size: 16px;
     fill: var(--blekk);
+}
+
+/* Emnene i lærebokas rekkefølge (B11). */
+.bokrekkefolge > div {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: var(--rom-3);
+    padding: var(--rom-2) 0;
+    border-bottom: var(--strek-bredde) solid var(--rute);
+}
+
+.bokrekkefolge dt {
+    font-weight: var(--tykkelse-halvfet);
+}
+
+.bokrekkefolge dd,
+.bokrekkefolge ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 /* Bilder av grafer og spill, laget av kodeeksemplene. */

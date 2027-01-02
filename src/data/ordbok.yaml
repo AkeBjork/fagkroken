@@ -819,3 +819,8 @@
 - {id: sharedCount, en: [shared, count], nb: [antall, felles]}
 - {id: dog, en: [dog], nb: [hund]}
 - {id: largestPath, en: [largest, path], nb: [storste, sti]}
+- {id: userText, en: [user, text], nb: [bruker, tekst]}
+- {id: allowedChoices, en: [allowed, choices], nb: [lovlige, valg]}
+- {id: allowedActions, en: [allowed, actions], nb: [lovlige, handlinger]}
+- {id: calculate, en: [calculate], nb: [regn, ut]}
+- {id: readCommand, en: [read, command], nb: [les, kommando]}

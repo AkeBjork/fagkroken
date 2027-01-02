@@ -10,9 +10,10 @@ export const nb = {
         hovedmeny: 'Hovedmeny',
         forsiden: 'Forsiden',
         emner: 'Emner',
-        begreper: 'Begreper',
+        begreper: 'Fagbegreper',
         kiHjelp: 'KI-hjelp',
         installering: 'Installering',
+        om: 'Om siden',
         innstillinger: 'Innstillinger',
         visFag: 'Vis fag',
         minstEttFag: 'Minst ett fag må være valgt.',
@@ -117,6 +118,8 @@ export const nb = {
         bareMerke: (fag: string) => `(bare ${fag})`,
         kommerSenere: 'kommer senere',
         iLaereboka: 'I læreboka',
+        bokrekkefolge: (fag: string) => `${fag} i lærebokas rekkefølge`,
+        kapittel: (nr: string) => `Kapittel ${nr}`,
         og: 'og',
     },
 
@@ -185,16 +188,65 @@ export const nb = {
         iEmnet: 'Øvingsoppgaver i emnet',
     },
 
+    // Om siden (B16).
+    om: {
+        tittel: 'Om siden',
+        undertittel: 'Hvordan Fagkroken er laget, og hva KI har gjort.',
+        deler: [
+            {
+                tittel: 'Hvem står bak?',
+                avsnitt: ['Fagkroken er laget av en lærer i Informasjonsteknologi 1 og 2. Siden er et tillegg til undervisningen og læreboka, ikke en erstatning.'],
+            },
+            {
+                tittel: 'Hva har KI gjort?',
+                avsnitt: [
+                    'Læreren har planlagt siden, bestemt innholdet og reglene, og gitt tilbakemeldinger underveis. KI har skrevet det meste av koden og utkastene til tekster, oppgaver og quiz.',
+                    'Tekst som læreren ikke har lest og godkjent ennå, er merket på siden. Endres en godkjent tekst, kommer merket tilbake til læreren har lest den på nytt.',
+                ],
+                punkter: [
+                    'KI-modeller: Claude Opus 5.5 og Claude Opus 5.6 fra Anthropic',
+                    'Verktøy: VS Code og Claude Code',
+                    'Nettsiden er bygget med Astro og publisert med GitHub Pages',
+                ],
+            },
+            {
+                tittel: 'Hvordan blir innholdet sjekket?',
+                avsnitt: [
+                    'Kodeeksempler som kan kjøres automatisk, blir kjørt før hver publisering, og utskriften sammenlignes med det som står på siden. Hver emneside sjekkes også på mobil og PC, og for vanlige feil i universell utforming.',
+                    'Det kan likevel være feil. Stemmer noe ikke med læreboka eller det du har lært i timen, så spør læreren din.',
+                ],
+            },
+            {
+                tittel: 'Hva lagres om deg?',
+                avsnitt: [
+                    'Siden har ingen innlogging, ingen reklame og ingen sporing. Valgene dine, for eksempel fag og mørk modus, lagres bare i nettleseren på din egen maskin.',
+                    'Siden ligger hos GitHub. De kan logge teknisk informasjon, som IP-adressen til dem som besøker siden. Læreren har ikke tilgang til den.',
+                ],
+            },
+        ] as { tittel: string; avsnitt: string[]; punkter?: string[] }[],
+        versjon: 'Versjon',
+        versjonTekst: (versjon: string, dato: string) => `Versjon ${versjon}, sist oppdatert ${dato}.`,
+    },
+
     // Begrepslisten (B13, B109-B112).
     begreper: {
-        tittel: 'Begreper',
-        undertittel: 'Fagbegreper og kodeord i IT1 og IT2, forklart med egne ord.',
+        tittel: 'Fagbegreper',
+        undertittel: 'Begreper og kodeord i IT1 og IT2, forklart med egne ord.',
         sok: 'Søk i begrepene',
         sokHjelp: 'Søket ser i begrepet, den engelske termen og forklaringen.',
         treff: (antall: number) => (antall === 1 ? '1 treff' : `${antall} treff`),
         ingenTreff: 'Ingen begreper passer med søket.',
         bokstaver: 'Bokstaver',
-        fagbegreper: 'Fagbegreper',
+        fagbegreper: 'Begreper',
+        visNiva: 'Vis',
+        alle: 'Alle',
+        niva: 'Nivå',
+        nivaer: { pensum: 'Pensum', bra: 'Bra å vite' } as Record<string, string>,
+        nivaIkkeBestemt: 'ikke bestemt ennå',
+        nivaHjelp: 'Pensum: kan komme som spørsmål på eksamen. Bra å vite: fint å kunne bruke, men du blir ikke spurt direkte. Begreper uten nivå vises alltid.',
+        rekkefolge: 'Rekkefølge',
+        alfabetisk: 'Alfabetisk',
+        etterEmne: 'Etter emne',
         kodeord: 'Kodeord',
         kilde: 'Kilde',
         kilder: { laereboka: 'Læreboka', udir: 'Udir og læreplanen', dokumentasjon: 'Dokumentasjon', laereren: 'Læreren' } as Record<string, string>,

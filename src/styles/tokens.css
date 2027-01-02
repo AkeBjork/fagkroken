@@ -44,7 +44,7 @@
     --str-tekst: 1.125rem;
     --str-h3: 1.25rem;
     --str-h2: 1.625rem;
-    --str-h1: clamp(2.125rem, 1.5rem + 2.6vw, 3.25rem);
+    --str-h1: clamp(1.9rem, 1.5rem + 2.6vw, 3.25rem);
     --str-bitte: 0.8125rem; /* små merker, for eksempel «kommer» */
     --str-kode: 0.9375rem;
     --str-kode-liten: 0.875rem; /* kode på mobil */

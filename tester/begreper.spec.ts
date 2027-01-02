@@ -9,9 +9,9 @@ test.beforeEach(async ({ page }) => {
 test('begrepslisten finnes i hovedmenyen', async ({ page }) => {
     await page.goto('emner/');
     await page.getByRole('button', { name: 'Meny' }).click();
-    await page.getByRole('navigation', { name: 'Hovedmeny' }).getByRole('link', { name: 'Begreper' }).click();
+    await page.getByRole('navigation', { name: 'Hovedmeny' }).getByRole('link', { name: 'Fagbegreper' }).click();
     await expect(page).toHaveURL(/\/begreper\/$/);
-    await expect(page.getByRole('heading', { level: 1, name: 'Begreper' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Fagbegreper' })).toBeVisible();
 });
 
 test('fagbegrepene står alfabetisk, med engelsk term i parentes', async ({ page }) => {
@@ -83,4 +83,33 @@ test('språkdelen av en definisjon følger fagvelgeren (B108)', async ({ page })
     const kropp = page.locator('#begrep-lokkekropp .begrep-definisjon');
     await expect(kropp).toContainText('mellom { og }', { useInnerText: true });
     await expect(kropp).not.toContainText('rykket inn', { useInnerText: true });
+});
+
+test('nivåfilteret følger faget og viser begreper uten nivå (B141)', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('fagkroken-skjulte-fag', '["it2"]'));
+    await page.goto('begreper/');
+    await page.getByRole('radio', { name: 'Pensum' }).check();
+    await expect(page.locator('#begrep-phishing')).toBeVisible();
+    // Datasett er pensum bare i IT2, som er skjult her.
+    await expect(page.locator('#begrep-datasett')).toBeHidden();
+    await expect(page.locator('#begrep-lokke')).toBeVisible();
+    await page.getByRole('radio', { name: 'Bra å vite' }).check();
+    await expect(page.locator('#begrep-datasett')).toBeVisible();
+    await expect(page.locator('#begrep-phishing')).toBeHidden();
+});
+
+test('begrepene kan sorteres etter emne og tilbake (B141)', async ({ page }) => {
+    await page.getByRole('radio', { name: 'Etter emne' }).check();
+    await expect(page.getByRole('navigation', { name: 'Bokstaver' })).toBeHidden();
+    const gruppe = page.getByRole('region', { name: 'Informasjonssikkerhet' });
+    await expect(gruppe.locator('#begrep-injection')).toBeVisible();
+    await page.getByRole('radio', { name: 'Alfabetisk' }).check();
+    await expect(page.getByRole('region', { name: 'I', exact: true }).locator('#begrep-injection')).toBeVisible();
+    await expect(gruppe).toBeHidden();
+});
+
+test('søket finner det engelske ordet selv om det ikke vises', async ({ page }) => {
+    await page.getByLabel('Søk i begrepene').fill('surveillance');
+    await expect(page.locator('#begrep-overvakning')).toBeVisible();
+    await expect(page.locator('.begrep-treff')).toHaveText('1 treff');
 });

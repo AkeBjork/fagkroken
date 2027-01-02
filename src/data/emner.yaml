@@ -253,6 +253,16 @@
     - { id: muligheter-og-utfordringer, tittel: Muligheter og utfordringer }
     - { id: drofting, tittel: Drøfting }
 
+# Lagd for fagbegrepene (B141). Ingen bokkobling.
+- id: informasjonssikkerhet
+  tittel: Informasjonssikkerhet
+  kode: false
+  fag: [it1, it2]
+  type: standard
+  underemner:
+    - { id: svindel-og-beskyttelse, tittel: Svindel og beskyttelse }
+    - { id: injection-og-eval, tittel: Injection og eval }
+
 # Fordypning (ingen bokkobling)
 
 - id: statemanager

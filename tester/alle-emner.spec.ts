@@ -15,8 +15,9 @@ for (const underside of undersider) {
     for (const steg of ['', 'oppgaver/']) {
         const sti = underside + steg;
         test(`${sti} er hel og tilgjengelig`, async ({ page }) => {
-            // 360 piksler er den smaleste vanlige mobilen. Det gir også rom for at skriften er litt bredere på andre maskiner.
-            if (test.info().project.name === 'mobil') await page.setViewportSize({ width: 360, height: 800 });
+            // 360 piksler er den smaleste vanlige mobilen. Skriften er litt bredere på GitHub (Linux) enn på Windows,
+            // så her kreves 12 piksler ekstra plass. Da oppdages feilen før opplasting.
+            if (test.info().project.name === 'mobil') await page.setViewportSize({ width: process.env.CI ? 360 : 348, height: 800 });
             const svar = await page.goto(sti);
             expect(svar?.status()).toBe(200);
             // Løsningene er lukket til vanlig, men skal også få plass.
