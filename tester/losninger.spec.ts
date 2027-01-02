@@ -96,7 +96,7 @@ const utenKode = new Set<string>(
     parse(readFileSync(join(process.cwd(), 'src', 'data', 'emner.yaml'), 'utf-8')).filter((e: { kode?: boolean }) => e.kode === false).map((e: { id: string }) => e.id),
 );
 // Emner der noen oppgaver bare har et skriftlig svar.
-for (const id of ['html', 'css', 'universell-utforming']) utenKode.add(id);
+for (const id of ['html', 'css', 'universell-utforming', 'personvern']) utenKode.add(id);
 const topp = (md: string) => parse(md.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '') ?? {};
 const rydd = (t: string) => t.replace(/\r\n/g, '\n').replace(/\s+$/, '');
 

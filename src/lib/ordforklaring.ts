@@ -47,7 +47,7 @@ function former(ord: string): string[] {
 const tegnFor = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // Ord inni disse elementene blir aldri knapper.
-const hoppOver = new Set(['a', 'button', 'code', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'summary', 'label', 'legend', 'script', 'style', 'template', 'figcaption']);
+const hoppOver = new Set(['a', 'button', 'code', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'summary', 'label', 'legend', 'script', 'style', 'template', 'figcaption', 'svg']);
 
 /** Fagene som bruker språket, som verdi til data-fag, eller ingenting når alle fagene bruker det. */
 export function fagForSprak(sprak: Sprak, fag: Fag[]): string | undefined {

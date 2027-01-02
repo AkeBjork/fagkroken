@@ -412,3 +412,48 @@
   fag: [it1]
   emne: universell-utforming
   lesMer: universell-utforming/planlegging
+
+- id: objekt-js
+  begrep: objekt (JavaScript)
+  engelsk: object
+  definisjon: En samling av opplysninger der hver verdi har et navn, kalt en nøkkel.
+  kilde: {type: dokumentasjon, tekst: MDN, lenke: 'https://developer.mozilla.org/en-US/docs/Glossary/Object'}
+  fag: [it1]
+  emne: objekter
+  lesMer: objekter/nokler-og-verdier
+
+- id: dom
+  begrep: DOM
+  engelsk: Document Object Model
+  definisjon: Nettleserens modell av siden, som JavaScript kan lese og endre.
+  kilde: {type: dokumentasjon, tekst: MDN, lenke: 'https://developer.mozilla.org/en-US/docs/Glossary/DOM'}
+  fag: [it1]
+  emne: interaktive-nettsider
+  lesMer: interaktive-nettsider/dom
+
+- id: hendelse
+  begrep: hendelse
+  engelsk: event
+  definisjon: Noe som skjer på siden, og som koden kan reagere på, for eksempel et klikk.
+  kilde: {type: dokumentasjon, tekst: MDN, lenke: 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events'}
+  fag: [it1]
+  emne: interaktive-nettsider
+  lesMer: interaktive-nettsider/hendelser
+
+- id: informasjonskapsel
+  begrep: informasjonskapsel
+  engelsk: cookie
+  definisjon: En liten tekst nettstedet lagrer i nettleseren, og som sendes tilbake ved neste besøk.
+  kilde: {type: dokumentasjon, tekst: MDN, lenke: 'https://developer.mozilla.org/en-US/docs/Glossary/Cookie'}
+  fag: [it1]
+  emne: personvern
+  lesMer: personvern/informasjonskapsler
+
+- id: personopplysning
+  begrep: personopplysning
+  engelsk: personal data
+  definisjon: En opplysning som kan knyttes til en bestemt person.
+  kilde: {type: dokumentasjon, tekst: Datatilsynet, lenke: 'https://www.datatilsynet.no'}
+  fag: [it1]
+  emne: personvern
+  lesMer: personvern/gdpr

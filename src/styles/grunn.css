@@ -818,6 +818,13 @@ main td code {
     white-space: nowrap;
 }
 
+/* På smale skjermer kan kode i tabeller deles ved mellomrom og brytepunktene fra medBrytepunkter(). */
+@media (max-width: 40rem) {
+    main td code {
+        white-space: normal;
+    }
+}
+
 /* Stegraden øverst i et underemne (B133): 1 Forklaring, 2 Øvingsoppgaver, 3 Test deg selv.
    Steget du er på har fylt nummer og fet skrift, ikke bare farge. */
 .stegrad {

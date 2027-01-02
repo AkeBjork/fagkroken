@@ -279,3 +279,18 @@ export function lenke(sti: string): string {
     const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     return `${base}/${sti.replace(/^\//, '')}`;
 }
+
+/**
+ * Legger usynlige brytepunkter (<wbr>) i kode i tabeller, så lange kodebiter får plass på mobil uten å deles midt i et ord.
+ * Kjøres til slutt, fordi ordforklaringene kjenner igjen koden på teksten.
+ */
+export function medBrytepunkter(html: string): string {
+    return html.replace(/<t([dh])([^>]*)>([\s\S]*?)<\/t\1>/g, (_alt, t: string, attr: string, celle: string) => {
+        const ny = celle.replace(/<code[^>]*>[\s\S]*?<\/code>/g, (kode) =>
+            kode.replace(/>([^<]+)/g, (_b, tekst: string) =>
+                '>' + tekst.replace(/(?<=[\w)\]])\.(?=\w)|(?:\((?!\))|=(?!=)|_(?=\w)|:(?=\w))/g, (tegn) => (tegn === '.' ? '<wbr>.' : `${tegn}<wbr>`)),
+            ),
+        );
+        return `<t${t}${attr}>${ny}</t${t}>`;
+    });
+}

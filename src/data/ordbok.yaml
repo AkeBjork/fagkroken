@@ -341,3 +341,117 @@
 - {id: roundCount, en: [round, count], nb: [antall, runder]}
 - {id: boardEl, en: [board, el], nb: [brett, element]}
 - {id: squareEl, en: [square, el], nb: [rute, element]}
+- {id: plant, en: [plant], nb: [plante]}
+- {id: needsWater, en: [needs, water], nb: [trenger, vann]}
+- {id: room, en: [room], nb: [rom]}
+- {id: drink, en: [drink], nb: [drikke]}
+- {id: song, en: [song], nb: [sang]}
+- {id: artist, en: [artist], nb: [artist]}
+- {id: isFavorite, en: [is, favorite], nb: [er, favoritt]}
+- {id: vote, en: [vote], nb: [stemme]}
+- {id: option, en: [option], nb: [forslag]}
+- {id: dictionary, en: [dictionary], nb: [ordliste]}
+- {id: translate, en: [translate], nb: [oversett]}
+- {id: translated, en: [translated], nb: [oversatt]}
+- {id: movies, en: [movies], nb: [filmer]}
+- {id: rating, en: [rating], nb: [vurdering]}
+- {id: players, en: [players], nb: [spillere]}
+- {id: showTopThree, en: [show, top, three], nb: [vis, topp, tre]}
+- {id: questions, en: [questions], nb: [spoersmaal]}
+- {id: answers, en: [answers], nb: [svarene]}
+- {id: correctIndex, en: [correct, index], nb: [riktig, indeks]}
+- {id: questionIndex, en: [question, index], nb: [spoersmaalindeks]}
+- {id: answerIndex, en: [answer, index], nb: [svarindeks]}
+- {id: choices, en: [choices], nb: [valgene]}
+- {id: chosenText, en: [chosen, text], nb: [valgt, tekst]}
+- {id: dishes, en: [dishes], nb: [retter]}
+- {id: imageEl, en: [image, el], nb: [bilde, element]}
+- {id: statusEl, en: [status, el], nb: [status, element]}
+- {id: hour, en: [hour], nb: [time]}
+- {id: dishesEl, en: [dishes, el], nb: [retter, element]}
+- {id: cardEl, en: [card, el], nb: [kort, element]}
+- {id: priceEl, en: [price, el], nb: [pris, element]}
+- {id: mountains, en: [mountains], nb: [fjell]}
+- {id: county, en: [county], nb: [fylke]}
+- {id: bodyEl, en: [body, el], nb: [tabellkropp, element]}
+- {id: addCell, en: [add, cell], nb: [legg, til, celle]}
+- {id: rowEl, en: [row, el], nb: [rad, element]}
+- {id: cellEl, en: [cell, el], nb: [celle, element]}
+- {id: showMountains, en: [show, mountains], nb: [vis, fjell]}
+- {id: highestIndex, en: [highest, index], nb: [hoyeste, indeks]}
+- {id: nameText, en: [name, text], nb: [navnetekst]}
+- {id: countEl, en: [count, el], nb: [antall, element]}
+- {id: addOne, en: [add, one], nb: [legg, til, en]}
+- {id: choiceEl, en: [choice, el], nb: [valg, element]}
+- {id: buttons, en: [buttons], nb: [knapper]}
+- {id: showColor, en: [show, color], nb: [vis, farge]}
+- {id: playerEl, en: [player, el], nb: [spiller, element]}
+- {id: movePlayer, en: [move, player], nb: [flytt, spiller]}
+- {id: timeEl, en: [time, el], nb: [tid, element]}
+- {id: countDown, en: [count, down], nb: [tell, ned]}
+- {id: timer, en: [timer], nb: [tidtaker]}
+- {id: infoEl, en: [info, el], nb: [info, element]}
+- {id: infoButtonEl, en: [info, button, el], nb: [infoknapp, element]}
+- {id: toggleInfo, en: [toggle, info], nb: [bytt, info]}
+- {id: minusEl, en: [minus, el], nb: [minus, element]}
+- {id: plusEl, en: [plus, el], nb: [pluss, element]}
+- {id: showCount, en: [show, count], nb: [vis, antall]}
+- {id: addTicket, en: [add, ticket], nb: [legg, til, billett]}
+- {id: removeTicket, en: [remove, ticket], nb: [fjern, billett]}
+- {id: images, en: [images], nb: [bilder]}
+- {id: file, en: [file], nb: [fil]}
+- {id: description, en: [description], nb: [beskrivelse]}
+- {id: previousEl, en: [previous, el], nb: [forrige, element]}
+- {id: nextEl, en: [next, el], nb: [neste, element]}
+- {id: showImage, en: [show, image], nb: [vis, bilde]}
+- {id: showNext, en: [show, next], nb: [vis, neste]}
+- {id: showPrevious, en: [show, previous], nb: [vis, forrige]}
+- {id: startEl, en: [start, el], nb: [start, element]}
+- {id: pressEl, en: [press, el], nb: [trykk, element]}
+- {id: startTime, en: [start, time], nb: [starttid]}
+- {id: startGame, en: [start, game], nb: [start, spill]}
+- {id: wait, en: [wait], nb: [ventetid]}
+- {id: showSignal, en: [show, signal], nb: [vis, signal]}
+- {id: stopGame, en: [stop, game], nb: [stopp, spill]}
+- {id: reactionTime, en: [reaction, time], nb: [reaksjonstid]}
+- {id: formEl, en: [form, el], nb: [skjema, element]}
+- {id: nameEl, en: [name, el], nb: [navn, element]}
+- {id: answerEl, en: [answer, el], nb: [svar, element]}
+- {id: ticketFormEl, en: [ticket, form, el], nb: [billettskjema, element]}
+- {id: sizeEl, en: [size, el], nb: [storrelse, element]}
+- {id: creamEl, en: [cream, el], nb: [krem, element]}
+- {id: showOrder, en: [show, order], nb: [vis, bestilling]}
+- {id: order, en: [order], nb: [bestilling]}
+- {id: getTravelChoice, en: [get, travel, choice], nb: [hent, reisevalg]}
+- {id: chosenEl, en: [chosen, el], nb: [valgt, element]}
+- {id: ageEl, en: [age, el], nb: [alder, element]}
+- {id: checkAge, en: [check, age], nb: [sjekk, alder]}
+- {id: addItem, en: [add, item], nb: [legg, til, vare]}
+- {id: CREAM_PRICE, en: [cream, price], nb: [krempris]}
+- {id: receiptEl, en: [receipt, el], nb: [kvittering, element]}
+- {id: getPrice, en: [get, price], nb: [hent, pris]}
+- {id: placeOrder, en: [place, order], nb: [send, bestilling]}
+- {id: savedName, en: [saved, name], nb: [lagret, navn]}
+- {id: visits, en: [visits], nb: [besok]}
+- {id: themeButtonEl, en: [theme, button, el], nb: [temaknapp, element]}
+- {id: changeTheme, en: [change, theme], nb: [bytt, tema]}
+- {id: greetingEl, en: [greeting, el], nb: [hilsen, element]}
+- {id: forgetEl, en: [forget, el], nb: [glem, element]}
+- {id: saveName, en: [save, name], nb: [lagre, navn]}
+- {id: forgetName, en: [forget, name], nb: [glem, navn]}
+- {id: recordEl, en: [record, el], nb: [rekord, element]}
+- {id: record, en: [record], nb: [rekord]}
+- {id: addClick, en: [add, click], nb: [legg, til, klikk]}
+- {id: endGame, en: [end, game], nb: [avslutt, spill]}
+- {id: setSize, en: [set, size], nb: [sett, storrelse]}
+- {id: newSize, en: [new, size], nb: [ny, storrelse]}
+- {id: changeSize, en: [change, size], nb: [bytt, storrelse]}
+- {id: savedSize, en: [saved, size], nb: [lagret, storrelse]}
+- {id: consentEl, en: [consent, el], nb: [samtykke, element]}
+- {id: yesEl, en: [yes, el], nb: [ja, element]}
+- {id: noEl, en: [no, el], nb: [nei, element]}
+- {id: saveConsent, en: [save, consent], nb: [lagre, samtykke]}
+- {id: changeEl, en: [change, el], nb: [endre, element]}
+- {id: countVisit, en: [count, visit], nb: [tell, besok]}
+- {id: askAgain, en: [ask, again], nb: [spor, igjen]}
+- {id: savedAnswer, en: [saved, answer], nb: [lagret, svar]}
