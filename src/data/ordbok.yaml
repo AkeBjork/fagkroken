@@ -824,3 +824,57 @@
 - {id: allowedActions, en: [allowed, actions], nb: [lovlige, handlinger]}
 - {id: calculate, en: [calculate], nb: [regn, ut]}
 - {id: readCommand, en: [read, command], nb: [les, kommando]}
+- {id: scene, en: [scene], nb: [scene]}
+- {id: scenes, en: [scenes], nb: [scener]}
+- {id: SceneManager, en: [scene, manager], nb: [scenestyrer]}
+- {id: manager, en: [manager], nb: [styrer]}
+- {id: changeScene, en: [change, scene], nb: [bytt, scene]}
+- {id: newScene, en: [new, scene], nb: [ny, scene]}
+- {id: Menu, en: [menu], nb: [meny]}
+- {id: Level, en: [level], nb: [spillbrett]}
+- {id: TrafficLight, en: [traffic, light], nb: [trafikklys]}
+- {id: trafficLight, en: [traffic, light], nb: [trafikklys]}
+- {id: nextLight, en: [next, light], nb: [neste, lys]}
+- {id: changeLight, en: [change, light], nb: [bytt, lys]}
+- {id: GameOver, en: [game, over], nb: [spill, slutt]}
+- {id: libraries, en: [libraries], nb: [biblioteker]}
+- {id: library, en: [library], nb: [bibliotek]}
+- {id: Fractal, en: [fractal], nb: [fraktal]}
+- {id: fractal, en: [fractal], nb: [fraktal]}
+- {id: nextPoint, en: [next, point], nb: [neste, punkt]}
+- {id: corners, en: [corners], nb: [hjorner]}
+- {id: cornerX, en: [corner, x], nb: [hjorne, x]}
+- {id: cornerY, en: [corner, y], nb: [hjorne, y]}
+- {id: point, en: [point], nb: [punkt]}
+- {id: getMiddle, en: [get, middle], nb: [finn, midten]}
+- {id: firstPoint, en: [first, point], nb: [forste, punkt]}
+- {id: secondPoint, en: [second, point], nb: [andre, punkt]}
+- {id: pointColor, en: [point, color], nb: [punktfarge]}
+- {id: auth, en: [auth], nb: [auth]}
+- {id: provider, en: [provider], nb: [leverandor]}
+- {id: loginEl, en: [login, el], nb: [logg, inn, element]}
+- {id: logoutEl, en: [logout, el], nb: [logg, ut, element]}
+- {id: mainEl, en: [main, el], nb: [innhold, element]}
+- {id: logIn, en: [log, in], nb: [logg, inn]}
+- {id: logOut, en: [log, out], nb: [logg, ut]}
+- {id: showUser, en: [show, user], nb: [vis, bruker]}
+- {id: getGreeting, en: [get, greeting], nb: [hent, hilsen]}
+- {id: diceEls, en: [dice, els], nb: [terning, elementer]}
+- {id: diceEl, en: [dice, el], nb: [terning, element]}
+- {id: throwEl, en: [throw, el], nb: [kast, element]}
+- {id: throwDie, en: [throw, die], nb: [kast, en, terning]}
+- {id: throwAll, en: [throw, all], nb: [kast, alle]}
+- {id: toggleHold, en: [toggle, hold], nb: [bytt, hold]}
+- {id: throwsLeft, en: [throws, left], nb: [kast, igjen]}
+- {id: useThrow, en: [use, throw], nb: [bruk, kast]}
+- {id: throwFive, en: [throw, five], nb: [kast, fem]}
+- {id: diceValues, en: [dice, values], nb: [terningverdier]}
+- {id: diceValue, en: [dice, value], nb: [terningverdi]}
+- {id: countSixes, en: [count, sixes], nb: [tell, seksere]}
+- {id: throwAgain, en: [throw, again], nb: [kast, paa, nytt]}
+- {id: held, en: [held], nb: [holdt]}
+- {id: countValues, en: [count, values], nb: [tell, verdier]}
+- {id: getEqualPoints, en: [get, equal, points], nb: [finn, poeng, for, like]}
+- {id: getChance, en: [get, chance], nb: [finn, sjanse]}
+- {id: getYatzy, en: [get, yatzy], nb: [finn, yatzy]}
+- {id: getFullHouse, en: [get, full, house], nb: [finn, hus]}

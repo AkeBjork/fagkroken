@@ -269,50 +269,59 @@
   tittel: StateManager i PyGame
   fag: [it2]
   type: fordypning
-  underemner: []
+  underemner:
+    - { id: menyer-og-brett, tittel: Menyer og brett }
 
 - id: pip
   tittel: Installere med pip
   kode: false
   fag: [it2]
   type: fordypning
-  underemner: []
+  underemner:
+    - { id: installere-biblioteker, tittel: Installere biblioteker }
 
 - id: vscode-innstillinger
   tittel: Innstillinger i VS Code
   kode: false
   fag: [it2]
   type: fordypning
-  underemner: []
+  underemner:
+    - { id: nyttige-innstillinger, tittel: Nyttige innstillinger }
 
 - id: github
   tittel: GitHub
   kode: false
   fag: [it2]
   type: fordypning
-  underemner: []
+  underemner:
+    - { id: bruke-github, tittel: Bruke GitHub }
 
 - id: fraktaltrekant
   tittel: Fraktaltrekant
   fag: [it2]
   type: fordypning
-  underemner: []
+  underemner:
+    - { id: sierpinski, tittel: Sierpinski-trekanten }
 
 - id: firebase-innlogging
   tittel: Innlogging med Google i Firebase
   fag: [it1]
   type: fordypning
-  underemner: []
+  underemner:
+    - { id: google-innlogging, tittel: Innlogging med Google }
 
 - id: yatzy
   tittel: Yatzy
   fag: [it1]
   type: fordypning
-  underemner: []
+  underemner:
+    - { id: terninger, tittel: Terningene }
+    - { id: poengtabell, tittel: Poengtabellen }
 
 - id: drofting
   tittel: Drøfting
   kode: false
   fag: [it1]
   type: fordypning
-  underemner: []
+  underemner:
+    - { id: muntlig-drofting, tittel: Drøfting på muntlig eksamen }
