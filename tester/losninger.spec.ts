@@ -3,11 +3,15 @@
 // Kode i forklaringene som har en utskriftsboks, og quizspørsmål av typen «utskrift», sjekkes på samme måte.
 // Krever ingen nettleser. Python kjøres med -I, så ingen filer fra prosjektet lastes inn ved en feil.
 import { expect, test } from '@playwright/test';
-import { execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
+import { promisify } from 'node:util';
 import { parse } from 'yaml';
+
+// Kodeblokkene i samme fil kjøres samtidig, hver i sitt eget program, så testene ikke blir trege når innholdet vokser.
+const kjorProgram = promisify(execFile);
 
 const rot = join(process.cwd(), 'src', 'content', 'oppgaver');
 
@@ -50,13 +54,13 @@ function kjoringer(md: string, bareLosninger = true): Kjoring[] {
 const kanKjores = (k: Kjoring) =>
     k.sprak === 'js' ? !/\b(document|window|localStorage|import|db|alert|confirm)\b/.test(k.kode) : !/\b(pygame|matplotlib|open\(|read_text|write_text)/.test(k.kode);
 
-function sjekkSyntaks(sprak: 'js' | 'python', kode: string) {
+async function sjekkSyntaks(sprak: 'js' | 'python', kode: string) {
     const mappe = mkdtempSync(join(tmpdir(), 'fagkroken-'));
     try {
         const fil = join(mappe, sprak === 'js' ? 'kode.mjs' : 'kode.py');
         writeFileSync(fil, kode);
-        if (sprak === 'js') execFileSync('node', ['--check', fil], { stdio: 'pipe' });
-        else execFileSync(python, ['-I', '-X', 'utf8', '-c', 'import ast,sys; ast.parse(open(sys.argv[1], encoding="utf-8").read())', fil], { stdio: 'pipe' });
+        if (sprak === 'js') await kjorProgram('node', ['--check', fil]);
+        else await kjorProgram(python, ['-I', '-X', 'utf8', '-c', 'import ast,sys; ast.parse(open(sys.argv[1], encoding="utf-8").read())', fil]);
     } finally {
         rmSync(mappe, { recursive: true, force: true });
     }
@@ -71,18 +75,19 @@ const medInndata = {
     js: (svar: string[]) => `{ const svar = ${JSON.stringify(svar)}; globalThis.prompt = () => svar.shift() ?? null; }\n`,
 };
 
-function kjor(sprak: 'js' | 'python', kode: string, inndata: string[] = []): string {
+async function kjor(sprak: 'js' | 'python', kode: string, inndata: string[] = []): Promise<string> {
     const mappe = mkdtempSync(join(tmpdir(), 'fagkroken-'));
     try {
         const kodefil = join(mappe, `kode.${sprak === 'js' ? 'js' : 'py'}`);
         writeFileSync(kodefil, (inndata.length > 0 ? medInndata[sprak](inndata) : '') + kode);
-        return execFileSync(sprak === 'js' ? 'node' : python, sprak === 'js' ? [kodefil] : ['-I', '-X', 'utf8', kodefil], {
+        const { stdout } = await kjorProgram(sprak === 'js' ? 'node' : python, sprak === 'js' ? [kodefil] : ['-I', '-X', 'utf8', kodefil], {
             encoding: 'utf-8',
             timeout: 10_000,
             // -I gjør at Python ignorerer PYTHONIOENCODING, så -X utf8 sørger for æøå i utskriften.
             // Uten farger: Playwright setter FORCE_COLOR, og da farger Node tallene i utskriften.
             env: { ...process.env, PYTHONIOENCODING: 'utf-8', FORCE_COLOR: '0', NO_COLOR: '1' },
         });
+        return stdout;
     } finally {
         rmSync(mappe, { recursive: true, force: true });
     }
@@ -92,20 +97,20 @@ const rydd = (t: string) => t.replace(/\r\n/g, '\n').replace(/\s+$/, '');
 
 for (const fil of alleFiler(rot)) {
     const navn = relative(rot, fil).replace(/\\/g, '/');
-    test(`løsningsforslaget i ${navn} kjører og gir utskriften som står på siden`, () => {
+    test(`løsningsforslaget i ${navn} kjører og gir utskriften som står på siden`, async () => {
         // Koden er den samme på mobil og PC, så det holder å kjøre den én gang.
         test.skip(test.info().project.name !== 'pc', 'Kjøres bare én gang');
         const md = readFileSync(fil, 'utf-8').replace(/\r\n/g, '\n');
         const inndata: string[] = topp(md).inndata ?? [];
         const liste = kjoringer(md);
         expect(liste.length, 'Fant ingen kode under «## Løsning»').toBeGreaterThan(0);
-        liste.forEach((k, i) => {
+        await Promise.all(liste.map(async (k, i) => {
             if (!kanKjores(k)) return sjekkSyntaks(k.sprak, k.kode);
-            const resultat = kjor(k.sprak, k.kode, inndata);
+            const resultat = await kjor(k.sprak, k.kode, inndata);
             if (k.utskrift !== undefined) {
                 expect(rydd(resultat), `Løsning ${i + 1} (${k.sprak})`).toBe(rydd(k.utskrift));
             }
-        });
+        }));
     });
 }
 
@@ -113,17 +118,22 @@ for (const fil of alleFiler(rot)) {
 const tekstRot = join(process.cwd(), 'src', 'content', 'underemner');
 for (const fil of alleFiler(tekstRot)) {
     const navn = relative(tekstRot, fil).replace(/\\/g, '/');
-    test(`koden i forklaringen og quizen i ${navn} gir utskriften som står der`, () => {
+    test(`koden i forklaringen og quizen i ${navn} gir utskriften som står der`, async () => {
         test.skip(test.info().project.name !== 'pc', 'Kjøres bare én gang');
         const md = readFileSync(fil, 'utf-8').replace(/\r\n/g, '\n');
         // Kode med input() eller prompt() hører til eksempler der brukeren svarer, og kjøres ikke her.
         const blokker = kjoringer(md.replace(/^---\n[\s\S]*?\n---/, ''), false);
-        blokker.forEach((k) => sjekkSyntaks(k.sprak, k.kode));
-        const medUtskrift = blokker.filter((k) => k.utskrift !== undefined && kanKjores(k) && !/\b(input|prompt)\(/.test(k.kode));
-        for (const k of medUtskrift) expect.soft(rydd(kjor(k.sprak, k.kode)), k.kode).toBe(rydd(k.utskrift!));
-        for (const s of topp(md).quiz ?? []) {
-            if (s.type === 'utskrift') expect.soft(rydd(kjor(s.kode.sprak, s.kode.tekst)), s.kode.tekst).toBe(rydd(s.svar[0]));
-        }
+        // Kode som kjøres, får syntaksen sjekket av selve kjøringen. Resten får en egen sjekk.
+        const kjores = (k: Kjoring) => k.utskrift !== undefined && kanKjores(k) && !/\b(input|prompt)\(/.test(k.kode);
+        await Promise.all([
+            ...blokker.map(async (k) => {
+                if (!kjores(k)) return sjekkSyntaks(k.sprak, k.kode);
+                expect.soft(rydd(await kjor(k.sprak, k.kode)), k.kode).toBe(rydd(k.utskrift!));
+            }),
+            ...(topp(md).quiz ?? []).filter((s: { type: string }) => s.type === 'utskrift').map(async (s: { kode: { sprak: 'js' | 'python'; tekst: string }; svar: string[] }) => {
+                expect.soft(rydd(await kjor(s.kode.sprak, s.kode.tekst)), s.kode.tekst).toBe(rydd(s.svar[0]));
+            }),
+        ]);
     });
 }
 
@@ -138,15 +148,25 @@ interface MedEksempel {
 for (const fil of ['kodeord.yaml', 'begreper.yaml']) {
     const liste: MedEksempel[] = parse(readFileSync(join(process.cwd(), 'src', 'data', fil), 'utf-8'));
     for (const o of liste.filter((x) => x.eksempel)) {
-        test(`eksemplet på «${o.id}» i ${fil} kjører og gir utskriften som står der`, () => {
+        test(`eksemplet på «${o.id}» i ${fil} kjører og gir utskriften som står der`, async () => {
             test.skip(test.info().project.name !== 'pc', 'Kjøres bare én gang');
             for (const sprak of ['js', 'python'] as const) {
                 const kode = o.eksempel?.[sprak];
                 if (!kode) continue;
                 const forventet = typeof o.utskrift === 'string' ? o.utskrift : o.utskrift?.[sprak];
-                const resultat = kjor(sprak, kode);
+                const resultat = await kjor(sprak, kode);
                 if (forventet !== undefined) expect(rydd(resultat), `${o.id} (${sprak})`).toBe(rydd(forventet));
             }
         });
     }
 }
+
+test('interne lenker i innholdet går til sider som finnes', () => {
+    test.skip(test.info().project.name !== 'pc', 'Kjøres bare én gang');
+    for (const fil of [...alleFiler(rot), ...alleFiler(tekstRot)]) {
+        for (const [, sti] of readFileSync(fil, 'utf-8').matchAll(/\]\((?!https?:|#)([^)]+)\)/g)) {
+            expect.soft(sti, relative(process.cwd(), fil)).toMatch(/^\.\.\/\.\.\/[a-z-]+\/[a-z-]+\/$/);
+            expect.soft(alleFiler(tekstRot).map((f) => relative(tekstRot, f).replace(/\\/g, '/')), `${relative(process.cwd(), fil)}: ${sti}`).toContain(sti.replace(/^\.\.\/\.\.\//, '').replace(/\/$/, '.md'));
+        }
+    }
+});

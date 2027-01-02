@@ -193,3 +193,98 @@
   kilde: {type: laereren}
   fag: [it1, it2]
   emne: lokker
+
+- id: liste
+  begrep: liste
+  engelsk: list eller array
+  definisjon: En samling av verdier i en bestemt rekkefølge, lagret i én variabel. I JavaScript heter det en array.
+  kilde: {type: dokumentasjon, tekst: Python-dokumentasjonen, lenke: 'https://docs.python.org/3/tutorial/introduction.html#lists'}
+  fag: [it1, it2]
+  emne: lister
+  lesMer: lister/indekser
+  iTeksten: false
+
+- id: element
+  begrep: element
+  engelsk: element
+  definisjon: Én av verdiene i en liste. Plassen til elementet kalles indeksen.
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: lister
+  lesMer: lister/indekser
+  iTeksten: false
+
+- id: funksjon
+  begrep: funksjon
+  engelsk: function
+  definisjon: Kode med et navn, som kjøres hver gang noen kaller den.
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: funksjoner
+  lesMer: funksjoner/definere-og-kalle
+  eksempel:
+    js: |
+      function greet() {
+          console.log("Hei");
+      }
+      greet();
+    python: |
+      def greet():
+          print("Hei")
+
+      greet()
+  utskrift: Hei
+
+- id: parameter
+  begrep: parameter
+  engelsk: parameter
+  definisjon: Et navn i definisjonen av en funksjon som tar imot en verdi når funksjonen blir kalt.
+  kilde: {type: dokumentasjon, tekst: MDN, lenke: 'https://developer.mozilla.org/en-US/docs/Glossary/Parameter'}
+  fag: [it1, it2]
+  emne: funksjoner
+  lesMer: funksjoner/parametere
+
+- id: argument
+  begrep: argument
+  engelsk: argument
+  definisjon: Verdien som sendes inn når en funksjon blir kalt.
+  kilde: {type: dokumentasjon, tekst: MDN, lenke: 'https://developer.mozilla.org/en-US/docs/Glossary/Argument'}
+  fag: [it1, it2]
+  emne: funksjoner
+  lesMer: funksjoner/parametere
+
+- id: returverdi
+  begrep: returverdi
+  engelsk: return value
+  definisjon: Svaret en funksjon gir tilbake til stedet der den ble kalt.
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: funksjoner
+  lesMer: funksjoner/returverdi
+
+- id: skop
+  begrep: skop
+  engelsk: scope
+  definisjon: Den delen av programmet der en variabel kan brukes. En lokal variabel kan bare brukes i funksjonen den ble laget i.
+  kilde: {type: dokumentasjon, tekst: MDN, lenke: 'https://developer.mozilla.org/en-US/docs/Glossary/Scope'}
+  fag: [it1, it2]
+  emne: funksjoner
+  lesMer: funksjoner/lokale-og-globale-variabler
+
+- id: konstant
+  begrep: konstant
+  engelsk: constant
+  definisjon: Et navn for en verdi som ikke skal endres mens programmet kjører.
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: funksjoner
+  lesMer: funksjoner/lokale-og-globale-variabler
+
+- id: flytdiagram
+  begrep: flytdiagram
+  engelsk: flowchart
+  definisjon: En tegning som viser stegene og valgene i et program med faste former og piler.
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: valg
+  lesMer: valg/flytdiagram

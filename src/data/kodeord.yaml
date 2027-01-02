@@ -123,3 +123,68 @@
     python: |
       print(7 % 3)
   utskrift: '1'
+
+- id: push
+  ord: push()
+  sok: ['push']
+  sprak: [js]
+  forklaring: Legger et element bakerst i en array.
+  eksempel:
+    js: |
+      let names = ["Ada"];
+      names.push("Bo");
+      console.log(names.join(", "));
+  utskrift: Ada, Bo
+
+- id: append
+  ord: append()
+  sok: ['append']
+  sprak: [python]
+  forklaring: Legger et element bakerst i en liste.
+  eksempel:
+    python: |
+      names = ["Ada"]
+      names.append("Bo")
+      print(names)
+  utskrift: "['Ada', 'Bo']"
+
+- id: splice
+  ord: splice()
+  sok: ['splice']
+  sprak: [js]
+  forklaring: Fjerner elementer fra en array og kan sette inn nye samme sted. Det første tallet er indeksen, det andre er hvor mange som skal fjernes.
+  eksempel:
+    js: |
+      let names = ["Ada", "Bo", "Cleo"];
+      names.splice(1, 1);
+      console.log(names.join(", "));
+  utskrift: Ada, Cleo
+
+- id: join
+  ord: join()
+  sok: ['.join(']
+  sprak: [js]
+  forklaring: Setter sammen alle elementene i en array til én tekst. Teksten i parentesen kommer mellom elementene.
+  eksempel:
+    js: |
+      let names = ["Ada", "Bo"];
+      console.log(names.join(" og "));
+  utskrift: Ada og Bo
+
+- id: return
+  ord: return
+  sok: ['return']
+  sprak: [js, python]
+  forklaring: Avslutter funksjonen og gir en verdi tilbake til stedet der den ble kalt.
+  eksempel:
+    js: |
+      function double(number) {
+          return number * 2;
+      }
+      console.log(double(4));
+    python: |
+      def double(number):
+          return number * 2
+
+      print(double(4))
+  utskrift: "8"

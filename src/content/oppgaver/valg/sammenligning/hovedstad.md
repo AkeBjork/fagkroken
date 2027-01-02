@@ -41,7 +41,7 @@ let answer = prompt("Hva er hovedstaden i Norge?");
 if (answer.trim().toLowerCase() === "oslo") {
     console.log("Riktig!");
 } else {
-    console.log("Det var ikke riktig.");
+    console.log("Feil svar.");
 }
 ```
 
@@ -53,5 +53,5 @@ answer = input("Hva er hovedstaden i Norge? ")
 if answer.strip().lower() == "oslo":
     print("Riktig!")
 else:
-    print("Det var ikke riktig.")
+    print("Feil svar.")
 ```

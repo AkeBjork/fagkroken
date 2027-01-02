@@ -201,3 +201,81 @@
 - {id: secondThrow, en: [second, throw], nb: [andre, kast]}
 - {id: counts, en: [counts], nb: [tellere]}
 - {id: seed, en: [seed], nb: [startverdi]}
+- {id: colors, en: [colors], nb: [farger]}
+- {id: numbers, en: [numbers], nb: [tall, rekke]}
+- {id: places, en: [places], nb: [steder]}
+- {id: days, en: [days], nb: [dager]}
+- {id: values, en: [values], nb: [verdier]}
+- {id: last, en: [last], nb: [siste]}
+- {id: queue, en: [queue], nb: [ko]}
+- {id: cart, en: [cart], nb: [handlekurv]}
+- {id: products, en: [products], nb: [produkter]}
+- {id: actions, en: [actions], nb: [handlinger]}
+- {id: doneActions, en: [done, actions], nb: [gjort]}
+- {id: undoneActions, en: [undone, actions], nb: [angret]}
+- {id: action, en: [action], nb: [handling]}
+- {id: result, en: [result], nb: [resultat]}
+- {id: cheapPrices, en: [cheap, prices], nb: [billige, priser]}
+- {id: points, en: [points], nb: [poengliste]}
+- {id: sameList, en: [same, list], nb: [samme, liste]}
+- {id: copy, en: [copy], nb: [kopi]}
+- {id: longWords, en: [long, words], nb: [lange, ord]}
+- {id: bestIndex, en: [best, index], nb: [beste, indeks]}
+- {id: activeDays, en: [active, days], nb: [aktive, dager]}
+- {id: grid, en: [grid], nb: [rutenett]}
+- {id: board, en: [board], nb: [brett]}
+- {id: treasureMap, en: [treasure, map], nb: [skattekart]}
+- {id: treasureCount, en: [treasure, count], nb: [antall, skatter]}
+- {id: newRow, en: [new, row], nb: [ny, rad]}
+- {id: seats, en: [seats], nb: [seter]}
+- {id: cities, en: [cities], nb: [byer]}
+- {id: table, en: [table], nb: [tabell]}
+- {id: isInside, en: [is, inside], nb: [er, innenfor]}
+- {id: greet, en: [greet], nb: [hils]}
+- {id: showLine, en: [show, line], nb: [vis, linje]}
+- {id: showMenu, en: [show, menu], nb: [vis, meny]}
+- {id: calculatePrice, en: [calculate, price], nb: [beregn, pris]}
+- {id: showChorus, en: [show, chorus], nb: [vis, refreng]}
+- {id: showFirstVerse, en: [show, first, verse], nb: [vis, forste, vers]}
+- {id: showSecondVerse, en: [show, second, verse], nb: [vis, andre, vers]}
+- {id: showSong, en: [show, song], nb: [vis, sang]}
+- {id: showTip, en: [show, tip], nb: [vis, tips]}
+- {id: showJoke, en: [show, joke], nb: [vis, vits]}
+- {id: choice, en: [choice], nb: [valg]}
+- {id: subtract, en: [subtract], nb: [trekk, fra]}
+- {id: greeting, en: [greeting], nb: [hilsen]}
+- {id: showPrice, en: [show, price], nb: [vis, pris]}
+- {id: showTicket, en: [show, ticket], nb: [vis, billett]}
+- {id: doubleAll, en: [double, all], nb: [doble, alle]}
+- {id: showTemperature, en: [show, temperature], nb: [vis, temperatur]}
+- {id: city, en: [city], nb: [by]}
+- {id: showStars, en: [show, stars], nb: [vis, stjerner]}
+- {id: showTravelTime, en: [show, travel, time], nb: [vis, reisetid]}
+- {id: showChart, en: [show, chart], nb: [vis, diagram]}
+- {id: unit, en: [unit], nb: [enhet]}
+- {id: bar, en: [bar], nb: [soyle]}
+- {id: double, en: [double], nb: [doble]}
+- {id: getArea, en: [get, area], nb: [finn, areal]}
+- {id: area, en: [area], nb: [areal]}
+- {id: isEven, en: [is, even], nb: [er, partall]}
+- {id: getRange, en: [get, range], nb: [finn, omrade]}
+- {id: limits, en: [limits], nb: [grenser]}
+- {id: getSalePrice, en: [get, sale, price], nb: [finn, salgspris]}
+- {id: countVowels, en: [count, vowels], nb: [tell, vokaler]}
+- {id: vowels, en: [vowels], nb: [vokaler]}
+- {id: bestWord, en: [best, word], nb: [beste, ord]}
+- {id: hasDigit, en: [has, digit], nb: [har, siffer]}
+- {id: getStrength, en: [get, strength], nb: [finn, styrke]}
+- {id: password, en: [password], nb: [passord]}
+- {id: showName, en: [show, name], nb: [vis, navn]}
+- {id: MAX_PLAYERS, en: [max, players], nb: [maks, spillere]}
+- {id: isFull, en: [is, full], nb: [er, fullt]}
+- {id: addBonus, en: [add, bonus], nb: [legg, til, bonus]}
+- {id: animal, en: [animal], nb: [dyr]}
+- {id: showAnimal, en: [show, animal], nb: [vis, dyr]}
+- {id: calculateAverage, en: [calculate, average], nb: [beregn, snitt]}
+- {id: loseLife, en: [lose, life], nb: [mist, liv]}
+- {id: addCoin, en: [add, coin], nb: [legg, til, mynt]}
+- {id: events, en: [events], nb: [hendelser]}
+- {id: event, en: [event], nb: [hendelse]}
+- {id: items, en: [items], nb: [varer, liste]}

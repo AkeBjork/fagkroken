@@ -102,7 +102,7 @@ Skal noe skje i 25 % av tilfellene, sjekker du om et tilfeldig tall mellom 0 og 
 if (Math.random() < 0.25) {
     console.log("Du fant en skatt!");
 } else {
-    console.log("Kisten var tom.");
+    console.log("Ingen skatt denne gangen.");
 }
 ```
 
@@ -115,7 +115,7 @@ import random as rd
 if rd.random() < 0.25:
     print("Du fant en skatt!")
 else:
-    print("Kisten var tom.")
+    print("Ingen skatt denne gangen.")
 ```
 
 ## Vanlige feil
