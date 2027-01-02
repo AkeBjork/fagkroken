@@ -288,3 +288,83 @@
   fag: [it1, it2]
   emne: valg
   lesMer: valg/flytdiagram
+
+- id: algoritme
+  begrep: algoritme
+  engelsk: algorithm
+  definisjon: En presis oppskrift som løser et problem steg for steg.
+  kilde: {type: laereren}
+  fag: [it1, it2]
+  emne: algoritmer
+  lesMer: algoritmer/pseudokode
+
+- id: pseudokode
+  begrep: pseudokode
+  engelsk: pseudocode
+  definisjon: En beskrivelse av en algoritme med faste nøkkelord og vanlig språk, uavhengig av programmeringsspråk.
+  kilde: {type: udir}
+  fag: [it1, it2]
+  emne: algoritmer
+  lesMer: algoritmer/pseudokode
+
+- id: rekursjon
+  begrep: rekursjon
+  engelsk: recursion
+  definisjon: Når en funksjon kaller seg selv med et mindre problem, til den når en stopp-test.
+  kilde: {type: dokumentasjon, tekst: MDN, lenke: 'https://developer.mozilla.org/en-US/docs/Glossary/Recursion'}
+  fag: [it1, it2]
+  emne: algoritmer
+  lesMer: algoritmer/effektivitet
+
+- id: bit
+  begrep: bit
+  definisjon: Den minste enheten for data. En bit er enten 0 eller 1.
+  kilde: {type: dokumentasjon, tekst: MDN, lenke: 'https://developer.mozilla.org/en-US/docs/Glossary/Bit'}
+  fag: [it1]
+  emne: representasjon
+  lesMer: representasjon/binaert
+  iTeksten: false
+
+- id: byte
+  begrep: byte
+  definisjon: 8 biter. En byte kan ha 256 ulike verdier, fra 0 til 255.
+  kilde: {type: laereren}
+  fag: [it1]
+  emne: representasjon
+  lesMer: representasjon/binaert
+
+- id: protokoll
+  begrep: protokoll
+  engelsk: protocol
+  definisjon: Regler som maskiner følger når de sender data til hverandre.
+  kilde: {type: dokumentasjon, tekst: MDN, lenke: 'https://developer.mozilla.org/en-US/docs/Glossary/Protocol'}
+  fag: [it1]
+  emne: datamaskiner-og-nettverk
+  lesMer: datamaskiner-og-nettverk/protokoller
+
+- id: klient
+  begrep: klient
+  engelsk: client
+  definisjon: Maskinen eller programmet som spør etter noe, for eksempel nettleseren når den ber om en nettside.
+  kilde: {type: laereren}
+  fag: [it1]
+  emne: datamaskiner-og-nettverk
+  lesMer: datamaskiner-og-nettverk/nettverk
+
+- id: server
+  begrep: server
+  engelsk: server
+  definisjon: En maskin med serveroperativsystem som leverer tjenester til andre maskiner. Heter også tjener.
+  kilde: {type: laereren}
+  fag: [it1]
+  emne: datamaskiner-og-nettverk
+  lesMer: datamaskiner-og-nettverk/nettverk
+
+- id: piksel
+  begrep: piksel
+  engelsk: pixel
+  definisjon: Ett punkt i et bilde eller på en skjerm. Hver piksel har én farge.
+  kilde: {type: dokumentasjon, tekst: MDN, lenke: 'https://developer.mozilla.org/en-US/docs/Glossary/Pixel'}
+  fag: [it1]
+  emne: representasjon
+  lesMer: representasjon/bilder

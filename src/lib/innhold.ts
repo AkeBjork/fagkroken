@@ -189,7 +189,9 @@ export function delEtterSprak(html: string, kilde: string): string {
         }
     }
     const blandet = felles.join(' ').match(/\b[Ii] (JavaScript|Python)\b[^.]*\./g);
-    if (blandet) {
+    // Har siden kode for bare ett fag, er det ikke noe å dele.
+    const ettFag = new Set([...html.matchAll(/data-fag="([^"]+)"/g)].map((m) => m[1])).size === 1;
+    if (blandet && !ettFag) {
         console.warn(`[språk] ${kilde}: felles tekst som nevner ett språk, bør stå under «### JavaScript» eller «### Python»:\n  ${blandet.join('\n  ')}`);
     }
 

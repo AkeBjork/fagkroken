@@ -92,6 +92,9 @@ async function kjor(sprak: 'js' | 'python', kode: string, inndata: string[] = []
         rmSync(mappe, { recursive: true, force: true });
     }
 }
+const utenKode = new Set<string>(
+    parse(readFileSync(join(process.cwd(), 'src', 'data', 'emner.yaml'), 'utf-8')).filter((e: { kode?: boolean }) => e.kode === false).map((e: { id: string }) => e.id),
+);
 const topp = (md: string) => parse(md.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '') ?? {};
 const rydd = (t: string) => t.replace(/\r\n/g, '\n').replace(/\s+$/, '');
 
@@ -103,7 +106,11 @@ for (const fil of alleFiler(rot)) {
         const md = readFileSync(fil, 'utf-8').replace(/\r\n/g, '\n');
         const inndata: string[] = topp(md).inndata ?? [];
         const liste = kjoringer(md);
-        expect(liste.length, 'Fant ingen kode under «## Løsning»').toBeGreaterThan(0);
+        expect(md, 'Mangler «## Løsning»').toMatch(/^## Løsning/m);
+        // I emner uten kode (kode: false) og i HTML og CSS er det ikke alltid noe å kjøre.
+        if (!utenKode.has(navn.split('/')[0]) && !/```(html|css)/.test(md)) {
+            expect(liste.length, 'Fant ingen kode under «## Løsning»').toBeGreaterThan(0);
+        }
         await Promise.all(liste.map(async (k, i) => {
             if (!kanKjores(k)) return sjekkSyntaks(k.sprak, k.kode);
             const resultat = await kjor(k.sprak, k.kode, inndata);
@@ -167,6 +174,33 @@ test('interne lenker i innholdet går til sider som finnes', () => {
         for (const [, sti] of readFileSync(fil, 'utf-8').matchAll(/\]\((?!https?:|#)([^)]+)\)/g)) {
             expect.soft(sti, relative(process.cwd(), fil)).toMatch(/^\.\.\/\.\.\/[a-z-]+\/[a-z-]+\/$/);
             expect.soft(alleFiler(tekstRot).map((f) => relative(tekstRot, f).replace(/\\/g, '/')), `${relative(process.cwd(), fil)}: ${sti}`).toContain(sti.replace(/^\.\.\/\.\.\//, '').replace(/\/$/, '.md'));
+        }
+    }
+});
+
+// Tagger uten slutt-tagg i HTML, og former i SVG som lukkes med />.
+const utenSlutt = new Set(['area', 'base', 'br', 'col', 'hr', 'img', 'input', 'link', 'meta', 'source', 'wbr']);
+
+/** Gir den første feilen i taggene, eller tom tekst når alle er lukket i riktig rekkefølge. */
+function taggfeil(html: string): string {
+    const apne: string[] = [];
+    for (const [, slutt, navn, lukket] of html.replace(/<!--[\s\S]*?-->|<!DOCTYPE[^>]*>/gi, '').matchAll(/<(\/?)([a-zA-Z][\w-]*)(?:"[^"]*"|[^>"])*?(\/?)>/g)) {
+        if (slutt) {
+            const forrige = apne.pop();
+            if (forrige !== navn) return `</${navn}> lukker <${forrige ?? 'ingenting'}>`;
+        } else if (!lukket && !utenSlutt.has(navn)) apne.push(navn);
+    }
+    return apne.length > 0 ? `<${apne.at(-1)}> er ikke lukket` : '';
+}
+
+test('HTML- og CSS-koden i innholdet har riktige tagger og klammer', () => {
+    test.skip(test.info().project.name !== 'pc', 'Kjøres bare én gang');
+    for (const fil of [...alleFiler(rot), ...alleFiler(tekstRot)]) {
+        const sti = relative(process.cwd(), fil);
+        for (const [, sprak, kode] of readFileSync(fil, 'utf-8').replace(/\r\n/g, '\n').matchAll(/```(html|css)\n([\s\S]*?)```/g)) {
+            if (sprak === 'html') expect.soft(taggfeil(kode), `${sti}\n${kode}`).toBe('');
+            else expect.soft(kode.split('{').length, `${sti}\n${kode}`).toBe(kode.split('}').length);
+            expect.soft(kode, sti).not.toMatch(/!important|<strong|<b>/);
         }
     }
 });

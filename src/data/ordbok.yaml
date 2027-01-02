@@ -279,3 +279,63 @@
 - {id: events, en: [events], nb: [hendelser]}
 - {id: event, en: [event], nb: [hendelse]}
 - {id: items, en: [items], nb: [varer, liste]}
+- {id: isPalindrome, en: [is, palindrome], nb: [er, palindrom]}
+- {id: linearSearch, en: [linear, search], nb: [lineaert, sok]}
+- {id: target, en: [target], nb: [mal]}
+- {id: binarySearch, en: [binary, search], nb: [binaersok]}
+- {id: middle, en: [middle], nb: [midten]}
+- {id: hasName, en: [has, name], nb: [har, navn]}
+- {id: findAll, en: [find, all], nb: [finn, alle]}
+- {id: matches, en: [matches], nb: [treff]}
+- {id: countGuesses, en: [count, guesses], nb: [tell, gjett]}
+- {id: most, en: [most], nb: [flest]}
+- {id: bubbleSort, en: [bubble, sort], nb: [boblesorter]}
+- {id: roundNumber, en: [round, number], nb: [runde, nummer]}
+- {id: selectionSort, en: [selection, sort], nb: [utvalgssorter]}
+- {id: lowestIndex, en: [lowest, index], nb: [laveste, indeks]}
+- {id: hasSwapped, en: [has, swapped], nb: [har, byttet]}
+- {id: insertionSort, en: [insertion, sort], nb: [innsettingssorter]}
+- {id: position, en: [position], nb: [plass]}
+- {id: countRounds, en: [count, rounds], nb: [tell, runder]}
+- {id: n, en: [n], nb: [n]}
+- {id: single, en: [single], nb: [enkel]}
+- {id: start, en: [start], nb: [start]}
+- {id: sumDown, en: [sum, down], nb: [summer, ned]}
+- {id: ticketPrice, en: [ticket, price], nb: [billett, pris]}
+- {id: p, en: [p], nb: [p]}
+- {id: c, en: [c], nb: [c]}
+- {id: getPercentage, en: [get, percentage], nb: [finn, prosent]}
+- {id: amount, en: [amount], nb: [belop]}
+- {id: countHandshakes, en: [count, handshakes], nb: [tell, handtrykk]}
+- {id: getHandshakes, en: [get, handshakes], nb: [finn, handtrykk]}
+- {id: sizes, en: [sizes], nb: [storrelser]}
+- {id: size, en: [size], nb: [storrelse]}
+- {id: fibonacci, en: [fibonacci], nb: [fibonacci]}
+- {id: fibonacciLoop, en: [fibonacci, loop], nb: [fibonacci, lokke]}
+- {id: previous, en: [previous], nb: [forrige]}
+- {id: current, en: [current], nb: [gjeldende]}
+- {id: rounds, en: [rounds], nb: [runder]}
+- {id: next, en: [next], nb: [neste]}
+- {id: recursive, en: [recursive], nb: [rekursiv]}
+- {id: iterative, en: [iterative], nb: [iterativ]}
+- {id: firstCalls, en: [first, calls], nb: [forste, kall]}
+- {id: secondCalls, en: [second, calls], nb: [andre, kall]}
+- {id: calls, en: [calls], nb: [kall]}
+- {id: t, en: [t], nb: [t]}
+- {id: toBinary, en: [to, binary], nb: [til, binaer]}
+- {id: digits, en: [digits], nb: [sifre]}
+- {id: isCorrect, en: [is, correct], nb: [er, riktig]}
+- {id: toHex, en: [to, hex], nb: [til, hex]}
+- {id: red, en: [red], nb: [rod]}
+- {id: hex, en: [hex], nb: [hex]}
+- {id: getAudioSize, en: [get, audio, size], nb: [finn, lydstorrelse]}
+- {id: sampleRate, en: [sample, rate], nb: [malinger, per, sekund]}
+- {id: channels, en: [channels], nb: [kanaler]}
+- {id: sampleWave, en: [sample, wave], nb: [mal, bolge]}
+- {id: samples, en: [samples], nb: [malinger]}
+- {id: angle, en: [angle], nb: [vinkel]}
+- {id: compress, en: [compress], nb: [komprimer]}
+- {id: original, en: [original], nb: [original]}
+- {id: packed, en: [packed], nb: [pakket]}
+- {id: decompress, en: [decompress], nb: [pakk, ut]}
+- {id: roundCount, en: [round, count], nb: [antall, runder]}
