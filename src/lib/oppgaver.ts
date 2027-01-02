@@ -59,9 +59,9 @@ export function forberedOppgaver(
             tittel: o.data.tittel,
             niva: o.data.niva,
             // Under oppgavetittelen (h3): ### i Markdown blir h4. Med flere løsninger står «Løsning 1» som h4, og ### blir h5.
-            tekst: flyttOverskrifter(delEtterSprak(tekstDel, kilde), 1),
-            hint: hint ? flyttOverskrifter(delEtterSprak(hint, kilde), 1) : undefined,
-            losninger: losningDeler.map((l) => flyttOverskrifter(delEtterSprak(l, kilde), flere ? 2 : 1)),
+            tekst: flyttOverskrifter(delEtterSprak(tekstDel, kilde, emneFag.length > 1), 1),
+            hint: hint ? flyttOverskrifter(delEtterSprak(hint, kilde, emneFag.length > 1), 1) : undefined,
+            losninger: losningDeler.map((l) => flyttOverskrifter(delEtterSprak(l, kilde, emneFag.length > 1), flere ? 2 : 1)),
             kvalitetssikret: godkjente.has(`oppgave/${o.id}`),
             fag: fagForOppgave.length < emneFag.length ? fagAttributt(fagForOppgave) : undefined,
         };

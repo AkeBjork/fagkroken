@@ -95,6 +95,8 @@ async function kjor(sprak: 'js' | 'python', kode: string, inndata: string[] = []
 const utenKode = new Set<string>(
     parse(readFileSync(join(process.cwd(), 'src', 'data', 'emner.yaml'), 'utf-8')).filter((e: { kode?: boolean }) => e.kode === false).map((e: { id: string }) => e.id),
 );
+// Emner der noen oppgaver bare har et skriftlig svar.
+for (const id of ['html', 'css', 'universell-utforming']) utenKode.add(id);
 const topp = (md: string) => parse(md.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '') ?? {};
 const rydd = (t: string) => t.replace(/\r\n/g, '\n').replace(/\s+$/, '');
 
@@ -107,7 +109,7 @@ for (const fil of alleFiler(rot)) {
         const inndata: string[] = topp(md).inndata ?? [];
         const liste = kjoringer(md);
         expect(md, 'Mangler «## Løsning»').toMatch(/^## Løsning/m);
-        // I emner uten kode (kode: false) og i HTML og CSS er det ikke alltid noe å kjøre.
+        // I emner uten kode (kode: false) og i emner med skriftlige svar er det ikke alltid noe å kjøre.
         if (!utenKode.has(navn.split('/')[0]) && !/```(html|css)/.test(md)) {
             expect(liste.length, 'Fant ingen kode under «## Løsning»').toBeGreaterThan(0);
         }
@@ -203,4 +205,12 @@ test('HTML- og CSS-koden i innholdet har riktige tagger og klammer', () => {
             expect.soft(kode, sti).not.toMatch(/!important|<strong|<b>/);
         }
     }
+});
+
+test('kodevelgeren oversetter aldri faste ord i HTML og CSS', async ({ page }) => {
+    test.skip(test.info().project.name !== 'pc', 'Kjøres bare én gang');
+    await page.goto('emner/representasjon/bilder/');
+    const kode = page.locator('pre[data-language="html"]').first();
+    await expect(kode).toContainText('width="300"');
+    await expect(kode.locator('.kodenavn')).toHaveCount(0);
 });

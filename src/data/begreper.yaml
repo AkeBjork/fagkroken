@@ -368,3 +368,47 @@
   fag: [it1]
   emne: representasjon
   lesMer: representasjon/bilder
+
+- id: selektor
+  begrep: selektor
+  engelsk: selector
+  definisjon: Den delen av en CSS-regel som velger hvilke elementer regelen gjelder for.
+  kilde: {type: dokumentasjon, tekst: MDN, lenke: 'https://developer.mozilla.org/en-US/docs/Glossary/CSS_Selector'}
+  fag: [it1]
+  emne: css
+  lesMer: css/selektorer
+
+- id: attributt-html
+  begrep: HTML-attributt
+  definisjon: Ekstra informasjon i start-taggen til et HTML-element, for eksempel stien til et bilde.
+  kilde: {type: dokumentasjon, tekst: MDN, lenke: 'https://developer.mozilla.org/en-US/docs/Glossary/Attribute'}
+  fag: [it1]
+  emne: html
+  lesMer: html/grunnstruktur
+
+- id: tagg
+  begrep: tagg
+  engelsk: tag
+  definisjon: En markering i HTML som forteller hva innholdet er, for eksempel et avsnitt eller en overskrift.
+  kilde: {type: dokumentasjon, tekst: MDN, lenke: 'https://developer.mozilla.org/en-US/docs/Glossary/Tag'}
+  fag: [it1]
+  emne: html
+  lesMer: html/grunnstruktur
+
+- id: skjermleser
+  begrep: skjermleser
+  engelsk: screen reader
+  definisjon: Et program som leser opp innholdet på skjermen, eller viser det i punktskrift.
+  kilde: {type: dokumentasjon, tekst: MDN, lenke: 'https://developer.mozilla.org/en-US/docs/Glossary/Screen_reader'}
+  fag: [it1]
+  emne: universell-utforming
+  lesMer: universell-utforming/universell-utforming
+
+- id: tradskisse
+  begrep: trådskisse
+  engelsk: wireframe
+  definisjon: En enkel skisse som viser hvor delene på en side skal ligge, uten farger og ferdig innhold.
+  kilde: {type: laereren}
+  fag: [it1]
+  emne: universell-utforming
+  lesMer: universell-utforming/planlegging

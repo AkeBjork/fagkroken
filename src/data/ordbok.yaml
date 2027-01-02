@@ -339,3 +339,5 @@
 - {id: packed, en: [packed], nb: [pakket]}
 - {id: decompress, en: [decompress], nb: [pakk, ut]}
 - {id: roundCount, en: [round, count], nb: [antall, runder]}
+- {id: boardEl, en: [board, el], nb: [brett, element]}
+- {id: squareEl, en: [square, el], nb: [rute, element]}

@@ -171,7 +171,7 @@ export function merkFag(html: string, fag: Fag[]): string {
  * Felles tekst skrives før språkene eller under en annen overskrift, for eksempel «### Utskrift».
  * Varsler når felles tekst nevner ett av språkene («I Python …»), fordi den da bør deles.
  */
-export function delEtterSprak(html: string, kilde: string): string {
+export function delEtterSprak(html: string, kilde: string, flereFag = true): string {
     // Delene samles først, så språkdeler som står rett etter hverandre kan settes i et par (B135).
     const deler: { html: string; sprak: boolean }[] = [];
     let apen: { html: string; sprak: boolean } | null = null;
@@ -189,9 +189,8 @@ export function delEtterSprak(html: string, kilde: string): string {
         }
     }
     const blandet = felles.join(' ').match(/\b[Ii] (JavaScript|Python)\b[^.]*\./g);
-    // Har siden kode for bare ett fag, er det ikke noe å dele.
-    const ettFag = new Set([...html.matchAll(/data-fag="([^"]+)"/g)].map((m) => m[1])).size === 1;
-    if (blandet && !ettFag) {
+    // Emner for bare ett fag har ikke noe å dele.
+    if (blandet && flereFag) {
         console.warn(`[språk] ${kilde}: felles tekst som nevner ett språk, bør stå under «### JavaScript» eller «### Python»:\n  ${blandet.join('\n  ')}`);
     }
 

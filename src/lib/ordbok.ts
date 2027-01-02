@@ -99,6 +99,12 @@ function byttITekstbiter(html: string, ordbok: Map<string, Varianter>, monster: 
 const dekodet = (t: string) =>
     t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 
+// HTML og CSS har faste ord som «width» og «position», som også er variabelnavn i JavaScript og Python.
+// De skal aldri oversettes i slike kodeblokker, i tagger og regler i teksten, eller på sidene som handler om HTML og CSS.
+const fasteOrd = new Set(['html', 'css']);
+const omHtmlOgCss = /(^|\/)(html|css|universell-utforming)\/|representasjon\/bilder/;
+const erHtmlEllerCss = (kode: string) => /&lt;\/?[a-z]|&#x3C;\/?[a-z]|^[a-z-]+: /.test(kode);
+
 /**
  * Gjør navnene i en ferdig side klare for kodevelgeren (B20, B24, B27):
  * både i kodeblokkene og i `kode` i teksten. Skjer hver gang siden bygges,
@@ -125,13 +131,15 @@ export function byttNavnIHtml(html: string, kilde: string): string {
             if (mangler.length > 0) {
                 console.warn(`[kodevelger] ${kilde}: navn som mangler i src/data/ordbok.yaml: ${mangler.join(', ')}`);
             }
-            return start + (monster ? byttITekstbiter(innhold, ordbok, monster) : innhold) + slutt;
+            return start + (monster && !fasteOrd.has(sprak) ? byttITekstbiter(innhold, ordbok, monster) : innhold) + slutt;
         },
     );
 
     // `kode` i teksten
-    if (monster) {
-        html = html.replace(/<code>([^<]*)<\/code>/g, (_alt, innhold: string) => `<code>${innhold.replace(monster, (navn) => navnHtml(ordbok.get(navn)!))}</code>`);
+    if (monster && !omHtmlOgCss.test(kilde)) {
+        html = html.replace(/<code>([^<]*)<\/code>/g, (alt, innhold: string) =>
+            erHtmlEllerCss(innhold) ? alt : `<code>${innhold.replace(monster, (navn) => navnHtml(ordbok.get(navn)!))}</code>`,
+        );
     }
     return html;
 }

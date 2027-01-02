@@ -33,7 +33,7 @@ const underFag = fagForUnderemne(emne, under);
 const ordforklaringer = new Ordforklaringer(begreper, kodeord, fag, godkjente, (sti) => tekster.some((x) => x.id === sti));
 
 // Navn i koden og i `kode` i teksten følger kodevelgeren (B20, B24), og kode merkes med fag (B23).
-const raHtml = delEtterSprak(merkFag(byttNavnIHtml(tekst.rendered?.html ?? '', `${tekst.id}.md`), fag), `${tekst.id}.md`);
+const raHtml = delEtterSprak(merkFag(byttNavnIHtml(tekst.rendered?.html ?? '', `${tekst.id}.md`), fag), `${tekst.id}.md`, underFag.length > 1);
 const html = steg === 'forklaring' ? await ordforklaringer.nyDel().merk(raHtml) : '';
 
 const mineOppgaver = alleOppgaver.filter((o) => o.id.startsWith(`${tekst.id}/`));
