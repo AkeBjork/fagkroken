@@ -250,7 +250,7 @@ export const nb = {
         feilMed: (navn: string) => `Feil med ${navn}`,
         bare: { windows: 'Windows', mac: 'Mac' },
         versjon: 'Versjon',
-        lastNed: 'Last ned fra',
+        lastNed: 'Nettside',
         slik: { windows: 'Slik gjør du det på Windows', mac: 'Slik gjør du det på Mac' },
         sjekk: 'Sjekk at det virker',
     },

@@ -111,3 +111,93 @@
 - {id: app, en: [app], nb: [app]}
 - {id: db, en: [db], nb: [db]}
 - {id: firebaseConfig, en: [firebase, config], nb: [firebase, config]}
+- {id: score, en: [score], nb: [poeng]}
+- {id: bonus, en: [bonus], nb: [bonus]}
+- {id: playerCount, en: [player, count], nb: [antall, spillere]}
+- {id: TAX_RATE, en: [tax, rate], nb: [moms, sats]}
+- {id: playerName, en: [player, name], nb: [spiller, navn]}
+- {id: lives, en: [lives], nb: [liv]}
+- {id: a, en: [a], nb: [a]}
+- {id: b, en: [b], nb: [b]}
+- {id: left, en: [left], nb: [venstre]}
+- {id: right, en: [right], nb: [hoyre]}
+- {id: temporary, en: [temporary], nb: [midlertidig]}
+- {id: first, en: [first], nb: [forste]}
+- {id: second, en: [second], nb: [andre]}
+- {id: playerX, en: [player, x], nb: [spiller, x]}
+- {id: timeLeft, en: [time, left], nb: [tid, igjen]}
+- {id: backup, en: [backup], nb: [reserve, kopi]}
+- {id: width, en: [width], nb: [bredde]}
+- {id: height, en: [height], nb: [hoyde]}
+- {id: byteCount, en: [byte, count], nb: [antall, byte]}
+- {id: megabytes, en: [megabytes], nb: [megabyte]}
+- {id: model, en: [model], nb: [modell]}
+- {id: seatCount, en: [seat, count], nb: [antall, seter]}
+- {id: fuelPrice, en: [fuel, price], nb: [drivstoff, pris]}
+- {id: isElectric, en: [is, electric], nb: [er, elektrisk]}
+- {id: firstPrice, en: [first, price], nb: [forste, pris]}
+- {id: secondPrice, en: [second, price], nb: [andre, pris]}
+- {id: totalPrice, en: [total, price], nb: [total, pris]}
+- {id: celsius, en: [celsius], nb: [celsius]}
+- {id: fahrenheit, en: [fahrenheit], nb: [fahrenheit]}
+- {id: answer, en: [answer], nb: [svar]}
+- {id: minutes, en: [minutes], nb: [minutter]}
+- {id: hours, en: [hours], nb: [timer]}
+- {id: rest, en: [rest], nb: [rest]}
+- {id: price, en: [price], nb: [pris]}
+- {id: friendCount, en: [friend, count], nb: [antall, venner]}
+- {id: pizzaCount, en: [pizza, count], nb: [antall, pizzaer]}
+- {id: sliceCount, en: [slice, count], nb: [antall, stykker]}
+- {id: totalSeconds, en: [total, seconds], nb: [sekunder, totalt]}
+- {id: seconds, en: [seconds], nb: [sekunder]}
+- {id: twenties, en: [twenties], nb: [tjuere]}
+- {id: tens, en: [tens], nb: [tiere]}
+- {id: fives, en: [fives], nb: [femmere]}
+- {id: coins, en: [coins], nb: [mynter]}
+- {id: coin, en: [coin], nb: [mynt]}
+- {id: coinCount, en: [coin, count], nb: [antall, mynter]}
+- {id: quote, en: [quote], nb: [sitat]}
+- {id: firstName, en: [first, name], nb: [fornavn]}
+- {id: lastName, en: [last, name], nb: [etternavn]}
+- {id: userName, en: [user, name], nb: [brukernavn]}
+- {id: email, en: [email], nb: [epost]}
+- {id: atIndex, en: [at, index], nb: [krollalfa, indeks]}
+- {id: domain, en: [domain], nb: [domene]}
+- {id: dotIndex, en: [dot, index], nb: [punktum, indeks]}
+- {id: parts, en: [parts], nb: [deler]}
+- {id: scores, en: [scores], nb: [poengliste]}
+- {id: title, en: [title], nb: [overskrift]}
+- {id: countries, en: [countries], nb: [landliste]}
+- {id: populations, en: [populations], nb: [folketall]}
+- {id: hobby, en: [hobby], nb: [hobby]}
+- {id: percent, en: [percent], nb: [prosent]}
+- {id: discount, en: [discount], nb: [rabatt]}
+- {id: distance, en: [distance], nb: [avstand]}
+- {id: speed, en: [speed], nb: [fart]}
+- {id: totalMinutes, en: [total, minutes], nb: [minutter, totalt]}
+- {id: player3, en: [player3], nb: [spiller3]}
+- {id: x, en: [x], nb: [x]}
+- {id: aarstall, en: [aarstall], nb: [aarstall]}
+- {id: hasLicense, en: [has, license], nb: [har, lappen]}
+- {id: shipping, en: [shipping], nb: [frakt]}
+- {id: firstChoice, en: [first, choice], nb: [forste, valg]}
+- {id: secondChoice, en: [second, choice], nb: [andre, valg]}
+- {id: loser, en: [loser], nb: [taper]}
+- {id: isPassed, en: [is, passed], nb: [er, bestatt]}
+- {id: hasTicket, en: [has, ticket], nb: [har, billett]}
+- {id: isOpen, en: [is, open], nb: [er, apen]}
+- {id: day, en: [day], nb: [dag]}
+- {id: hasAdult, en: [has, adult], nb: [har, voksen]}
+- {id: year, en: [year], nb: [arstall]}
+- {id: steps, en: [steps], nb: [antall, steg]}
+- {id: die, en: [die], nb: [terning]}
+- {id: index, en: [index], nb: [indeks]}
+- {id: winner, en: [winner], nb: [vinner]}
+- {id: headsCount, en: [heads, count], nb: [antall, krone]}
+- {id: characters, en: [characters], nb: [tegn]}
+- {id: code, en: [code], nb: [kode]}
+- {id: pairs, en: [pairs], nb: [antall, par]}
+- {id: firstThrow, en: [first, throw], nb: [forste, kast]}
+- {id: secondThrow, en: [second, throw], nb: [andre, kast]}
+- {id: counts, en: [counts], nb: [tellere]}
+- {id: seed, en: [seed], nb: [startverdi]}

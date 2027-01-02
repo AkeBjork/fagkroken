@@ -1025,3 +1025,40 @@ main td code {
         min-width: 0;
     }
 }
+
+/* Diagrammer i teksten (flytdiagram, klassediagram): SVG med fargene fra siden, så de virker i lys og mørk modus. */
+.diagram {
+    margin: var(--rom-5) 0;
+    overflow-x: auto;
+}
+
+.diagram svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    font-family: var(--skrift-tekst);
+    font-size: 16px;
+    fill: var(--blekk);
+}
+
+.diagram .form {
+    fill: var(--flate);
+    stroke: var(--strek-tydelig);
+    stroke-width: 1.5;
+}
+
+.diagram .valg {
+    fill: var(--penn-svak);
+    stroke: var(--penn);
+    stroke-width: 1.5;
+}
+
+.diagram .pil {
+    fill: none;
+    stroke: var(--blekk);
+    stroke-width: 1.5;
+}
+
+.diagram .spiss {
+    fill: var(--blekk);
+}
