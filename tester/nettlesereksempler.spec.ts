@@ -3,6 +3,7 @@
 import { expect, test } from '@playwright/test';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { tekstVarianter } from '../src/lib/ordbok';
 
 const innhold = join(process.cwd(), 'src', 'content');
 const emner = ['html', 'css', 'universell-utforming', 'interaktive-nettsider', 'personvern'];
@@ -39,12 +40,13 @@ for (const e of eksempler) {
         const feil: string[] = [];
         page.on('pageerror', (f) => feil.push(f.message));
         // En tom side med egen adresse, slik at localStorage virker. Bilder finnes ikke og svares med 204.
+        let runde = 0; // Andre runde bruker norske navn, som i kodevelgeren.
         await page.route('**/*', (r) =>
             r.request().url() === 'http://eksempel.test/'
-                ? r.fulfill({ contentType: 'text/html; charset=utf-8', body: `<!DOCTYPE html><html lang="no"><head><style>${e.css}</style></head><body>${e.html}<script>${e.js}</script></body></html>` })
+                ? r.fulfill({ contentType: 'text/html; charset=utf-8', body: `<!DOCTYPE html><html lang="no"><head><style>${e.css}</style></head><body>${e.html}<script>${runde === 0 ? e.js : tekstVarianter(e.js)['nb-snake']}</script></body></html>` })
                 : r.fulfill({ status: 204 }),
         );
-        for (let runde = 0; runde < 2; runde++) {
+        for (; runde < 2; runde++) {
             await page.goto('http://eksempel.test/');
             await page.evaluate(() => {
                 for (const felt of document.querySelectorAll<HTMLInputElement>('input, textarea')) {

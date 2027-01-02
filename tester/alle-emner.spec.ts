@@ -15,6 +15,8 @@ for (const underside of undersider) {
     for (const steg of ['', 'oppgaver/']) {
         const sti = underside + steg;
         test(`${sti} er hel og tilgjengelig`, async ({ page }) => {
+            // 360 piksler er den smaleste vanlige mobilen. Det gir også rom for at skriften er litt bredere på andre maskiner.
+            if (test.info().project.name === 'mobil') await page.setViewportSize({ width: 360, height: 800 });
             const svar = await page.goto(sti);
             expect(svar?.status()).toBe(200);
             // Løsningene er lukket til vanlig, men skal også få plass.

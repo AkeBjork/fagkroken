@@ -6,7 +6,7 @@ import type { CollectionEntry } from 'astro:content';
 import Grunnside from '../layouts/Grunnside.astro';
 import Quiz from './Quiz.astro';
 import Oppgaver from './Oppgaver.astro';
-import { begrepNavn, definisjonHtml, delEtterSprak, fagForUnderemne, hentInnhold, lenke, medBrytepunkter, merkFag } from '../lib/innhold';
+import { begrepNavn, definisjonHtml, delEtterSprak, fagForUnderemne, hentInnhold, lenke, medBilder, medBrytepunkter, merkFag } from '../lib/innhold';
 import { byttNavnIHtml } from '../lib/ordbok';
 import { forberedQuiz } from '../lib/quiz';
 import { forberedOppgaver } from '../lib/oppgaver';
@@ -34,7 +34,7 @@ const ordforklaringer = new Ordforklaringer(begreper, kodeord, fag, godkjente, (
 
 // Navn i koden og i `kode` i teksten følger kodevelgeren (B20, B24), og kode merkes med fag (B23).
 const raHtml = delEtterSprak(merkFag(byttNavnIHtml(tekst.rendered?.html ?? '', `${tekst.id}.md`), fag), `${tekst.id}.md`, underFag.length > 1);
-const html = steg === 'forklaring' ? medBrytepunkter(await ordforklaringer.nyDel().merk(raHtml)) : '';
+const html = steg === 'forklaring' ? medBilder(medBrytepunkter(await ordforklaringer.nyDel().merk(raHtml))) : '';
 
 const mineOppgaver = alleOppgaver.filter((o) => o.id.startsWith(`${tekst.id}/`));
 const oppgaver = steg === 'oppgaver' ? forberedOppgaver(mineOppgaver, underFag, fag, godkjente) : [];

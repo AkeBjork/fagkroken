@@ -89,11 +89,45 @@ export function navnHtml(v: Varianter): string {
     return `<span class="kodenavn">${kodestiler.map((s) => `<span class="v-${s}">${v[s]}</span>`).join('')}</span>`;
 }
 
+// Navn som hører til språket eller et bibliotek, og som aldri skal oversettes selv om ordet står i ordboka:
+// pg.event, plt.title, stock.items(), event.target, style.left, rect.width, next(leser) …
+const fasteEiere = /(?:^|[^\w])(?:pg(?:\.\w+)?|pygame|plt|rd|random|m|math|csv|document|window|localStorage|classList|style|rect|Math|Date|console|db)\.$/;
+// Path-objekter har egne attributter, som FILE.name og path.suffix.
+const stiEiere = /(?:\b(?:\w*FILE|FOLDER|SRC|path|\w*Path|parent)|"\))\.$/;
+const stiMedlemmer = new Set(['name', 'suffix']);
+const fasteMedlemmer = new Set(['target', 'length', 'value', 'checked']);
+const fasteMetoder = new Set(['items', 'values', 'index', 'count', 'title', 'format', 'insert', 'remove', 'reverse', 'copy', 'replace', 'find', 'search', 'add']);
+const fasteFunksjoner = new Set(['next', 'hex', 'bin', 'sum', 'round', 'map', 'range', 'input', 'print', 'type', 'format', 'filter']);
+
+/** Er navnet en del av språket eller et bibliotek her? Avhenger av det som står rett før og rett etter. */
+function erFast(for_: string, navn: string, etter: string): boolean {
+    if (fasteEiere.test(for_)) return true;
+    if (stiEiere.test(for_) && stiMedlemmer.has(navn)) return true;
+    const kalles = /^\s*\(/.test(etter);
+    if (/\.$/.test(for_)) return fasteMedlemmer.has(navn) || (kalles && fasteMetoder.has(navn));
+    return kalles && fasteFunksjoner.has(navn) && !/(?:def|function)\s+$/.test(for_);
+}
+
+/** Bytter navn i ren tekst. `foran` og `bak` er teksten på hver side når den er delt av HTML-tagger. */
+function byttITekst(tekst: string, monster: RegExp, bytt: (navn: string) => string, foran = '', bak = ''): string {
+    return tekst.replace(monster, (navn, ...resten) => {
+        const plass = resten.find((r) => typeof r === 'number') as number;
+        return erFast((foran + tekst.slice(0, plass)).slice(-40), navn, (tekst.slice(plass + navn.length) + bak).slice(0, 10)) ? navn : bytt(navn);
+    });
+}
+
 /** Bytter navn i tekst mellom HTML-tagger, aldri inni selve taggene. */
 function byttITekstbiter(html: string, ordbok: Map<string, Varianter>, monster: RegExp): string {
-    return html
-        .split(/(<[^>]+>)/)
-        .map((bit) => (bit.startsWith('<') ? bit : bit.replace(monster, (navn) => navnHtml(ordbok.get(navn)!))))
+    const biter = html.split(/(<[^>]+>)/);
+    let foran = '';
+    return biter
+        .map((bit, i) => {
+            if (bit.startsWith('<')) return bit;
+            const bak = biter.slice(i + 1, i + 8).filter((b) => !b.startsWith('<')).join('');
+            const ny = byttITekst(bit, monster, (navn) => navnHtml(ordbok.get(navn)!), foran, bak);
+            foran = (foran + bit).slice(-40);
+            return ny;
+        })
         .join('');
 }
 
@@ -146,7 +180,7 @@ export function byttNavnIHtml(html: string, kilde: string): string {
     // `kode` i teksten
     if (monster && !omHtmlOgCss.test(kilde)) {
         html = html.replace(/<code>([^<]*)<\/code>/g, (alt, innhold: string) =>
-            erHtmlEllerCss(innhold) ? alt : `<code>${innhold.replace(monster, (navn) => navnHtml(ordbok.get(navn)!))}</code>`,
+            erHtmlEllerCss(innhold) ? alt : `<code>${byttITekst(innhold, monster, (navn) => navnHtml(ordbok.get(navn)!))}</code>`,
         );
     }
     return html;
@@ -190,7 +224,7 @@ export function tekstVarianter(tekst: string): Varianter {
     const monster = navnemonster(ordbok);
     const ut = {} as Varianter;
     for (const stil of kodestiler) {
-        ut[stil] = monster ? tekst.replace(monster, (navn) => ordbok.get(navn)![stil]) : tekst;
+        ut[stil] = monster ? byttITekst(tekst, monster, (navn) => ordbok.get(navn)![stil]) : tekst;
     }
     return ut;
 }

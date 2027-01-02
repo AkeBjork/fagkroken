@@ -1,5 +1,7 @@
 // Henter innholdet og sjekker at samlingene henger sammen.
 // Finner sjekken en feil, stopper byggingen med en melding på norsk.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { godkjenteNokler } from './godkjenning.mjs';
 
@@ -8,6 +10,7 @@ export type Emne = CollectionEntry<'emner'>;
 export type Underemne = Emne['data']['underemner'][number];
 
 let sjekket = false;
+let lagretGodkjente: Set<string> | undefined;
 
 export async function hentInnhold() {
     const fag = (await getCollection('fag')).sort((a, b) => a.data.rekkefolge - b.data.rekkefolge);
@@ -24,7 +27,9 @@ export async function hentInnhold() {
     }
 
     // Det læreren har godkjent, og som ikke er endret siden (B105). Nøkler som «tekst/lokker/for-lokker».
-    const godkjente: Set<string> = godkjenteNokler();
+    // Under bygging endres ikke innholdet, så listen regnes ut bare én gang. Det gjør byggingen mange ganger raskere.
+    const godkjente: Set<string> = (import.meta.env.PROD && lagretGodkjente) || godkjenteNokler();
+    lagretGodkjente = godkjente;
 
     return { fag, emner, bokkobling, tekster, begreper, oppgaver, kodeord, godkjente };
 }
@@ -292,5 +297,13 @@ export function medBrytepunkter(html: string): string {
             ),
         );
         return `<t${t}${attr}>${ny}</t${t}>`;
+    });
+}
+
+/** Bilder fra public/eksempler/: riktig adresse, og størrelsen fra PNG-filen så siden ikke hopper når bildet lastes. */
+export function medBilder(html: string): string {
+    return html.replace(/<img src="\/(eksempler\/[\w-]+\.png)"/g, (_alt, sti: string) => {
+        const png = readFileSync(join(process.cwd(), 'public', sti));
+        return `<img class="eksempelbilde" src="${lenke(sti)}" width="${png.readUInt32BE(16)}" height="${png.readUInt32BE(20)}" loading="lazy"`;
     });
 }

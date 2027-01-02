@@ -350,7 +350,7 @@
 - {id: isFavorite, en: [is, favorite], nb: [er, favoritt]}
 - {id: vote, en: [vote], nb: [stemme]}
 - {id: option, en: [option], nb: [forslag]}
-- {id: dictionary, en: [dictionary], nb: [ordliste]}
+- {id: dictionary, en: [dictionary], nb: [oversettelser]}
 - {id: translate, en: [translate], nb: [oversett]}
 - {id: translated, en: [translated], nb: [oversatt]}
 - {id: movies, en: [movies], nb: [filmer]}
@@ -660,3 +660,162 @@
 - {id: floor, en: [floor], nb: [etasje]}
 - {id: goTo, en: [go, to], nb: [kjor, til]}
 - {id: elevator, en: [elevator], nb: [heis]}
+- {id: months, en: [months], nb: [maaneder]}
+- {id: coast, en: [coast], nb: [kyst]}
+- {id: inland, en: [inland], nb: [innland]}
+- {id: xValues, en: [x, values], nb: [x, verdier]}
+- {id: yValues, en: [y, values], nb: [y, verdier]}
+- {id: xValue, en: [x, value], nb: [x, verdi]}
+- {id: getY, en: [get, y], nb: [finn, y]}
+- {id: firstSavings, en: [first, savings], nb: [forste, sparing]}
+- {id: secondSavings, en: [second, savings], nb: [andre, sparing]}
+- {id: averages, en: [averages], nb: [snittliste]}
+- {id: heights, en: [heights], nb: [hoyder]}
+- {id: shoeSizes, en: [shoe, sizes], nb: [sko, storrelser]}
+- {id: sales, en: [sales], nb: [salg]}
+- {id: insideX, en: [inside, x], nb: [innenfor, x]}
+- {id: insideY, en: [inside, y], nb: [innenfor, y]}
+- {id: outsideX, en: [outside, x], nb: [utenfor, x]}
+- {id: outsideY, en: [outside, y], nb: [utenfor, y]}
+- {id: cups, en: [cups], nb: [kopper]}
+- {id: genres, en: [genres], nb: [sjangre]}
+- {id: loans, en: [loans], nb: [utlaan]}
+- {id: transport, en: [transport], nb: [reisemate]}
+- {id: shares, en: [shares], nb: [andeler]}
+- {id: travelTimes, en: [travel, times], nb: [reisetider]}
+- {id: pets, en: [pets], nb: [kjaeledyr]}
+- {id: visitors, en: [visitors], nb: [besokende]}
+- {id: topThree, en: [top, three], nb: [topp, tre]}
+- {id: topCounts, en: [top, counts], nb: [topp, antall]}
+- {id: distances, en: [distances], nb: [avstander]}
+- {id: FOLDER, en: [folder], nb: [mappe]}
+- {id: members, en: [members], nb: [medlemmer]}
+- {id: harbor, en: [harbor], nb: [havna]}
+- {id: hilltop, en: [hilltop], nb: [toppen]}
+- {id: FILE, en: [file], nb: [fil]}
+- {id: fileText, en: [file, text], nb: [innhold]}
+- {id: lineCount, en: [line, count], nb: [antall, linjer]}
+- {id: wordCount, en: [word, count], nb: [antall, ord]}
+- {id: errorCount, en: [error, count], nb: [antall, feil]}
+- {id: ALPHABET, en: [alphabet], nb: [alfabet]}
+- {id: secretText, en: [secret, text], nb: [hemmelig, tekst]}
+- {id: plainText, en: [plain, text], nb: [klartekst]}
+- {id: decodeLetter, en: [decode, letter], nb: [tolk, bokstav]}
+- {id: reader, en: [reader], nb: [leser]}
+- {id: headers, en: [headers], nb: [overskrifter]}
+- {id: summerVisits, en: [summer, visits], nb: [sommer, besok]}
+- {id: dogs, en: [dogs], nb: [hunder]}
+- {id: readPages, en: [read, pages], nb: [leste, sider]}
+- {id: rainfall, en: [rainfall], nb: [nedbor]}
+- {id: bikeType, en: [bike, type], nb: [sykkeltype]}
+- {id: columnName, en: [column, name], nb: [kolonnenavn]}
+- {id: readRecord, en: [read, record], nb: [les, rekord]}
+- {id: saveRecord, en: [save, record], nb: [lagre, rekord]}
+- {id: writer, en: [writer], nb: [skriver]}
+- {id: getScore, en: [get, score], nb: [hent, poeng]}
+- {id: readResults, en: [read, results], nb: [les, resultater]}
+- {id: addResult, en: [add, result], nb: [legg, til, resultat]}
+- {id: SRC, en: [src], nb: [src]}
+- {id: QUESTION_FILE, en: [question, file], nb: [sporsmaal, fil]}
+- {id: SOUND_FILE, en: [sound, file], nb: [lyd, fil]}
+- {id: path, en: [path], nb: [sti]}
+- {id: filenames, en: [filenames], nb: [filnavnliste]}
+- {id: filename, en: [filename], nb: [filnavn]}
+- {id: missing, en: [missing], nb: [mangler]}
+- {id: getMissing, en: [get, missing], nb: [finn, mangler]}
+- {id: suffix, en: [suffix], nb: [endelse]}
+- {id: WIDTH, en: [width], nb: [bredde]}
+- {id: HEIGHT, en: [height], nb: [hoyde]}
+- {id: FPS, en: [fps], nb: [fps]}
+- {id: WHITE, en: [white], nb: [hvit]}
+- {id: BLACK, en: [black], nb: [svart]}
+- {id: RED, en: [red], nb: [rod]}
+- {id: GREEN, en: [green], nb: [gronn]}
+- {id: BLUE, en: [blue], nb: [blaa]}
+- {id: NAVY, en: [navy], nb: [morkeblaa]}
+- {id: YELLOW, en: [yellow], nb: [gul]}
+- {id: BROWN, en: [brown], nb: [brun]}
+- {id: SKY, en: [sky], nb: [himmel]}
+- {id: GRASS, en: [grass], nb: [gress]}
+- {id: WALL, en: [wall], nb: [vegg]}
+- {id: ROOF, en: [roof], nb: [tak]}
+- {id: SECONDS, en: [seconds], nb: [sekunder]}
+- {id: RADIUS, en: [radius], nb: [radius]}
+- {id: GRAVITY, en: [gravity], nb: [tyngdekraft]}
+- {id: PLAYER_RADIUS, en: [player, radius], nb: [spiller, radius]}
+- {id: COIN_RADIUS, en: [coin, radius], nb: [mynt, radius]}
+- {id: screen, en: [screen], nb: [vindu]}
+- {id: clock, en: [clock], nb: [klokke]}
+- {id: running, en: [running], nb: [fortsett]}
+- {id: frameCount, en: [frame, count], nb: [antall, bilder]}
+- {id: font, en: [font], nb: [font]}
+- {id: textImage, en: [text, image], nb: [tekstbilde]}
+- {id: ballImage, en: [ball, image], nb: [ballbilde]}
+- {id: stars, en: [stars], nb: [stjerneliste]}
+- {id: xSpeed, en: [x, speed], nb: [x, fart]}
+- {id: ySpeed, en: [y, speed], nb: [y, fart]}
+- {id: Ball, en: [ball], nb: [ball]}
+- {id: ball, en: [ball], nb: [ball]}
+- {id: balls, en: [balls], nb: [baller]}
+- {id: move, en: [move], nb: [flytt]}
+- {id: draw, en: [draw], nb: [tegn]}
+- {id: ballColor, en: [ball, color], nb: [farge]}
+- {id: fps, en: [fps], nb: [fps]}
+- {id: bgColor, en: [bg, color], nb: [bakgrunn]}
+- {id: Snowflake, en: [snowflake], nb: [snofnugg]}
+- {id: snowflake, en: [snowflake], nb: [snofnugg]}
+- {id: snowflakes, en: [snowflakes], nb: [snofnuggene]}
+- {id: isMoving, en: [is, moving], nb: [er, i, bevegelse]}
+- {id: pressedKeys, en: [pressed, keys], nb: [trykte, taster]}
+- {id: maxX, en: [max, x], nb: [maks, x]}
+- {id: maxY, en: [max, y], nb: [maks, y]}
+- {id: isPaused, en: [is, paused], nb: [er, pause]}
+- {id: jump, en: [jump], nb: [hopp]}
+- {id: rect, en: [rect], nb: [rect]}
+- {id: ground, en: [ground], nb: [bakke]}
+- {id: arrows, en: [arrows], nb: [piler]}
+- {id: letters, en: [letters], nb: [bokstaver]}
+- {id: playerKeys, en: [player, keys], nb: [spiller, taster]}
+- {id: collides, en: [collides], nb: [treffer]}
+- {id: Basket, en: [basket], nb: [kurv]}
+- {id: basket, en: [basket], nb: [kurv]}
+- {id: Apple, en: [apple], nb: [eple]}
+- {id: apple, en: [apple], nb: [eple]}
+- {id: apples, en: [apples], nb: [epler]}
+- {id: remaining, en: [remaining], nb: [igjen]}
+- {id: update, en: [update], nb: [oppdater]}
+- {id: coinX, en: [coin, x], nb: [mynt, x]}
+- {id: coinY, en: [coin, y], nb: [mynt, y]}
+- {id: Obstacle, en: [obstacle], nb: [hinder]}
+- {id: obstacle, en: [obstacle], nb: [hinder]}
+- {id: obstacles, en: [obstacles], nb: [hindre]}
+- {id: isGameOver, en: [is, game, over], nb: [er, slutt]}
+- {id: restart, en: [restart], nb: [start, paa, nytt]}
+- {id: showText, en: [show, text], nb: [vis, tekst]}
+- {id: dots, en: [dots], nb: [prikker]}
+- {id: dot, en: [dot], nb: [prikk]}
+- {id: Button, en: [button], nb: [knapp]}
+- {id: isClicked, en: [is, clicked], nb: [er, klikket]}
+- {id: handleEvent, en: [handle, event], nb: [behandle, hendelse]}
+- {id: handleClick, en: [handle, click], nb: [behandle, klikk]}
+- {id: plusButton, en: [plus, button], nb: [pluss, knapp]}
+- {id: resetButton, en: [reset, button], nb: [nullstill, knapp]}
+- {id: Balloon, en: [balloon], nb: [ballong]}
+- {id: balloon, en: [balloon], nb: [ballong]}
+- {id: balloons, en: [balloons], nb: [ballonger]}
+- {id: isHit, en: [is, hit], nb: [er, truffet]}
+- {id: mouseX, en: [mouse, x], nb: [mus, x]}
+- {id: mouseY, en: [mouse, y], nb: [mus, y]}
+- {id: cell, en: [cell], nb: [rute]}
+- {id: cellSize, en: [cell, size], nb: [rute, storrelse]}
+- {id: hasWon, en: [has, won], nb: [har, vunnet]}
+- {id: winningLine, en: [winning, line], nb: [seierslinje]}
+- {id: winningLines, en: [winning, lines], nb: [seierslinjer]}
+- {id: playerSymbol, en: [player, symbol], nb: [spiller, tegn]}
+- {id: likedMovies, en: [liked, movies], nb: [likte, filmer]}
+- {id: myMovies, en: [my, movies], nb: [mine, filmer]}
+- {id: bestMatch, en: [best, match], nb: [beste, treff]}
+- {id: mostShared, en: [most, shared], nb: [flest, felles]}
+- {id: sharedCount, en: [shared, count], nb: [antall, felles]}
+- {id: dog, en: [dog], nb: [hund]}
+- {id: largestPath, en: [largest, path], nb: [storste, sti]}

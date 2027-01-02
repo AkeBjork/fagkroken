@@ -34,10 +34,10 @@ Protokollene er delt i lag, og hvert lag har sin egen jobb.
 
 | Lag | Protokoller | Jobb |
 |---|---|---|
-| Applikasjonslaget | HTTP, HTTPS, DNS | det programmet trenger |
-| Transportlaget | TCP, UDP | sende data mellom to programmer |
-| Internettlaget | IP | finne veien til riktig maskin |
-| Nettverkslaget | Ethernet, wifi | kabel og radiosignaler |
+| Applikasjon | HTTP, HTTPS, DNS | det programmet trenger |
+| Transport | TCP, UDP | sende data mellom to programmer |
+| Internett | IP | finne veien til riktig maskin |
+| Nettverk | Ethernet, wifi | kabel og radiosignaler |
 
 Lagene gjør at du kan bytte fra kabel til wifi uten at nettleseren må endres.
 

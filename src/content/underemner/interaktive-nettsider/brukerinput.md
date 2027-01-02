@@ -72,7 +72,7 @@ Verdien må hentes når brukeren sender skjemaet. Leser du den øverst i filen, 
 | e-post | `<input type="email">` | `value` |
 | dato | `<input type="date">` | `value` |
 | lang tekst | `<textarea>` | `value` |
-| nedtrekksliste | `<select>` med `<option>` | `value` |
+| liste med valg | `<select>` med `<option>` | `value` |
 | avkryssing | `<input type="checkbox">` | `checked` |
 | ett av flere | `<input type="radio">` | `value` på den som er valgt |
 

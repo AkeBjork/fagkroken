@@ -814,12 +814,23 @@ main th {
 }
 
 /* Kode i en celle brytes ikke midt i, men vanlig tekst kan bryte, så tabellen får plass på mobil. */
+/* Lang kode i en setning kan brytes hvor som helst, så siden ikke ruller sidelengs på mobil. */
+main p code,
+main li code {
+    overflow-wrap: anywhere;
+}
+
 main td code {
     white-space: nowrap;
 }
 
 /* På smale skjermer kan kode i tabeller deles ved mellomrom og brytepunktene fra medBrytepunkter(). */
 @media (max-width: 40rem) {
+    main th,
+    main td {
+        padding-inline: var(--rom-2);
+    }
+
     main td code {
         white-space: normal;
     }
@@ -1046,6 +1057,15 @@ main td code {
     font-family: var(--skrift-tekst);
     font-size: 16px;
     fill: var(--blekk);
+}
+
+/* Bilder av grafer og spill, laget av kodeeksemplene. */
+.eksempelbilde {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: var(--rom-5) 0;
+    border: 1px solid var(--strek);
 }
 
 .diagram .form {
